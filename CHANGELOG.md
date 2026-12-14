@@ -10,6 +10,15 @@ Versioning follows [SemVer](https://semver.org/): **MAJOR.MINOR.PATCH**
 
 ---
 
+## [1.41.2] — 2026-12-13
+
+- Security: Pillow is now required at 13.0.0 or newer. Version 12.3.0 had 42 published vulnerabilities fixed in 13. The update does not upgrade packages that are already installed, so raising the minimum is what makes servers pick up the fix.
+- Security: brand logos (fetched from the internet or uploaded) are now accepted only as PNG, JPEG, WEBP or ICO images and checked before being saved; labels also only open logos in those formats. Anything else is skipped, and a fetch tries the next source.
+- Security: the "back to previous page" redirects (language switch, demo-mode block, expired-session error) now go back only to a page of this same site. A link from another site can no longer bounce you to it through them.
+- Updated: Niimbot printing driver and printer list updated from v1.3.4 to v2.6.0. A print the printer never confirmed is now reported as an error instead of success. More printers and label sizes are offered (D11_H, D110, B2 Pro, N1, and several smaller sizes), and the B1 Pro 50 x 30 label is now 576 px wide (was 584), as reported by the printer itself.
+- Updated: Bootstrap 5.3.3 to 5.3.9 and Bootstrap Icons 1.11.3 to 1.13.2 (every icon the app uses is still present).
+- Updated: minimum versions of webauthn (3.0.1), gunicorn (27.0.1), reportlab (5.1.3) and pyotp (2.12.5).
+
 ## [1.41.1] — 2026-11-10
 
 - Fixed: by mistake, in 1.41.0 the "Finish spool" button was left out of the QR scanner (it only appeared on the spool page). It now appears in the scanner result, with the confirmation showing what will be written off (remaining grams and % of nominal, or "never weighed"), without leaving the scanner. The button on the spool page from 1.41.0 stays.
