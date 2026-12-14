@@ -25,8 +25,8 @@ Adicionar um `<link>`/`<script>` apontando para um CDN **quebraria** o CSP — v
 As versões ficam **fixadas no topo** do script (`deploy/vendor-frontend.sh`):
 
 ```bash
-BS_VER="5.3.3"   # Bootstrap
-BI_VER="1.11.3"  # Bootstrap Icons
+BS_VER="5.3.9"   # Bootstrap
+BI_VER="1.13.2"  # Bootstrap Icons
 JSQR_VER="1.4.0" # jsQR (decodificador de QR, fallback do iOS)
 ```
 

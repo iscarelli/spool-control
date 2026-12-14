@@ -27,6 +27,7 @@ import pyotp
 import database as db
 import translations as i18n
 import logger as log_cfg
+import labels
 from structlog.contextvars import clear_contextvars, bind_contextvars
 
 # Este é o NÚCLEO do app: cria o objeto `app`, configura segurança, logging, helpers,
@@ -123,7 +124,7 @@ def _fetch_brand_logo(brand_name: str, domain: str) -> bool:
     clean = _clean_domain(domain)
     for url in _logo_sources(clean):
         data = _try_fetch_image(url)
-        if data:
+        if data and labels.is_valid_logo(data):
             dest.write_bytes(data)
             db.update_brand_logo_path(brand_name, f"brands/{slug}.png")
             log.info("brand_logo.fetched", brand=brand_name, source=url)
@@ -354,7 +355,7 @@ def handle_csrf_error(e):
     if request.is_json or request.headers.get("X-Requested-With") == "XMLHttpRequest":
         return jsonify(error="CSRF token inválido ou ausente"), 400
     flash(t("Sessão expirada ou token inválido. Tente novamente."), "danger")
-    return redirect(request.referrer or url_for("login")), 400
+    return _redirect_back(url_for("login")), 400
 
 
 # ── Bootstrap ──────────────────────────────────────────────────────────────
@@ -797,6 +798,19 @@ def _parse_price(s):
         return None
 
 
+def _redirect_back(default_url):
+    """Redireciona para a página de origem (Referer) só se for do MESMO host; senão
+    para `default_url`. O Referer é controlado por quem linkou — um link de site externo
+    não pode nos usar para devolver o usuário a ele (open redirect, CWE-601).
+    Guarda inline (netloc/scheme do alvo vazios) para o CodeQL py/url-redirection."""
+    ref = urlparse((request.referrer or "").replace("\\", ""))
+    target = ref.path + ("?" + ref.query if ref.query else "")
+    if ref.netloc == request.host and target.startswith("/") and not target.startswith("//") \
+            and not urlparse(target).netloc and not urlparse(target).scheme:
+        return redirect(target)
+    return redirect(default_url)
+
+
 def t(s):
     """Traduz uma string conforme o idioma da sessão — para mensagens flash e de
     erro geradas no servidor (fora do template)."""
@@ -900,7 +914,7 @@ def hexcolor(value, default=""):
 def set_lang(code):
     if code in i18n.SUPPORTED:
         session["lang"] = code
-    return redirect(request.referrer or url_for("dashboard"))
+    return _redirect_back(url_for("dashboard"))
 
 
 # ── Auth decorators ────────────────────────────────────────────────────────
@@ -954,7 +968,7 @@ def demo_blocked(f):
     def decorated(*args, **kwargs):
         if DEMO_MODE:
             flash(t("Função desabilitada na versão demonstrativa."), "warning")
-            return redirect(request.referrer or url_for("dashboard"))
+            return _redirect_back(url_for("dashboard"))
         return f(*args, **kwargs)
     return decorated
 

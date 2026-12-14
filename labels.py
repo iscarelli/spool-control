@@ -6,6 +6,22 @@ from reportlab.lib.utils import ImageReader
 from PIL import Image, ImageDraw, ImageFont
 import logger as log_cfg
 
+# Formatos aceitos para logo de marca. Image.open() sem `formats=` tenta TODOS os
+# decodificadores do Pillow (TIFF, GIF, PSD...) em cima de bytes vindos de servidor
+# remoto/upload; a lista fecha a superfície. ICO entra pelo favicon do DuckDuckGo.
+LOGO_FORMATS = ["PNG", "JPEG", "WEBP", "ICO"]
+
+
+def is_valid_logo(data: bytes) -> bool:
+    """True se `data` é uma imagem íntegra num dos LOGO_FORMATS."""
+    try:
+        with Image.open(io.BytesIO(data), formats=LOGO_FORMATS) as im:
+            im.verify()
+        return True
+    except Exception:
+        return False
+
+
 _log = log_cfg.get_logger("spool.labels")
 
 
@@ -152,7 +168,7 @@ def _draw_label(c, spool: dict, base_url: str, page_w: float, page_h: float):
     brand_x = left
     if logo_file:
         try:
-            limg = Image.open(logo_file).convert("RGBA")
+            limg = Image.open(logo_file, formats=LOGO_FORMATS).convert("RGBA")
             logo_w = min(logo_h * (limg.width / max(1, limg.height)), page_w * 0.25)
             c.drawImage(ImageReader(limg), left, band_top - logo_h,
                         logo_w, logo_h, mask="auto")
@@ -336,7 +352,7 @@ def generate_label_png(spool: dict, base_url: str,
     bx = left
     if logo_file:
         try:
-            limg = Image.open(logo_file)
+            limg = Image.open(logo_file, formats=LOGO_FORMATS)
             # achata transparência sobre branco (favicons têm alpha -> viraria bloco preto)
             if limg.mode in ("RGBA", "LA", "P"):
                 limg = limg.convert("RGBA")

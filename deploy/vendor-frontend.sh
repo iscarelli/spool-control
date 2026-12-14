@@ -14,8 +14,8 @@
 # After:  review `git diff`, bump VERSION + CHANGELOG, commit, deploy.
 set -euo pipefail
 
-BS_VER="5.3.3"
-BI_VER="1.11.3"
+BS_VER="5.3.9"
+BI_VER="1.13.2"
 JSQR_VER="1.4.0"   # QR decoder fallback for iOS Safari (Apache-2.0), see static/qr-scan.js
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"

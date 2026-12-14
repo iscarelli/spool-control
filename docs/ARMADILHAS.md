@@ -100,7 +100,7 @@ mordeu.
 - **`--preload` no gunicorn é obrigatório.** Sem ele, dois workers correm no bootstrap e
   dá race condition. Ver `deploy/gunicorn.conf.py`.
 
-- **`bi-balance-scale` não existe no Bootstrap Icons 1.11.3.** Usar a classe CSS
+- **`bi-balance-scale` não existe no Bootstrap Icons (conferido até 1.13.2).** Usar a classe CSS
   `icon-scale` (`static/icon-scale.svg`). Ícone inexistente some sem erro no console.
 
 - **Botão `disabled` não dispara mouse events**, então tooltip nele não aparece. Envolver
@@ -181,3 +181,5 @@ mordeu.
   asset chamado por `url()` no CSS)? **Suba o `?v=` na mão**, senão o navegador segue
   mostrando o desenho antigo. `tests/test_spools_grouped.py` só garante que o `?v=`
   existe, não que foi incrementado.
+
+- **`Image.open(...)` sem `formats=` abre qualquer formato do Pillow.** Em bytes que vêm de fora (logo baixado, upload), isso expõe TODOS os decodificadores (TIFF, GIF, PSD...) a um servidor remoto. Passe `formats=labels.LOGO_FORMATS` e valide com `labels.is_valid_logo()` antes de gravar (`app.py` `_fetch_brand_logo`, `routes/admin.py` upload, `labels.py`).
