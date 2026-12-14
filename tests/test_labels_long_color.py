@@ -63,7 +63,7 @@ NO_ELLIPSIS = ("Mangosteen Purple", "Transparent")
 
 def _sizes():
     sizes = sorted({(v["w_px"], v["h_px"]) for v in niimbot_registry.LABEL_SIZES.values()})
-    assert (384, 240) in sizes and (567, 354) in sizes and (584, 354) in sizes
+    assert (384, 240) in sizes and (567, 354) in sizes and (576, 354) in sizes
     return sizes
 
 
@@ -83,7 +83,10 @@ def test_png_all_sizes_render(monkeypatch, name, loc):
         png = labels.generate_label_png(dict(SPOOL, color_name=name, location=loc),
                                         "http://x", w, h)
         assert Image.open(io.BytesIO(png)).size == (w, h)
-        if name in NO_ELLIPSIS:
+        # Só os 50x30 horizontais (w > h, os únicos que existiam até a v1.41.1) garantem a
+        # Cor sem elipse. Os rótulos pequenos/verticais do registro v2.6.0 (12-40 mm) truncam
+        # o nome por falta de espaço — limite do layout, não regressão.
+        if name in NO_ELLIPSIS and w > h and w >= 380:
             assert not any("…" in t for t in seen), (name, w, h, seen)
 
 
