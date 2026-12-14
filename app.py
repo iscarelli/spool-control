@@ -27,6 +27,7 @@ import pyotp
 import database as db
 import translations as i18n
 import logger as log_cfg
+import labels
 from structlog.contextvars import clear_contextvars, bind_contextvars
 
 # Este é o NÚCLEO do app: cria o objeto `app`, configura segurança, logging, helpers,
@@ -123,7 +124,7 @@ def _fetch_brand_logo(brand_name: str, domain: str) -> bool:
     clean = _clean_domain(domain)
     for url in _logo_sources(clean):
         data = _try_fetch_image(url)
-        if data:
+        if data and labels.is_valid_logo(data):
             dest.write_bytes(data)
             db.update_brand_logo_path(brand_name, f"brands/{slug}.png")
             log.info("brand_logo.fetched", brand=brand_name, source=url)

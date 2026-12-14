@@ -181,3 +181,5 @@ mordeu.
   asset chamado por `url()` no CSS)? **Suba o `?v=` na mão**, senão o navegador segue
   mostrando o desenho antigo. `tests/test_spools_grouped.py` só garante que o `?v=`
   existe, não que foi incrementado.
+
+- **`Image.open(...)` sem `formats=` abre qualquer formato do Pillow.** Em bytes que vêm de fora (logo baixado, upload), isso expõe TODOS os decodificadores (TIFF, GIF, PSD...) a um servidor remoto. Passe `formats=labels.LOGO_FORMATS` e valide com `labels.is_valid_logo()` antes de gravar (`app.py` `_fetch_brand_logo`, `routes/admin.py` upload, `labels.py`).

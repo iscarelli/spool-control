@@ -10,6 +10,7 @@ from flask import (
 from werkzeug.security import generate_password_hash
 import database as db
 import backup
+import labels as lbl
 import niimbot_registry as reg
 import filament_catalog as catalog
 import spoolmandb_refresh
@@ -134,6 +135,10 @@ def admin_brand_upload():
     if ext not in ('.png', '.jpg', '.jpeg', '.webp'):
         flash(t("Formato não suportado (PNG, JPG ou WEBP)"), "danger")
         return redirect(url_for("admin_brands"))
+    if not lbl.is_valid_logo(f.read()):
+        flash(t("Arquivo inválido"), "danger")
+        return redirect(url_for("admin_brands"))
+    f.seek(0)
     BRANDS_DIR.mkdir(exist_ok=True)
     slug = re.sub(r'[^a-z0-9]+', '-', brand_name.lower()).strip('-')
     logo_path = f"brands/{slug}{ext}"

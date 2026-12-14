@@ -13,6 +13,14 @@ para ele. Mas o `if DEMO_MODE:` inline em `admin_update_run` lê o nome de
 """
 import io
 
+from PIL import Image
+
+
+def _png_bytes():
+    buf = io.BytesIO()
+    Image.new("RGB", (4, 4), "red").save(buf, "PNG")
+    return buf.getvalue()
+
 
 def _enable_demo(app_module, monkeypatch):
     monkeypatch.setattr(app_module, "DEMO_MODE", True)
@@ -31,7 +39,7 @@ def test_brand_upload_blocked_in_demo_no_file_written(auth_client, app_module, d
 
     resp = auth_client.post("/admin/brands/upload", data={
         "brand_name": "Acme",
-        "logo": (io.BytesIO(b"fake-png-bytes"), "logo.png"),
+        "logo": (io.BytesIO(_png_bytes()), "logo.png"),
     }, content_type="multipart/form-data")
 
     assert resp.status_code == 302  # demo_blocked redireciona
@@ -47,7 +55,7 @@ def test_brand_upload_works_when_demo_off(auth_client, db, monkeypatch, tmp_path
 
     resp = auth_client.post("/admin/brands/upload", data={
         "brand_name": "Acme",
-        "logo": (io.BytesIO(b"fake-png-bytes"), "logo.png"),
+        "logo": (io.BytesIO(_png_bytes()), "logo.png"),
     }, content_type="multipart/form-data")
 
     assert resp.status_code == 302
