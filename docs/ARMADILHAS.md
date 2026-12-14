@@ -100,7 +100,7 @@ mordeu.
 - **`--preload` no gunicorn é obrigatório.** Sem ele, dois workers correm no bootstrap e
   dá race condition. Ver `deploy/gunicorn.conf.py`.
 
-- **`bi-balance-scale` não existe no Bootstrap Icons 1.11.3.** Usar a classe CSS
+- **`bi-balance-scale` não existe no Bootstrap Icons (conferido até 1.13.2).** Usar a classe CSS
   `icon-scale` (`static/icon-scale.svg`). Ícone inexistente some sem erro no console.
 
 - **Botão `disabled` não dispara mouse events**, então tooltip nele não aparece. Envolver
