@@ -63,10 +63,19 @@ def test_pdf_marker_is_a_separate_line_from_color_name():
     não vem colado nela (regressão da 1ª tentativa, que anexava à Cor). Nome
     curto de propósito — o objetivo é a QUEBRA de linha, não caber sem elipse."""
     pdf = labels.generate_label_pdf(_translucent(color_name="Azul"), "https://example.test")
-    text = _pdf_text(pdf)
-    lines = [ln for ln in text.splitlines() if ln.strip()]
-    assert "Azul" in lines
-    assert "Translúcido" in lines
+    # pypdf >= 7 junta linhas vizinhas no extract_text(); os fragmentos desenhados
+    # (visitor_text) continuam separados, com a posição vertical de cada um.
+    frags = []
+
+    def visit(text, cm, tm, font_dict, font_size):
+        if text.strip():
+            frags.append((text.strip(), round(tm[5], 2)))
+
+    pypdf.PdfReader(io.BytesIO(pdf)).pages[0].extract_text(visitor_text=visit)
+    ys = dict(frags)
+    assert "Azul" in ys
+    assert "Translúcido" in ys
+    assert ys["Azul"] != ys["Translúcido"]
 
 
 def test_multi_label_pdf_with_mixed_translucent_spools():
