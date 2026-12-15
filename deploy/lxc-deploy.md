@@ -20,8 +20,8 @@ Infraestrutura: CasaMMD / CasaMMD1 — rede 10.1.0.0/23
 ## Passo 1 — Confirmar VMIDs e IPs em uso
 
 ```bash
-ssh -i ~/.ssh/claude_proxmox claude@10.1.0.15 "sudo /usr/sbin/pct list; sudo /usr/sbin/qm list"
-ssh -i ~/.ssh/claude_proxmox claude@10.1.0.16 "sudo /usr/sbin/pct list; sudo /usr/sbin/qm list"
+ssh -i ~/.ssh/claude_proxmox.pub -o IdentitiesOnly=yes claude@10.1.0.15 "sudo /usr/sbin/pct list; sudo /usr/sbin/qm list"
+ssh -i ~/.ssh/claude_proxmox.pub -o IdentitiesOnly=yes claude@10.1.0.16 "sudo /usr/sbin/pct list; sudo /usr/sbin/qm list"
 ```
 
 ---
@@ -29,7 +29,7 @@ ssh -i ~/.ssh/claude_proxmox claude@10.1.0.16 "sudo /usr/sbin/pct list; sudo /us
 ## Passo 2 — Criar o LXC
 
 ```bash
-ssh -i ~/.ssh/claude_proxmox claude@10.1.0.16 "sudo /usr/sbin/pct create 117 \
+ssh -i ~/.ssh/claude_proxmox.pub -o IdentitiesOnly=yes claude@10.1.0.16 "sudo /usr/sbin/pct create 117 \
   local:vztmpl/debian-12-standard_12.12-1_amd64.tar.zst \
   --hostname spool \
   --cores 1 --memory 512 --swap 512 \
@@ -46,7 +46,7 @@ ssh -i ~/.ssh/claude_proxmox claude@10.1.0.16 "sudo /usr/sbin/pct create 117 \
 
 ```bash
 # Capturar MAC
-ssh -i ~/.ssh/claude_proxmox claude@10.1.0.16 \
+ssh -i ~/.ssh/claude_proxmox.pub -o IdentitiesOnly=yes claude@10.1.0.16 \
   "sudo /usr/sbin/pct exec 117 -- ip addr show eth0 | grep ether"
 
 # Login Unifi e reserva DHCP (substitua bc:24:11:XX:XX:XX pelo MAC real)
@@ -74,11 +74,11 @@ curl -sk -b /tmp/uc -H "x-csrf-token: $CSRF" \
 ## Passo 4 — Reiniciar para pegar o IP fixo
 
 ```bash
-ssh -i ~/.ssh/claude_proxmox claude@10.1.0.16 \
+ssh -i ~/.ssh/claude_proxmox.pub -o IdentitiesOnly=yes claude@10.1.0.16 \
   "sudo /usr/sbin/pct reboot 117"
 
 # Aguardar ~10s e confirmar
-ssh -i ~/.ssh/claude_proxmox claude@10.1.0.16 \
+ssh -i ~/.ssh/claude_proxmox.pub -o IdentitiesOnly=yes claude@10.1.0.16 \
   "sudo /usr/sbin/pct exec 117 -- ip addr show eth0 | grep 'inet '"
 # Esperado: inet 10.1.0.29/23
 ```
@@ -89,19 +89,19 @@ ssh -i ~/.ssh/claude_proxmox claude@10.1.0.16 \
 
 ```bash
 # Copiar projeto para a LXC
-scp -i ~/.ssh/claude_proxmox -r \
+scp -i ~/.ssh/claude_proxmox.pub -o IdentitiesOnly=yes -r \
   /Users/iscarelli/Library/CloudStorage/OneDrive-Personal/Projects/spool-control \
   claude@10.1.0.16:/tmp/spool-control
 
 # Mover para dentro da LXC e rodar o setup
-ssh -i ~/.ssh/claude_proxmox claude@10.1.0.16 \
+ssh -i ~/.ssh/claude_proxmox.pub -o IdentitiesOnly=yes claude@10.1.0.16 \
   "sudo /usr/sbin/pct exec 117 -- bash -c 'mkdir -p /opt/spool-control'"
 
-ssh -i ~/.ssh/claude_proxmox claude@10.1.0.16 \
+ssh -i ~/.ssh/claude_proxmox.pub -o IdentitiesOnly=yes claude@10.1.0.16 \
   "sudo cp -r /tmp/spool-control/* \$(sudo /usr/sbin/pct mount 117 | grep -o '/var/lib/lxc/117/rootfs')/opt/spool-control/"
 
 # Executar setup dentro da LXC
-ssh -i ~/.ssh/claude_proxmox claude@10.1.0.16 \
+ssh -i ~/.ssh/claude_proxmox.pub -o IdentitiesOnly=yes claude@10.1.0.16 \
   "sudo /usr/sbin/pct exec 117 -- bash /opt/spool-control/deploy/setup-inside.sh"
 ```
 
@@ -112,7 +112,7 @@ ssh -i ~/.ssh/claude_proxmox claude@10.1.0.16 \
 O Traefik lê o campo Notes a cada 30s via API do Proxmox. Labels usando `=` para valores simples e `: ` quando o valor contém `:` (URLs).
 
 ```bash
-ssh -i ~/.ssh/claude_proxmox claude@10.1.0.16 \
+ssh -i ~/.ssh/claude_proxmox.pub -o IdentitiesOnly=yes claude@10.1.0.16 \
   "sudo /usr/sbin/pct set 117 -description \$'traefik.enable=true
 traefik.http.routers.spool.rule: Host(\`spool.lojinharacer.com.br\`)
 traefik.http.routers.spool.entrypoints=websecure
@@ -126,7 +126,7 @@ traefik.http.services.spool.loadbalancer.server.url: http://10.1.0.29:8001'"
 
 ```bash
 # Traefik está no LXC 104 no nó CasaMMD (10.1.0.15)
-ssh -i ~/.ssh/claude_proxmox claude@10.1.0.15 \
+ssh -i ~/.ssh/claude_proxmox.pub -o IdentitiesOnly=yes claude@10.1.0.15 \
   "sudo /usr/sbin/pct exec 104 -- grep 'spool' /var/log/traefik/traefik.log | tail -5"
 # Esperado: "Created router and service for spool (ID: 117)"
 ```
