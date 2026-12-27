@@ -7,7 +7,10 @@ name: Dependabot auto-merge
 # Requer: "Allow auto-merge" ligado no repo + branch protection com o check `tests`
 # obrigatório (o --auto espera o check ficar verde antes de mesclar).
 
-on: pull_request_target
+# `pull_request`, e não `pull_request_target`: o GitHub restringe o segundo por padrão em
+# repo público (o run termina em startup_failure), e ele não é necessário — o bloco
+# `permissions` abaixo dá token de escrita aos runs `pull_request` do Dependabot.
+on: pull_request
 
 permissions:
   contents: write
@@ -15,7 +18,7 @@ permissions:
 
 jobs:
   automerge:
-    if: github.actor == 'dependabot[bot]'
+    if: github.event.pull_request.user.login == 'dependabot[bot]' && github.repository == 'iscarelli/spool-control'
     runs-on: ubuntu-latest
     steps:
       - name: Ler metadados do Dependabot
