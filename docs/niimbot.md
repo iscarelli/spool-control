@@ -12,15 +12,20 @@ Combinações de **modelo + tamanho** confirmadas imprimindo em impressora real:
 | **Niimbot B1** (e B1 SE) | 4096 | `b1` (protocolo 3) | 203 | 50 × 30 mm | 384 × 240 | ✅ validado |
 | **Niimbot B1 Pro** | 4097 | `v4` | 300 | 50 × 30 mm | 576 × 354 | ✅ validado |
 | **Niimbot M2-H** | 4608 | `b1` | 300 | 50 × 30 mm | 567 × 354 | ✅ validado |
-| **Niimbot D11_H** | 528 | `v4` | 300 | ver `niimbot_registry.json` | — | ✅ no registro (vendorado v2.6.0) |
-| **Niimbot D110** | 2304 | `b1` | 203 | ver `niimbot_registry.json` | — | ✅ no registro (vendorado v2.6.0) |
-| **Niimbot B2 Pro** | 6912 | `v4` | 300 | 50 × 30 mm (`T50x30_b2pro`) | 576 × 354 | ✅ no registro (vendorado v2.6.0) |
-| **Niimbot N1** | 3586 | `b1` | 203 | 14 × 50 mm | 96 × 400 | ✅ no registro (vendorado v2.6.0) |
+| **Niimbot D11_H** | 528 | `v4` | 300 | ver `niimbot_registry.json` | — | ✅ no registro (vendorado v2.7.0) |
+| **Niimbot D110** | 2304 | `b1` | 203 | ver `niimbot_registry.json` | — | ✅ no registro (vendorado v2.7.0) |
+| **Niimbot B2 Pro** | 6912 | `v4` | 300 | 50 × 30 mm (`T50x30_b2pro`) | 576 × 354 | ✅ no registro (vendorado v2.7.0) |
+| **Niimbot N1** | 3586 | `b1` | 203 | 14 × 50 mm | 96 × 400 | ✅ no registro (vendorado v2.7.0) |
 
 > **Apenas estes modelos são aceitos.** Na conexão, o app identifica o `model id` da
 > impressora; se não for um dos validados acima, a impressão é **recusada com aviso**
 > — para nunca imprimir errado numa Niimbot não suportada. Os **tamanhos** disponíveis
-> são os de `niimbot_registry.json` (vendorado do upstream, v2.6.0).
+> são os de `niimbot_registry.json` (vendorado do upstream, v2.7.0).
+
+> **D110_M (id 2320) não é aceita.** O registro v2.7.0 a traz sem `_untested`, mas o
+> upstream só a identificou, nunca imprimiu. `niimbot_registry.py` (`_NOT_PRINTED`) a
+> oculta junto com os tamanhos `T15x50_d110m` e `T12x40_d110m`. Para liberar: imprimir
+> numa D110_M de verdade e tirar `d110m` da lista.
 
 ## Como o usuário usa
 

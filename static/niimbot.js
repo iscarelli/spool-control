@@ -1,6 +1,6 @@
 /* ── VENDORED — do not edit here ──────────────────────────────────────────────
- * Source: github.com/iscarelli/niimbot-web-bluetooth  src/niimbot.js @ v2.6.0
- *         (commit db13a55). The upstream repo is the canonical source of truth.
+ * Source: github.com/iscarelli/niimbot-web-bluetooth  src/niimbot.js @ v2.7.0
+ *         (commit aa8d33b). The upstream repo is the canonical source of truth.
  * The production server clones the PUBLIC spool-control repo anonymously, so the
  * driver must live in this repo. To refresh, run deploy/vendor-niimbot.sh (it
  * re-downloads this file + niimbot_registry.json at a pinned tag) — never hand-edit.
@@ -56,7 +56,7 @@
 (function (root) {
   "use strict";
 
-  const VERSION = "2.6.0";   // shown in the demo/console; bump on each release (or dev change)
+  const VERSION = "2.7.0";   // shown in the demo/console; bump on each release (or dev change)
   const SVC_UUID = "e7810a71-73ae-499d-8c15-faa9aef0c3f2";
   const CHAR_UUID = "bef8d6c9-9c21-4c9e-b632-bd58c1009f9f";
   const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -88,13 +88,24 @@
   // the few lines that answer "how did this print go out?".
   function logAlways(m) { flushImg(); console.log(`[niimbot] ·  ${m}`); }
 
+  // ── One driver instance per printer ─────────────────────────────────────────
+  // Everything from here to the end of the file is per-CONNECTION state and the code
+  // that drives it (device, characteristic, waiter queue, detected model, write/bundle
+  // settings, page counters), so it lives inside createInstance(): each call is an
+  // independent driver, which is what lets one page run a B1 and a D11 at once. The
+  // body is deliberately NOT re-indented (a 1400-line whitespace diff would bury the
+  // change). Above this line stays shared: constants, the log helpers, and DEBUG (one
+  // switch for all instances). `Niimbot` itself is the default instance, so every
+  // pre-existing caller is unaffected.
+  function createInstance() {
+
   // Timing trace for batch diagnostics (concise: a few lines per batch), gated behind
   // DEBUG. Reveals whether an inter-label gap is us sending the next page late or the
   // printer idling after a page. Times are ms since the batch began.
   let _t0 = 0;
   function tlog(m) { if (DEBUG) console.log(`[niimbot t+${String(Date.now() - _t0).padStart(5)}ms] ${m}`); }
 
-  // Connection reused across prints (module singleton).
+  // Connection reused across prints (one per driver instance — see createInstance).
   let device = null;
   let characteristic = null;
   // Waiters registered by sendWait()/getPrintStatus(), in registration order. Each
@@ -108,6 +119,20 @@
   // replaced; the capacity is unused until a caller needs it.
   let pendingQueue = [];
   let lastUnsolicited = null; // last unsolicited response (e.g. status during the poll)
+
+  // Row-received counter (0xD3), unsolicited: the printer volunteers it during row
+  // upload, unasked. 3-byte payload [rowHi, rowLo, ?] — the first two are the LAST ROW
+  // INDEX it has received so far, big-endian, 0-based (`00 c7` = 199, `01 03` = 259 —
+  // docs/NOTES.md, §"0xD3 is a row-received counter" and §"Ink is free, row changes are
+  // not"). The third byte is undecoded. Only the D11_H and B2 Pro have been seen sending
+  // it; most models never do, which is why a page with no 0xD3 at all must NOT be
+  // treated as a failure (see rowsProblem below). Tracked as the MAX seen, not the last:
+  // one page can emit it more than once (one per internal frame — a 200-row run cap
+  // split one all-black page into 199 then 259), and the true answer is the highest.
+  // Reset per PAGE (see resetRowsSeen, called at the top of sendPagePacked), not per
+  // job, since a job can carry several pages over the same wire.
+  let _rowsSeenMax = null;
+  function resetRowsSeen() { _rowsSeenMax = null; }
 
   // Register a waiter and return a token to clear it (on timeout) without disturbing
   // any other waiter in the queue.
@@ -142,6 +167,10 @@
     const data = [];
     for (let i = 0; i < len && 4 + i < v.byteLength; i++) data.push(v.getUint8(4 + i));
     logRx(cmd, data);
+    if (cmd === 0xd3 && data.length >= 2) {
+      const rowIdx = (data[0] << 8) | data[1];
+      if (_rowsSeenMax === null || rowIdx > _rowsSeenMax) _rowsSeenMax = rowIdx;
+    }
     const idx = pendingQueue.findIndex((w) => w.cmd === cmd || w.cmd === null);
     if (idx >= 0) {
       const [w] = pendingQueue.splice(idx, 1);
@@ -268,6 +297,17 @@
   // Single 61 B frames already work, so the MTU is ≥ ~64; 240 is safe for MTU ≥ 247.
   let BUNDLE_MAX = 240;
   let _bundleAllowed = false;   // set per connected model (see MODEL_IDS `bundle`)
+  // Bundle override: an escape hatch to TEST bundling on a model that has not been
+  // validated for it (see T-037 — the D11_H sends one frame per write and a 208-frame
+  // page cuts short on paper, and there is no way to try bundling there today). null
+  // (default) means "use the per-model default"; true/false forces it. DIAGNOSTIC: the
+  // per-model default in MODEL_IDS keeps deciding for real use, and bundling is only
+  // validated on the B1 and M2-H. Not reset at connect — same as writeOverride, so a
+  // tester can fix it before connecting and have it survive.
+  let bundleOverride = null;
+  function effectiveBundle() {
+    return bundleOverride === null ? _bundleAllowed : bundleOverride;
+  }
   let _bundle = [];      // pending raw frames awaiting a flush
   let _bundleLen = 0;
   async function flushBundle() {
@@ -287,7 +327,7 @@
   async function sendBundled(cmd, data) {
     logTx(cmd, data);
     const frame = pack(cmd, data);
-    const max = _bundleAllowed ? BUNDLE_MAX : 0;   // 0 → one frame per write (B1 Pro, unknown models)
+    const max = effectiveBundle() ? BUNDLE_MAX : 0;   // 0 → one frame per write (B1 Pro, unknown models)
     if (_bundleLen && _bundleLen + frame.length > Math.max(max, frame.length)) await flushBundle();
     _bundle.push(frame); _bundleLen += frame.length;
   }
@@ -352,8 +392,19 @@
     // D11_H, discovered 2026-08-13 by open discovery (it advertises "D11_H-…", and
     // reports protocol 5). The v4 sequence PRINTS on it — solid black came out on the
     // first attempt — which is what the protocol doc predicted and nobody had tried.
-    // `paced`/`bundle` are the conservative defaults: neither has been measured here.
-    528:  { label: "Niimbot D11_H", task: "v4", dpi: 300, paced: false, bundle: false, batteryScale: "enum" },     // MEASURED 2026-09-10 against the official NIIMBOT app: chargeLevel read 3 and the app showed 75% — not a full battery, so not a scale-endpoint coincidence, confirming enum
+    // `paced` is still the conservative default: not measured here. `bundle: true` IS
+    // measured — 2026-09-11 in the small hours, on real paper, a real D11_H: with
+    // `bundle: false` a real 10-page batch (99-208 frames per page,
+    // `test/fixtures/qdc-etiquetas/`) came out as ZERO labels, one frame-per-write and
+    // unconfirmed writes dropped silently. With `Niimbot.BUNDLE = true` (T-037) and
+    // nothing else changed, the SAME batch printed whole TWICE, continuous like the
+    // official app, in 10.5 s, with `rows confirmed: 259/259` on all ten pages — a
+    // page's upload dropped from ~2080 ms to ~334 ms, under the ~900 ms the printer
+    // takes to print one T12x22 LABEL (not one row), which is what removes the pause
+    // between labels. Also
+    // confirmed on the worst case tried: 3 pages of 260 distinct rows each (the
+    // per-page ceiling at this height), same row-confirmation.
+    528:  { label: "Niimbot D11_H", task: "v4", dpi: 300, paced: false, bundle: true,  batteryScale: "enum" },     // MEASURED 2026-09-10 against the official NIIMBOT app: chargeLevel read 3 and the app showed 75% — not a full battery, so not a scale-endpoint coincidence, confirming enum
     // D110, model id 2304, printed end to end on hardware 2026-08-14 (advertised name
     // "D110-FC06023035"). `task: "b1"` is MEASURED, not assumed. Driven as `v4` the
     // printer acked SetDensity (0x21→0x31), SetLabelType (0x23→0x33), PrintStart 9b
@@ -366,7 +417,7 @@
     // not a proven requirement: the b1 run wrote paced and the printer's own row
     // counter (0xd3) reached 590 of 591, so nothing was dropped — unpaced was never
     // tried on this model. `bundle: false` is the conservative default, never measured
-    // here — same standing as the D11_H entry.
+    // here.
     // pagesPerJob: 1 — measured 2026-08-14. The D110 acks PrintStart pages=N and
     // SetPageSize copies=N exactly like any other b1-task model, but only actually
     // PRINTS the first page: a 3-copy upload prints ONE label and the page counter
@@ -375,6 +426,18 @@
     // is per-MODEL, not per-task — do not add the field to another b1-task model
     // without measuring it broken the same way.
     2304: { label: "Niimbot D110",   task: "b1", dpi: 203, paced: true,  bundle: false, pagesPerJob: 1, batteryScale: "enum" },  // "enum" is the upstream default; not verified on this model
+    // D110_M, model id 2320 (0x0910), advertised name e.g. "D110_M-H822021655".
+    // IDENTIFIED on a real printer 2026-10-07 (connect + status only) — NEVER PRINTED.
+    // Seen: 0x40[0x08] answered `09 10` = 2320; 0xb5 version bytes `03 01` = 301 =
+    // protocol 4; heartbeat 11 bytes. NOT measured here (niimbluelib printer_models.ts and
+    // print_tasks/index.ts, read 2026-10-07): dpi 203, printhead 96 px, and that the D110_M
+    // at protocol v4 uses the `v4` sequence (otherwise `b1`). Hence task "v4" — the plain
+    // D110 (2304) needed "b1", so do NOT assume this entry behaves like it.
+    // paced/bundle/pagesPerJob are CONSERVATIVE choices copied from the D110's failure
+    // modes, not measurements: pagesPerJob 1 because its sibling D110 prints only the
+    // first page of a multi-page job. Not in INVERTED_LID_MODELS: lidClosed=true was read
+    // with the lid shut.
+    2320: { label: "Niimbot D110_M", task: "v4", dpi: 203, paced: true,  bundle: false, pagesPerJob: 1, batteryScale: "enum" },  // dpi/task from upstream, NOT printed here; "enum" is the upstream default, not verified
     // B2 Pro, model id 6912 (0x1B00), advertised name e.g. "B2 Pro-I304050285",
     // protocol 5. Printed end to end on hardware 2026-08-14.
     // `task: "v4"` is MEASURED: SetDensity (0x21→0x31), SetLabelType (0x23→0x33),
@@ -394,8 +457,7 @@
     // warnOverrideVsModel(), whose text asserts the model "NEEDS pacing … it drops rows
     // on an unpaced burst" — a claim nobody here has evidence for on this model. Do not
     // read this `false` as measured.
-    // `bundle: false` is the conservative default, never measured — same standing as
-    // the D11_H (528) entry.
+    // `bundle: false` is the conservative default, never measured.
     6912: { label: "Niimbot B2 Pro", task: "v4", dpi: 300, paced: false, bundle: false, batteryScale: "percent" }, // from niimbluelib#28's upstream claim; NOT measured here
     // N1, model id 3586 (0x0E02), advertised name e.g. "N1-H324110115", firmware 4.07.
     // Printed end to end on hardware 2026-08-14.
@@ -470,8 +532,8 @@
     // `isSecureContext` is what the browser itself gates the API on, so it is the
     // one signal that tells them apart (read off `root`, the module's window/globalThis
     // — a bare `window` reference throws in the Node harnesses this file also runs
-    // under). Conflating the two causes sent the launch's first real user
-    // (r/selfhosted, 2026-09-09, on HTTPS) to check his connection when the actual
+    // under). Conflating the two causes sent a real user
+    // (on HTTPS) to check their connection when the actual
     // cause was Brave — which ships without Web Bluetooth, behind a flag — not
     // exposing the API at all.
     if (!navigator.bluetooth) {
@@ -539,7 +601,7 @@
     // NOT DEBUG-gated: `effective=` is the answer to "which write path did this print
     // take?", and the previous wrong conclusion about iOS was reached precisely because
     // nobody could see it. One line per connect.
-    logAlways(`writeMode=${writeMode} override=${writeOverride || "auto"} effective=${effectiveWriteMode()} forcePacing=${writeOverride === "paced"} bundle=${_bundleAllowed} mac=${IS_MAC} [${MAC_SOURCE}] pace=${PACE_MS} (task=${task || "?"}, model=${(meta && meta.label) || "?"}, write=${!!props.write}, writeNoResp=${!!props.writeWithoutResponse})`);
+    logAlways(`writeMode=${writeMode} override=${writeOverride || "auto"} effective=${effectiveWriteMode()} forcePacing=${writeOverride === "paced"} bundle=${effectiveBundle()} (detected=${_bundleAllowed}) mac=${IS_MAC} [${MAC_SOURCE}] pace=${PACE_MS} (task=${task || "?"}, model=${(meta && meta.label) || "?"}, write=${!!props.write}, writeNoResp=${!!props.writeWithoutResponse})`);
     warnOverrideVsModel();   // now that the model is identified, an override that fights it is worth saying
     if (task === "b1") await b1Handshake();
   }
@@ -939,7 +1001,7 @@
   // Niimbot app keeps a single job open and streams pages back-to-back.
 
   // Two task variants (see registry.json `task`):
-  //   "v4" (D110M / B1 Pro / B21 Pro, protocol 5-ish, 300 dpi): PrintStart 9b
+  //   "v4" (D110_M / B1 Pro / B21 Pro, protocol 4-5; independent of dpi — the D110_M is 203): PrintStart 9b
   //         (speed + page count); a single job streams N pages; status-poll paced.
   //   "b1" (B1 / B21 / D11, *protocol 3*, 203 dpi): PrintStart 7b · PageStart [1]
   //         · SetPageSize 6b [H,W,copies] (cols = printhead width 384, multiple of 8)
@@ -1004,6 +1066,7 @@
   // once every page has been sent — see sendPageEndAsync below.
   async function sendPagePacked(model, size, buf, stride, copies, onProgress, tag, deferAck) {
     const W = size.w_px, H = size.h_px;
+    resetRowsSeen();   // 0xD3 tracking is per PAGE, not per job — see its declaration above
     const c = Math.max(1, copies | 0);   // printer repeats this page `c` times from one upload
     if (isB1(model)) {
       await sendWait(0x03, [0x01], 0x04, 1000);                             // PageStart (B1 only)
@@ -1021,6 +1084,13 @@
     onProgress && onProgress("sending image…");
     await sendImage(buf, H, stride);                                         // shared total-mode 0x84/0x85 encoder
 
+    // PAGE_PIPELINE only: the 0xD3 row-check below (see rowsProblem) is deliberately
+    // SKIPPED for this path, by returning before it runs. Under pipelining the next
+    // page's sendPagePacked call — and its resetRowsSeen() — can run before this page's
+    // PageEnd ack (and any 0xD3 that rides with it) has actually arrived, so the max
+    // this function would see could belong to the wrong page. An alarm attributed to the
+    // wrong page is worse than no alarm (docs/TASKS.md T-038), so PAGE_PIPELINE gets
+    // neither — see the diagnostic's own caveats at the PAGE_PIPELINE declaration below.
     if (deferAck) return { ackPromise: sendPageEndAsync(tag) };
 
     // RETURN whether PageEnd was acknowledged. Discarding this is how a page that the
@@ -1033,6 +1103,15 @@
     tlog(pageEnd != null
       ? `${prefix}PageEnd acked in ${ackMs} ms`
       : `${prefix}PageEnd UNACKED after ${ackMs} ms (PAGE_ACK_MS)`);
+    // Only once PageEnd itself is confirmed does the row-received counter get to speak —
+    // an unacked PageEnd is already the unconfirmed path above/below this function's
+    // callers. This is what catches the truncated-but-100%-reported upload: PageEnd can
+    // be acked while rows were still dropped underneath it (measured on a D11_H,
+    // 2026-09-10, "paced" — see docs/TASKS.md T-038 and docs/NOTES.md).
+    if (pageEnd != null) {
+      const rowsErr = rowsProblem(H, tag);
+      if (rowsErr) { await endJob(); throw rowsErr; }  // PrintEnd first, so the paper still feeds out
+    }
     return pageEnd != null;
   }
 
@@ -1117,6 +1196,30 @@
   // caller needs to know it stalled at page 4 of 5, and that the paper was fed out.
   function unconfirmed(reason) {
     return new Error(`print not confirmed: ${reason}. PrintEnd was sent, so the paper has been fed out — check the labels, they may be blank, short or repeated.`);
+  }
+
+  // Called ONLY once PageEnd itself has been acked (see sendPagePacked) — an unacked
+  // PageEnd is already handled as unconfirmed elsewhere. Compares the highest 0xD3 row
+  // index seen on this page (_rowsSeenMax, reset per page — see its declaration) against
+  // `h`, the page height in rows. 0xD3's index is 0-based, so full reception is
+  // `_rowsSeenMax === h - 1`.
+  //
+  // Returns an Error to throw, or null in TWO different-meaning cases that must stay
+  // distinguishable in the log (docs/TASKS.md T-038's "distinguish FAILED from COULD NOT
+  // VERIFY"): no 0xD3 at all (most models never emit it — nothing here can say whether
+  // the page is complete) vs. a 0xD3 that confirms every row arrived.
+  function rowsProblem(h, tag) {
+    const prefix = tag ? `${tag}: ` : "";
+    const wantIdx = h - 1;
+    if (_rowsSeenMax === null) {
+      tlog(`${prefix}no 0xD3 seen; upload not verified`);
+      return null;
+    }
+    if (_rowsSeenMax >= wantIdx) {
+      tlog(`${prefix}rows confirmed: ${_rowsSeenMax}/${wantIdx}`);
+      return null;
+    }
+    return unconfirmed(`${prefix}printer's 0xD3 counter last reached row ${_rowsSeenMax}, but the page needed row ${wantIdx} — the label may have come out short`);
   }
 
   async function endJob() {
@@ -1333,10 +1436,26 @@
     onProgress && onProgress("ok");
   }
 
-  root.Niimbot = {
+  return {
     VERSION, SVC_UUID, CHAR_UUID,
     get DEBUG() { return DEBUG; }, set DEBUG(v) { DEBUG = !!v; },
     get BUNDLE_MAX() { return BUNDLE_MAX; }, set BUNDLE_MAX(v) { BUNDLE_MAX = Math.max(0, v | 0); },
+    // Override the per-model bundling decision: null (auto, the default) | true | false.
+    // DIAGNOSTIC — see the bundleOverride declaration above. Anything else throws rather
+    // than being silently ignored.
+    get BUNDLE() { return bundleOverride; },
+    set BUNDLE(v) {
+      if (v !== null && v !== true && v !== false) {
+        throw new TypeError(`Niimbot.BUNDLE must be null, true, or false — got ${JSON.stringify(v)}.`);
+      }
+      bundleOverride = v;
+      logAlways(`BUNDLE override = ${v === null ? "auto" : v} → effective=${effectiveBundle()} (detected=${_bundleAllowed})`);
+    },
+    // What the driver DETECTED for the connected model, and what sendBundled is
+    // actually using now — the pair a tester needs to tell "the override took effect"
+    // from "it was already that". Same pairing as DETECTED_WRITE_MODE/EFFECTIVE_WRITE_MODE.
+    get DETECTED_BUNDLE() { return _bundleAllowed; },
+    get EFFECTIVE_BUNDLE() { return effectiveBundle(); },
     get PACE_MS() { return PACE_MS; }, set PACE_MS(v) { PACE_MS = Math.max(0, v | 0); },
     // How long to wait for ONE page's PageEnd ack — NOT PAGE_WAIT_MS below, which is the
     // whole job's printed-page counter deadline. See sendPagePacked's comment.
@@ -1409,4 +1528,11 @@
     battery,
     connect, disconnect, printImage, printBatch,
   };
+  } // createInstance
+
+  // The global is the default instance plus the factory. `create()` returns a fresh,
+  // fully independent driver (own connection, own settings) for a second printer.
+  const Niimbot = createInstance();
+  Niimbot.create = createInstance;
+  root.Niimbot = Niimbot;
 })(typeof window !== "undefined" ? window : globalThis);
