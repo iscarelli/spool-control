@@ -183,3 +183,10 @@ mordeu.
   existe, não que foi incrementado.
 
 - **`Image.open(...)` sem `formats=` abre qualquer formato do Pillow.** Em bytes que vêm de fora (logo baixado, upload), isso expõe TODOS os decodificadores (TIFF, GIF, PSD...) a um servidor remoto. Passe `formats=labels.LOGO_FORMATS` e valide com `labels.is_valid_logo()` antes de gravar (`app.py` `_fetch_brand_logo`, `routes/admin.py` upload, `labels.py`).
+
+- 🔥 **Dependência transitiva sem piso nunca sobe no servidor, e o Dependabot não a enxerga.** O
+  update roda `pip install -r` (`deploy/update-lxc.sh:112`), que mantém o que já satisfaz o piso.
+  Toda transitiva de runtime tem piso em `requirements.txt`, e `.github/workflows/audit.yml`
+  audita os **pisos** (`--resolution lowest`): resolver a versão mais nova daria verde com o
+  servidor vulnerável. **Custo:** servidores podiam seguir em `pyasn1` 0.6.4 (4 CVEs altas de DoS)
+  até a v1.41.3.
