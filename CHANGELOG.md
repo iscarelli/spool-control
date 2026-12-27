@@ -10,6 +10,12 @@ Versioning follows [SemVer](https://semver.org/): **MAJOR.MINOR.PATCH**
 
 ---
 
+## [1.41.4] — 2026-12-27
+
+- Updated: Niimbot printing driver updated from v2.6.0 to v2.7.0. If a printer reports that it received fewer rows than the label has, the print is now reported as unconfirmed instead of success. On the D11_H, multi-label prints are sent faster and without pauses.
+- The new D110_M in that release is not offered: it has only been identified, never printed, so it is still refused like any unsupported printer. The printer and label size lists are unchanged.
+- Updated: built-in filament database (SpoolmanDB) refreshed, from 5344 filaments by 67 brands to 7708 by 92. Spools and filaments you already have are not touched.
+
 ## [1.41.3] — 2026-12-27
 
 - Security: pyasn1 is now required at 0.6.5 or newer. Version 0.6.4, which a server could still have installed, has four high-severity denial-of-service vulnerabilities (CVE-2026-119194 to CVE-2026-119197), reachable during passkey registration by a signed-in user.

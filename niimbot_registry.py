@@ -37,16 +37,28 @@ def _visible(entries: dict) -> dict:
 with open(_REGISTRY_PATH, encoding="utf-8") as _fh:
     _DATA = json.load(_fh)
 
+# Modelos que o registro lista SEM `_untested` mas que nunca imprimiram (o `_note` do
+# modelo diz isso). Ficam ocultos aqui, junto com os tamanhos `<nome>_<modelo>`, até
+# uma impressão real: o app só aceita modelo validado em hardware.
+_NOT_PRINTED = {"d110m"}  # D110_M (id 2320): só identificado (registro v2.7.0)
+
+
+def _printed_size(size_key: str) -> bool:
+    return not any(size_key.endswith("_" + m) for m in _NOT_PRINTED)
+
+
 # Modelos visíveis (sem metadados/untested) — controlam quais FAMÍLIAS aparecem.
-PRINTER_MODELS = _visible(_DATA.get("models", {}))
+PRINTER_MODELS = {k: v for k, v in _visible(_DATA.get("models", {})).items()
+                  if k not in _NOT_PRINTED}
 
 # Tamanhos: TODAS as variantes concretas (inclusive `_untested`) ficam disponíveis
 # para RESOLUÇÃO interna, render e get_size — a variante NÃO é oferecida ao usuário,
 # é escolhida automaticamente a partir da impressora detectada, então o `_untested`
 # (que serve p/ não oferecer algo não validado num dropdown) não se aplica à
 # resolução. O dropdown de tamanho FÍSICO usa só as visíveis (`_VISIBLE_SIZES`).
-LABEL_SIZES = {k: v for k, v in _DATA.get("sizes", {}).items() if not k.startswith("_")}
-_VISIBLE_SIZES = _visible(_DATA.get("sizes", {}))
+LABEL_SIZES = {k: v for k, v in _DATA.get("sizes", {}).items()
+               if not k.startswith("_") and _printed_size(k)}
+_VISIBLE_SIZES = {k: v for k, v in _visible(_DATA.get("sizes", {})).items() if _printed_size(k)}
 
 # Defaults do JSON; se o default tiver sido filtrado, cai na 1ª chave.
 DEFAULT_MODEL = _DATA.get("default_model") if _DATA.get("default_model") in PRINTER_MODELS \
