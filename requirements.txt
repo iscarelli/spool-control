@@ -7,7 +7,7 @@ qrcode[pil]>=8.2
 Pillow>=13.0.0
 structlog>=26.1.0
 pyotp>=2.12.5
-webauthn>=3.0.1
+webauthn>=3.1.0
 
 # Web Push. Floors only, like the rest: pip resolves the transitives per interpreter
 # (exact pins would break older Pythons, e.g. 3.10 on Ubuntu 22.04).
