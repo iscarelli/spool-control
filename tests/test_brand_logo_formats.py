@@ -13,7 +13,7 @@ import labels
 
 def _img(fmt):
     buf = io.BytesIO()
-    Image.new("RGB", (8, 8), "blue").save(buf, fmt)
+    Image.new("RGB", (16, 16), "blue").save(buf, fmt)  # ICO < 16 px sai vazio no Pillow 12 (3.10)
     return buf.getvalue()
 
 

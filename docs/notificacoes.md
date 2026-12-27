@@ -116,7 +116,7 @@ continua só repassando GET.
 
 ## Dependência
 
-`pywebpush==2.5.0` e `py-vapid==1.9.6` com todas as transitivas fixadas em `requirements.txt`
+`pywebpush>=2.5.0` e `py-vapid>=1.9.6` em `requirements.txt`, com todas as transitivas também listadas como pisos
 (`aiohttp` e afins vêm só porque o `pywebpush` os importa; o app não usa o envio assíncrono).
 O `deploy/update-lxc.sh` instala o `requirements.txt` antes do smoke `import app`, então a dep nova
 chega sozinha no update pela web.

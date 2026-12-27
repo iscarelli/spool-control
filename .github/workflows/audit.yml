@@ -1,0 +1,47 @@
+name: Dependency audit
+
+# Audits the FLOORS of requirements*.txt, not the newest versions. A server update runs
+# `pip install -r`, which keeps any installed version that satisfies the floor, so the
+# oldest allowed version is what a server can still be running. A normal resolve would
+# always pick the fixed release and stay green while servers are vulnerable.
+
+on:
+  schedule:
+    - cron: "23 6 * * 1"
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - "requirements*.txt"
+      - ".github/workflows/audit.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.11"
+
+      - name: Install uv and pip-audit
+        run: pip install uv pip-audit
+
+      - name: Resolve the lowest versions allowed
+        run: >
+          uv pip compile requirements.txt --resolution lowest
+          --python-version 3.11 --python-platform linux
+          -o "$RUNNER_TEMP/floors.txt"
+
+      # Ignored: Pillow ImageMath (CVE-2026-137940 / GHSA-rr9w-vmjp-9cg9). No fixed
+      # release yet, and the app does not use ImageMath.
+      # Remove both --ignore-vuln lines as soon as a fixed Pillow exists.
+      - name: Audit them
+        run: >
+          pip-audit -r "$RUNNER_TEMP/floors.txt" --no-deps --disable-pip --strict
+          --ignore-vuln CVE-2026-137940
+          --ignore-vuln GHSA-rr9w-vmjp-9cg9

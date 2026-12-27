@@ -10,6 +10,13 @@ Versioning follows [SemVer](https://semver.org/): **MAJOR.MINOR.PATCH**
 
 ---
 
+## [1.41.3] — 2026-12-27
+
+- Security: pyasn1 is now required at 0.6.5 or newer. Version 0.6.4, which a server could still have installed, has four high-severity denial-of-service vulnerabilities (CVE-2026-119194 to CVE-2026-119197), reachable during passkey registration by a signed-in user.
+- Security: all indirect dependencies now have a minimum version too, so their fixes reach installed servers on update, and these minimums are checked for known vulnerabilities every week.
+- Fixed: on Python 3.10 (Ubuntu 22.04) the dependencies of 1.41.2 could not be installed, so the update stopped and kept the previous version running. It now installs, but with Pillow 12.3.0 and ReportLab 5.1.0: the Pillow security fixes announced in 1.41.2 need Python 3.11 or newer.
+- Updated: minimum versions of webauthn (3.1.0), reportlab (5.2.0), qrcode (8.3.1) and, for development, pypdf (7.4.2).
+
 ## [1.41.2] — 2026-12-13
 
 - Security: Pillow is now required at 13.0.0 or newer. Version 12.3.0 had 42 published vulnerabilities fixed in 13. The update does not upgrade packages that are already installed, so raising the minimum is what makes servers pick up the fix.
