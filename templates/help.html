@@ -12,7 +12,7 @@
              aria-label="{{ _('Procurar na ajuda') }}" placeholder="{{ _('Procurar na ajuda') }} — {{ _('Exemplo: tara, etiqueta, câmera') }}">
     </div>
     <div class="alert alert-info d-none" id="helpNothing" role="status">{{ _('Nada encontrado. Tente outra palavra.') }}</div>
-    <ul class="list-group mb-3 d-none" id="helpResults">
+    <ul class="list-group sc-help-results mb-3 d-none" id="helpResults">
       {% for topic in topics %}{% for q in topic.questions %}
       <li class="list-group-item sc-help-result" data-text="{{ q.text }}">
         <a class="d-block" href="{{ help_url(q.id) }}">{{ q.title }}</a>
