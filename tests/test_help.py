@@ -1,8 +1,10 @@
-"""In-app help: the /help page, the "?" popovers and the missing-tare warning."""
+"""In-app help: the /help index and topic pages, the "?" popovers and the missing-tare warning."""
 import ast
 import glob
 import re
+from html import unescape
 
+import help_content
 import translations as i18n
 
 SECTIONS = ["getting-started", "weighing", "labels", "stock", "troubleshooting", "glossary"]
@@ -46,14 +48,16 @@ def test_help_for_viewer_has_no_admin_section(viewer_client):
 
 def test_help_lists_printers_from_the_registry(auth_client):
     import niimbot_registry as reg
-    html = auth_client.get("/help").get_data(as_text=True)
+    html = auth_client.get("/help/labels").get_data(as_text=True)
     for model in reg.PRINTER_MODELS.values():
         assert model["label"] in html
+    assert "{printers}" not in html
 
 
 def test_every_help_string_is_translated():
     """Literal _() keys of the help templates exist in EN and ES."""
-    for path in ("templates/help.html", "templates/_help.html"):
+    for path in ("templates/help.html", "templates/help_topic.html", "templates/_help.html",
+                 "help_content.py"):
         keys = re.findall(r"_\('([^']*)'\)", open(path, encoding="utf-8").read())
         assert keys
         for key in keys:
@@ -68,8 +72,14 @@ def test_every_help_anchor_exists(auth_client):
         src = open(path, encoding="utf-8").read()
         anchors |= set(re.findall(r"help_link\('([\w-]+)'\)", src))
         anchors |= set(re.findall(r"help_btn\(.*, '([\w-]+)'(?:, up=True)?\) \}\}", src))
-    assert {"tare", "gross-weight", "labels", "qr-scan"} <= anchors
-    assert anchors <= _ids(auth_client)
+    assert {"tare", "gross-weight", "weigh", "label-queue", "qr-scan"} <= anchors
+    for anchor in anchors:
+        topic, is_question = help_content.topic_of(anchor)
+        assert topic, anchor
+        resp = auth_client.get(f"/help/{topic}")
+        assert resp.status_code == 200, anchor
+        if is_question:
+            assert f'id="{anchor}"' in resp.get_data(as_text=True), anchor
 
 
 def test_field_help_is_a_plain_button_outside_the_label(auth_client, db):
@@ -177,3 +187,98 @@ def test_help_quotes_the_labels_as_they_appear_on_screen():
                 if f"“{table[label]}”" not in text:
                     wrong.append((label, table[label], text))
     assert wrong == []
+
+
+TOPIC_IDS = [t["id"] for t in help_content.TOPICS]
+ADMIN_QUESTIONS = next(t for t in help_content.TOPICS if t["id"] == "admin")["questions"]
+
+
+def _page(client, url):
+    resp = client.get(url)
+    assert resp.status_code == 200, url
+    return resp.get_data(as_text=True)
+
+
+def _help_hrefs(html):
+    return set(re.findall(r'href="(/help[^"]*)"', html))
+
+
+def _assert_links_resolve(client, hrefs):
+    pages = {}
+    for href in hrefs:
+        url, _, anchor = href.partition("#")
+        if url not in pages:
+            pages[url] = _page(client, url)
+        if anchor:
+            assert f'id="{anchor}"' in pages[url], href
+
+
+def test_every_topic_page_and_link_in_every_language(auth_client, viewer_client):
+    for client, topics in ((auth_client, TOPIC_IDS),
+                           (viewer_client, [t for t in TOPIC_IDS if t != "admin"])):
+        for lang in ("pt", "en", "es"):
+            client.get(f"/lang/{lang}")
+            home = _page(client, "/help")
+            hrefs = _help_hrefs(home)
+            assert {f"/help/{t}" for t in topics} <= hrefs
+            for topic in help_content.TOPICS:
+                if topic["id"] not in topics:
+                    continue
+                page = _page(client, f"/help/{topic['id']}")
+                for q in topic["questions"]:
+                    assert f'id="{q["id"]}"' in page, (lang, q["id"])
+                    assert f"/help/{topic['id']}#{q['id']}" in hrefs, (lang, q["id"])
+                hrefs_of_page = _help_hrefs(page)
+                _assert_links_resolve(client, hrefs_of_page)
+            _assert_links_resolve(client, hrefs)
+
+
+def test_home_has_no_answers_but_searches_their_text(auth_client):
+    html = _page(auth_client, "/help")
+    assert "sc-help-q " not in html and "<p>" not in html.split('id="helpIndex"')[1]
+    texts = re.findall(r'data-text="([^"]*)"', html)
+    assert len(texts) == sum(len(t["questions"]) for t in help_content.TOPICS)
+    assert any("a balança marca 1.180 g" in unescape(text) for text in texts)
+
+
+def test_viewer_gets_nothing_from_the_admin_topic(viewer_client):
+    assert viewer_client.get("/help/admin").status_code == 403
+    pages = [_page(viewer_client, "/help")]
+    pages += [_page(viewer_client, f"/help/{t}") for t in TOPIC_IDS if t != "admin"]
+    for html in pages:
+        html = unescape(html)
+        assert "/help/admin" not in html
+        for q in ADMIN_QUESTIONS:
+            assert q["title"] not in html, q["id"]
+            for kind, value in q["blocks"]:
+                for text in ([value] if kind == "p" else value):
+                    assert text not in html, q["id"]
+
+
+def test_unknown_topic_is_404(auth_client):
+    for url in ("/help/nope", "/help/tare"):   # a question id is not a topic
+        assert auth_client.get(url).status_code == 404, url
+
+
+def test_topic_page_requires_login(client):
+    resp = client.get("/help/weighing")
+    assert resp.status_code == 302 and "/login" in resp.headers["Location"]
+
+
+def test_help_works_in_demo_mode(app_module, auth_client, monkeypatch):
+    monkeypatch.setattr(app_module, "DEMO_MODE", True)
+    for url in ["/help"] + [f"/help/{t}" for t in TOPIC_IDS]:
+        assert auth_client.get(url).status_code == 200, url
+
+
+def test_glossary_terms_are_linked_in_every_language(auth_client):
+    for key, (term, words) in help_content.TERM_LINKS.items():
+        for lang in ("pt", "en", "es"):
+            text = key if lang == "pt" else i18n.get_translator(lang)(key)
+            assert words[lang].lower() in text.lower(), (lang, term)
+            assert any(key in ([v] if k == "p" else v) for t in help_content.TOPICS
+                       for q in t["questions"] for k, v in q["blocks"]), term
+        topic, _ = help_content.topic_of(term)
+        assert topic == "glossary"
+    html = _page(auth_client, "/help/weighing")
+    assert 'href="/help/glossary#term-empty-spool">carretel vazio</a>' in html

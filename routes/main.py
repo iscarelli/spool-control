@@ -1,7 +1,9 @@
 """Rotas gerais: dashboard, busca e health check."""
 from datetime import datetime, timezone
-from flask import render_template, request, jsonify, Response
+from flask import render_template, request, jsonify, Response, abort, session, url_for
 import database as db
+import help_content
+import translations as i18n
 import niimbot_registry as reg
 import logger as log_cfg
 from app import app, login_required, APP_VERSION, DEMO_MODE
@@ -40,12 +42,44 @@ def search():
 
 # ── Help ───────────────────────────────────────────────────────────────────
 
+def help_url(anchor):
+    """Address of a help topic, or of one question inside its topic page."""
+    topic, is_question = help_content.topic_of(anchor)
+    if topic is None:
+        return url_for("help_page")
+    return url_for("help_topic", topic=topic, _anchor=anchor if is_question else None)
+
+
+app.jinja_env.globals["help_url"] = help_url
+
+
+def _help_topics():
+    lang = session.get("lang", "pt")
+    # Printer names come from the vendored registry, never typed into the page.
+    printers = [m["label"] for m in reg.PRINTER_MODELS.values()]
+    return help_content.build(i18n.get_translator(lang), lang, session.get("role") == "admin",
+                              printers, help_url)
+
+
 @app.route("/help")
 @login_required
 def help_page():
-    # Printer names come from the vendored registry, never typed into the page.
-    printers = [m["label"] for m in reg.PRINTER_MODELS.values()]
-    return render_template("help.html", printers=printers)
+    return render_template("help.html", topics=_help_topics())
+
+
+@app.route("/help/<topic>")
+@login_required
+def help_topic(topic):
+    if help_content.topic_of(topic) != (topic, False):
+        abort(404)
+    topics = _help_topics()
+    ids = [item["id"] for item in topics]
+    if topic not in ids:   # admin-only topic
+        abort(403)
+    i = ids.index(topic)
+    return render_template("help_topic.html", topics=topics, topic=topics[i],
+                           previous=topics[i - 1] if i else None,
+                           next_topic=topics[i + 1] if i + 1 < len(topics) else None)
 
 
 # ── Health ─────────────────────────────────────────────────────────────────

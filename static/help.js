@@ -1,40 +1,39 @@
-/* Filter box of the /help page: case- and accent-insensitive, no dependency.
-   Without JS the box stays hidden and the whole page is readable. */
+/* Help home (/help): old /help#anchor links go to their topic page, and the search box
+   lists the questions whose title or answer match (case- and accent-insensitive).
+   Without JS the box stays hidden and the index is all there is. */
 (function () {
+  var hash = window.location.hash.slice(1);
+  if (hash) {
+    var target = document.querySelector('[data-help-id="' + CSS.escape(hash) + '"]');
+    if (target) window.location.replace(target.getAttribute('href'));
+  }
+
   var box = document.getElementById('helpSearchBox');
   var input = document.getElementById('helpSearch');
   if (!box || !input) return;
+  var index = document.getElementById('helpIndex');
+  var list = document.getElementById('helpResults');
   var nothing = document.getElementById('helpNothing');
-  var toc = document.getElementById('helpToc');
 
   function plain(s) {
     return s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/\s+/g, ' ').trim();
   }
 
-  var sections = Array.prototype.map.call(document.querySelectorAll('.sc-help-section'), function (section) {
-    return {
-      el: section,
-      topics: Array.prototype.map.call(section.querySelectorAll('.sc-help-topic'), function (t) {
-        return { el: t, text: plain(t.textContent) };
-      })
-    };
+  var results = Array.prototype.map.call(list.querySelectorAll('.sc-help-result'), function (el) {
+    return { el: el, text: plain(el.dataset.text) };
   });
 
   function apply() {
     var words = plain(input.value).split(' ').filter(Boolean);
     var found = 0;
-    sections.forEach(function (s) {
-      var shown = 0;
-      s.topics.forEach(function (t) {
-        var match = words.every(function (w) { return t.text.indexOf(w) >= 0; });
-        t.el.classList.toggle('d-none', !match);
-        if (match) shown++;
-      });
-      s.el.classList.toggle('d-none', shown === 0);
-      found += shown;
+    results.forEach(function (r) {
+      var match = words.length > 0 && words.every(function (w) { return r.text.indexOf(w) >= 0; });
+      r.el.classList.toggle('d-none', !match);
+      if (match) found++;
     });
-    if (toc) toc.classList.toggle('d-none', words.length > 0);
-    nothing.classList.toggle('d-none', found > 0);
+    index.classList.toggle('d-none', words.length > 0);
+    list.classList.toggle('d-none', found === 0);
+    nothing.classList.toggle('d-none', words.length === 0 || found > 0);
   }
 
   box.classList.remove('d-none');

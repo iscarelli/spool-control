@@ -10,6 +10,10 @@ Versioning follows [SemVer](https://semver.org/): **MAJOR.MINOR.PATCH**
 
 ---
 
+## [1.42.1] — 2026-12-27
+
+- Changed: the help is now organized like a wiki. The "Help" page is an index of every question, grouped by topic, and each topic opens on its own short page with a list of its questions, related links and previous/next topic (on a computer, also a menu of topics on the side). The search box looks through the questions and answers of all topics. The "?" buttons go straight to the matching question, and old links to the help still work.
+
 ## [1.42.0] — 2026-12-27
 
 - New: help inside the app. A "?" button at the top, next to the QR icon (always visible, on phones too), and "Help" in the menu under your name open a page written for someone new to the app and to 3D printing: first steps, weighing, labels, stock, common problems, a glossary and, for administrators, a short admin part. It has a search box.
