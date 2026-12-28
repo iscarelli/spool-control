@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+{# One help topic (content: help_content.py). Question ids are stable: "?" buttons and
+   the index link to them. The side menu is for wide screens only. #}
+{% block title %}{{ topic.title }} — {{ _('Ajuda') }} — Spool Control{% endblock %}
+{% block content %}
+<div class="row justify-content-center sc-help-page">
+  <div class="col-lg-3 col-xl-2 d-none d-lg-block">
+    <nav class="sc-help-side sticky-top" aria-label="{{ _('Assuntos da ajuda') }}">
+      <div class="nav nav-pills flex-column">
+        {% for item in topics %}
+        <a class="nav-link{% if item.id == topic.id %} active{% endif %}" href="{{ help_url(item.id) }}"
+           {%- if item.id == topic.id %} aria-current="page"{% endif %}>{{ item.title }}</a>
+        {% endfor %}
+      </div>
+    </nav>
+  </div>
+  <div class="col-lg-8 col-xl-7">
+    <nav aria-label="{{ _('Você está em') }}">
+      <ol class="breadcrumb sc-help-crumbs mb-2">
+        <li class="breadcrumb-item"><a href="{{ url_for('help_page') }}">{{ _('Ajuda') }}</a></li>
+        <li class="breadcrumb-item active" aria-current="page">{{ topic.title }}</li>
+      </ol>
+    </nav>
+    <h1 class="h4 fw-bold mb-3">{{ topic.title }}</h1>
+    <nav class="card mb-3" aria-label="{{ _('Nesta página') }}">
+      <div class="card-body py-2">
+        <ul class="list-unstyled mb-0{% if topic.id == 'glossary' %} sc-help-terms{% endif %}">
+          {% for q in topic.questions %}
+          <li><a class="d-inline-block py-1" href="#{{ q.id }}">{{ q.title }}</a></li>
+          {% endfor %}
+        </ul>
+      </div>
+    </nav>
+
+    {% for q in topic.questions %}
+    <article class="sc-help-q card mb-2" id="{{ q.id }}">
+      <div class="card-body">
+        <h2 class="h6 fw-bold">{{ q.title }}</h2>
+        {% for kind, value in q.blocks %}
+          {% if kind == 'p' %}<p>{{ value }}</p>
+          {% else %}<{{ kind }}>{% for item in value %}<li>{{ item }}</li>{% endfor %}</{{ kind }}>{% endif %}
+        {% endfor %}
+        {% if q.related %}
+        <div class="sc-help-related small">
+          <span class="text-secondary">{{ _('Veja também:') }}</span>
+          {% for rid, rtitle in q.related %}<a href="{{ help_url(rid) }}">{{ rtitle }}</a>{% endfor %}
+        </div>
+        {% endif %}
+      </div>
+    </article>
+    {% endfor %}
+
+    <nav class="d-flex justify-content-between gap-3 mt-3 mb-4" aria-label="{{ _('Assuntos da ajuda') }}">
+      {% if previous %}
+      <a class="sc-help-prev" rel="prev" href="{{ help_url(previous.id) }}">
+        <span class="d-block small text-secondary"><i class="bi bi-arrow-left" aria-hidden="true"></i> {{ _('Assunto anterior') }}</span>{{ previous.title }}</a>
+      {% else %}<span></span>{% endif %}
+      {% if next_topic %}
+      <a class="sc-help-next text-end" rel="next" href="{{ help_url(next_topic.id) }}">
+        <span class="d-block small text-secondary">{{ _('Próximo assunto') }} <i class="bi bi-arrow-right" aria-hidden="true"></i></span>{{ next_topic.title }}</a>
+      {% endif %}
+    </nav>
+  </div>
+</div>
+{% endblock %}

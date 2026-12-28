@@ -440,6 +440,20 @@ h1, h2, h3, h4, h5, h6 { letter-spacing: -0.02em; }
 }
 .card-body .sc-help-popover, .modal-body .sc-help-popover { letter-spacing: normal; }
 
+/* ── Help pages (/help, /help/<topic>) ──────────────────────────────────── */
+@media (min-width: 992px) { .sc-help-index { columns: 2; column-gap: 1rem; } }
+.sc-help-group { break-inside: avoid; scroll-margin-top: .75rem; }
+.sc-help-terms { display: flex; flex-wrap: wrap; column-gap: 1.25rem; }
+.sc-help-side { top: 1rem; }
+.sc-help-side .nav-link { color: var(--sc-text-muted); padding: .375rem .75rem; }
+.sc-help-side .nav-link:hover { color: var(--sc-text); background: var(--sc-surface-2); }
+.sc-help-side .nav-link.active { color: var(--sc-text); background: var(--sc-surface-2); font-weight: 600; }
+.sc-help-crumbs { --bs-breadcrumb-divider: '>'; }
+.sc-help-q { scroll-margin-top: .75rem; }
+.sc-help-q:target { border-color: var(--bs-primary); }
+.sc-help-q .card-body > :last-child { margin-bottom: 0; }
+.sc-help-related { display: flex; flex-wrap: wrap; column-gap: .75rem; row-gap: .25rem; }
+
 /* ── Modals / tooltips ──────────────────────────────────────────────────── */
 .tooltip-inner { background: var(--sc-surface-2); color: var(--sc-text); font-size: 0.75rem; }
 .tooltip .tooltip-arrow::before { border-top-color: var(--sc-surface-2) !important; }

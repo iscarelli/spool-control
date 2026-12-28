@@ -1920,6 +1920,21 @@ _HELP = (
     ('Quantos rolos iguais cadastrar de uma vez, cada um com o seu próprio número. Exemplo: se comprou 3 rolos pretos iguais, escreva 3. O máximo é 50.',
      'How many identical spools to add at once; each gets its own number. Example: if you bought 3 identical black spools, type 3. The maximum is 50.',
      'Cuántas bobinas iguales registrar a la vez; cada una tendrá su propio número. Ejemplo: si compraste 3 bobinas negras iguales, escribe 3. El máximo es 50.'),
+    ('Assuntos da ajuda',
+     'Help topics',
+     'Temas de ayuda'),
+    ('Você está em',
+     'You are here',
+     'Estás aquí'),
+    ('Veja também:',
+     'See also:',
+     'Consulta también:'),
+    ('Assunto anterior',
+     'Previous topic',
+     'Tema anterior'),
+    ('Próximo assunto',
+     'Next topic',
+     'Tema siguiente'),
 )
 for _pt, _en, _es in _HELP:
     _EN[_pt] = _en
