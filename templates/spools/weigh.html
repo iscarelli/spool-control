@@ -13,7 +13,7 @@
     <div class="card mb-3 border-0 bg-light">
       <div class="card-body">
         <div class="fw-semibold">SP-{{ '%04d'|format(spool.id) }} — {{ spool.material }} {{ spool.brand }} / {{ spool.family }}</div>
-        <div class="text-muted small">{{ _('Tara do carretel') }}: {{ spool.effective_tare_g|int }}g
+        <div class="text-muted small">{{ _('Peso do carretel vazio') }}: {{ spool.effective_tare_g|int }}g
           {% if spool.model_name %}({{ spool.model_name }}){% endif %}
         </div>
         {% if spool.current_net_g is not none %}
@@ -31,7 +31,7 @@
           <div class="mb-3">
             <div class="sc-label-row">
               <label class="form-label fw-semibold fs-5">{{ _('Peso Bruto na Balança (g)') }} <span class="text-danger">*</span></label>
-              {{ help_btn(_('Peso Bruto na Balança (g)'), _('Peso bruto é o número que a balança mostra com o rolo inteiro em cima: filamento mais carretel. O sistema desconta o carretel sozinho. Exemplo: a balança marca 1182 g e o carretel pesa 250 g, então restam 932 g de filamento.'), 'gross-weight') }}
+              {{ help_btn(_('Peso Bruto na Balança (g)'), _('Peso bruto é o número que a balança mostra com o rolo inteiro em cima: filamento mais carretel. O sistema desconta o carretel sozinho. Exemplo: a balança marca 1182 g e o carretel pesa 250 g, então restam 932 g de filamento.'), 'gross-weight', up=True) }}
             </div>
             <div class="input-group input-group-lg">
               <input type="number" name="gross_weight_g" id="grossInput" class="form-control"

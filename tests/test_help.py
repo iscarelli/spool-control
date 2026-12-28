@@ -1,4 +1,5 @@
 """In-app help: the /help page, the "?" popovers and the missing-tare warning."""
+import ast
 import glob
 import re
 
@@ -66,7 +67,7 @@ def test_every_help_anchor_exists(auth_client):
     for path in glob.glob("templates/**/*.html", recursive=True):
         src = open(path, encoding="utf-8").read()
         anchors |= set(re.findall(r"help_link\('([\w-]+)'\)", src))
-        anchors |= set(re.findall(r"help_btn\(.*, '([\w-]+)'\) \}\}", src))
+        anchors |= set(re.findall(r"help_btn\(.*, '([\w-]+)'(?:, up=True)?\) \}\}", src))
     assert {"tare", "gross-weight", "labels", "qr-scan"} <= anchors
     assert anchors <= _ids(auth_client)
 
@@ -126,3 +127,53 @@ def test_settings_keeps_the_printer_family(auth_client, db):
     assert m
     auth_client.post("/admin/settings", data={"niimbot_printer_family": m.group(1)})
     assert db.get_setting("niimbot_printer_family") == m.group(1)
+
+
+def test_top_bar_has_an_always_visible_help_link(auth_client, viewer_client):
+    for client in (auth_client, viewer_client):
+        html = client.get("/").get_data(as_text=True)
+        bar = html.split('id="navMenu"')[0]  # outside the collapsed menu
+        link = re.search(r'<a [^>]*id="helpNavBtn"[^>]*>', bar)
+        assert link
+        assert 'href="/help"' in link.group(0) and 'aria-label="Ajuda"' in link.group(0)
+        assert "target=" not in link.group(0)
+
+
+def test_gross_weight_help_opens_upward(auth_client, db):
+    _, sid = _spool(db)
+    for url in (f"/spools/{sid}/weigh", "/weigh"):
+        html = auth_client.get(url).get_data(as_text=True)
+        assert re.search(r'<button[^>]*data-sc-help-up', html), url
+
+
+def _ui_keys():
+    """Literal keys passed to _() in templates and to t() in Python."""
+    call = re.compile(r'''(?<![\w.])(?:_|t)\(\s*('(?:[^'\\\n]|\\.)*'|"(?:[^"\\\n]|\\.)*")''')
+    paths = (glob.glob("templates/**/*.html", recursive=True)
+             + glob.glob("*.py") + glob.glob("routes/*.py"))
+    keys = set()
+    for path in paths:
+        if path == "translations.py":
+            continue
+        with open(path, encoding="utf-8") as fh:
+            keys |= {ast.literal_eval(m.group(1)) for m in call.finditer(fh.read())}
+    return keys
+
+
+def test_every_ui_string_is_translated():
+    keys = _ui_keys()
+    assert len(keys) > 300
+    for table in (i18n._EN, i18n._ES):
+        assert sorted(keys - set(table)) == []
+
+
+def test_help_quotes_the_labels_as_they_appear_on_screen():
+    """A button or menu named in quotes must read like its label in that language."""
+    keys = _ui_keys()
+    wrong = []
+    for pt, en, es in i18n._HELP:
+        for label in set(re.findall("“([^”]+)”", pt)) & keys:
+            for text, table in ((en, i18n._EN), (es, i18n._ES)):
+                if f"“{table[label]}”" not in text:
+                    wrong.append((label, table[label], text))
+    assert wrong == []

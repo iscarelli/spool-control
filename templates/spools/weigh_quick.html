@@ -21,7 +21,7 @@
           <div class="mb-4">
             <div class="sc-label-row">
               <label class="form-label fw-semibold">{{ _('Peso Bruto (g)') }}</label>
-              {{ help_btn(_('Peso Bruto (g)'), _('Peso bruto é o número que a balança mostra com o rolo inteiro em cima: filamento mais carretel. O sistema desconta o carretel sozinho. Exemplo: a balança marca 1182 g e o carretel pesa 250 g, então restam 932 g de filamento.'), 'gross-weight') }}
+              {{ help_btn(_('Peso Bruto (g)'), _('Peso bruto é o número que a balança mostra com o rolo inteiro em cima: filamento mais carretel. O sistema desconta o carretel sozinho. Exemplo: a balança marca 1182 g e o carretel pesa 250 g, então restam 932 g de filamento.'), 'gross-weight', up=True) }}
             </div>
             <div class="input-group input-group-lg">
               <input type="number" name="gross_weight_g" class="form-control" step="1" min="0"

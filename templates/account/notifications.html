@@ -86,7 +86,7 @@
             <label class="form-check-label" for="weigh_reminder_on">{{ _('Lembrete de pesagem a cada') }}</label>
             <input type="number" class="form-control form-control-sm d-inline-block mx-1" style="width:5rem" name="weigh_reminder_days"
                    min="1" max="{{ days_max }}" value="{{ prefs.weigh_reminder_days }}" aria-label="{{ _('Dias') }}"> {{ _('dias') }}
-            {{ help_btn(_('Lembrete de pesagem a cada'), _('Avisa quando há rolos em uso sem pesar há mais que este número de dias. Exemplo: com 7, um rolo pesado há 10 dias gera o lembrete. O aviso chega entre 9h e 21h.'), 'notifications') }}
+            {{ help_btn(_('Lembrete de pesagem a cada'), _('Avisa quando há rolos em uso sem pesar há mais que este número de dias. Exemplo: com 7, um rolo pesado há 10 dias gera o lembrete. Vem no máximo um lembrete a cada período (com 7, um a cada 7 dias), entre 9h e 21h.'), 'notifications') }}
           </div>
           {% endif %}
         </div>

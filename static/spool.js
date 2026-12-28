@@ -53,8 +53,8 @@ document.querySelectorAll('[data-bs-toggle="tooltip"]').forEach(el => {
   }
   document.querySelectorAll('button.sc-help').forEach(function (btn) {
     var pop = new bootstrap.Popover(btn, {
-      trigger: 'manual', animation: false, html: true, placement: 'bottom',
-      fallbackPlacements: ['top'], customClass: 'sc-help-popover', container: btn.parentElement,
+      trigger: 'manual', animation: false, html: true, placement: btn.hasAttribute('data-sc-help-up') ? 'top' : 'bottom',
+      fallbackPlacements: ['top', 'bottom'], customClass: 'sc-help-popover', container: btn.parentElement,
       popperConfig: function (cfg) {   // keep a margin to the screen edge
         cfg.modifiers.push({ name: 'preventOverflow', options: { padding: 8 } });
         return cfg;

@@ -128,7 +128,7 @@
         <div class="text-muted small mb-1">{{ _('Detalhes') }}</div>
         <div><span class="text-muted">{{ _('Local') }}:</span> {{ spool.location or '—' }}</div>
         <div><span class="text-muted">{{ _('Carretel') }}:</span> {{ spool.model_name or '—' }}</div>
-        <div><span class="text-muted">{{ _('Tara efetiva') }}:</span> {{ spool.effective_tare_g|int }}g</div>
+        <div><span class="text-muted">{{ _('Peso do carretel vazio') }}:</span> {{ spool.effective_tare_g|int }}g</div>
         {% if spool.purchase_date %}
         <div><span class="text-muted">{{ _('Compra') }}:</span> {{ spool.purchase_date | localdate }}</div>
         {% endif %}

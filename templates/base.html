@@ -52,6 +52,11 @@
             title="{{ _('Escanear QR') }}" aria-label="{{ _('Escanear QR') }}" style="height:2rem;width:2rem">
       <i class="bi bi-qr-code-scan"></i>
     </button>
+    {# Ajuda: sempre visível, fora do .navbar-collapse, como o scanner #}
+    <a class="btn btn-outline-secondary btn-sm me-2 d-inline-flex align-items-center justify-content-center" id="helpNavBtn"
+       href="{{ url_for('help_page') }}" title="{{ _('Ajuda') }}" aria-label="{{ _('Ajuda') }}" style="height:2rem;width:2rem">
+      <i class="bi bi-question-circle" aria-hidden="true"></i>
+    </a>
     {% if session.user_id %}
     {# Recarregar: só no app instalado (standalone), onde não há barra de endereço nem pull-to-refresh #}
     <button class="btn btn-outline-secondary btn-sm me-2 align-items-center justify-content-center sc-standalone-only"
@@ -181,9 +186,6 @@
       {% if demo_mode %}
       {# No modo demo as ações de conta (trocar senha / 2FA) são bloqueadas no backend;
          não oferecemos os links para não virarem beco sem saída. Só o nome do usuário. #}
-      <a class="btn btn-outline-secondary btn-sm d-inline-flex align-items-center justify-content-center" href="{{ url_for('help_page') }}" style="height:2rem">
-        <i class="bi bi-question-circle me-1"></i>{{ _('Ajuda') }}
-      </a>
       <span class="btn btn-outline-secondary btn-sm disabled d-inline-flex align-items-center justify-content-center" style="height:2rem">
         <i class="bi bi-person-circle me-1"></i>{{ session.username }}
       </span>

@@ -61,7 +61,7 @@
               <div id="customTareForm">
                 <div class="sc-label-row">
                   <label class="form-label fw-semibold">{{ _('Tara Personalizada (g)') }}</label>
-                  {{ help_btn(_('Tara Personalizada (g)'), _('Tara é o peso só do carretel vazio, em gramas. Preencha se o seu carretel não está na lista. Exemplo: pesou um vazio e deu 212, digite 212. Em branco, o sistema usa o peso que vier do catálogo ou da marca; se não houver nenhum, conta como 0 g.'), 'tare') }}
+                  {{ help_btn(_('Tara Personalizada (g)'), _('Tara é o peso só do carretel vazio, em gramas. Preencha se o seu carretel não está na lista. Exemplo: pesou um vazio e deu 212, digite 212. Em branco, conta como 0 g, a não ser que uma balança ligada ao sistema já tenha informado esse peso.'), 'tare') }}
                 </div>
                 <input type="number" name="custom_tare_g" id="customTare" class="form-control" step="0.1" min="0"
                        value="{{ spool.custom_tare_g if spool and spool.custom_tare_g else (prefill.custom_tare_g if prefill and prefill.custom_tare_g else '') }}"

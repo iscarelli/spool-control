@@ -35,7 +35,7 @@
           <h3 class="h6 fw-bold">{{ _('Por onde eu começo?') }}</h3>
           <p>{{ _('Cadastre primeiro o filamento (o produto) e depois o rolo (cada unidade que você comprou). Para cadastrar, o seu usuário precisa ser Administrador.') }}</p>
           <ol>
-            <li>{{ _('No menu, toque em “Filamentos” e depois no botão “+ Filamento”. No celular, o menu abre no botão de três riscos, no alto.') }}</li>
+            <li>{{ _('No menu, toque em “Filamentos” e depois no botão verde “Filamento”, com o sinal +. No celular, o menu abre no botão de três riscos, no alto.') }}</li>
             <li>{{ _('Preencha “Material” (o tipo de plástico, como PLA ou PETG), “Marca” e “Família” (a linha do produto, como Basic) e toque em “Salvar”.') }}</li>
             <li>{{ _('Quando o sistema perguntar se quer cadastrar um rolo, toque em “Sim, cadastrar rolo”.') }}</li>
             <li>{{ _('Confira o “Peso da embalagem (g)”, escolha o carretel vazio se ele estiver na lista e toque em “Salvar”.') }}</li>
@@ -59,7 +59,7 @@
       <article class="sc-help-topic card mb-2" id="add-spool">
         <div class="card-body">
           <h3 class="h6 fw-bold">{{ _('Como cadastro mais um rolo de um filamento que já existe?') }}</h3>
-          <p>{{ _('Na tela “Rolos”, toque no botão “+ Rolo”, escolha o filamento e toque em “Salvar”.') }}</p>
+          <p>{{ _('Na tela “Rolos”, toque no botão verde “Rolo”, com o sinal +, escolha o filamento e toque em “Salvar”.') }}</p>
         </div>
       </article>
       <article class="sc-help-topic card mb-2" id="many-spools">
@@ -109,7 +109,7 @@
           <h3 class="h6 fw-bold">{{ _('O que é tara? E se eu não souber quanto pesa o carretel vazio?') }}</h3>
           <p>{{ _('Tara é o peso do carretel vazio. O sistema tira esse peso do número da balança para saber quanto é filamento.') }}</p>
           <p>{{ _('Se não souber, pese um carretel vazio igual. Depois cadastre em “Carretéis vazios” → “+ Novo Modelo” ou, ao cadastrar o rolo, escolha “Não está na lista (digite o peso)” e digite em “Tara Personalizada (g)”.') }}</p>
-          <p>{{ _('Sem nenhum peso de carretel, o plástico é contado como filamento, e o sistema mostra um aviso amarelo. Quando o filamento veio do catálogo, o sistema pode já saber esse peso.') }}</p>
+          <p>{{ _('Sem nenhum peso de carretel, o plástico é contado como filamento, e o sistema mostra um aviso amarelo.') }}</p>
         </div>
       </article>
       <article class="sc-help-topic card mb-2" id="below-tare">
@@ -151,7 +151,7 @@
           <p>{{ _('Niimbot é uma marca de impressora pequena de etiquetas, que se liga ao aparelho sem fio, por Bluetooth.') }}</p>
           <ol>
             <li>{{ _('Ligue a impressora e o Bluetooth do aparelho.') }}</li>
-            <li>{{ _('Use o navegador Chrome ou Edge, com o endereço começando por https:// (conexão protegida). Safari e Firefox não imprimem direto.') }}</li>
+            <li>{{ _('Use o navegador Chrome ou Edge, com o endereço começando por https:// (conexão protegida). Safari e Firefox não imprimem direto. No iPhone, use a etiqueta em PDF.') }}</li>
             <li>{{ _('Toque em “Imprimir Niimbot”, na página do rolo ou na fila, e escolha a impressora na janela que o navegador abrir.') }}</li>
           </ol>
           <p>{{ _('Impressoras aceitas: {printers}. Se não puder usar a Niimbot, use a etiqueta em PDF.').format(printers=printers|join(', ')) }}</p>
@@ -225,7 +225,7 @@
           <ul>
             <li>{{ _('O endereço precisa começar com https:// (conexão protegida).') }}</li>
             <li>{{ _('Permita o uso da câmera quando o aparelho perguntar. Se você negou, libere nas configurações do navegador.') }}</li>
-            <li>{{ _('Para testar, toque no seu nome, “Notificações” e, em “Permissões do celular”, toque em “Testar”.') }}</li>
+            <li>{{ _('Para testar, toque no seu nome, “Notificações” e, em “Permissões do celular”, toque em “Testar” ao lado de “Câmera”.') }}</li>
             <li>{{ _('Enquanto isso, digite o número do rolo no leitor e toque em “Buscar”.') }}</li>
           </ul>
         </div>
@@ -252,7 +252,7 @@
       <article class="sc-help-topic card mb-2" id="two-factor">
         <div class="card-body">
           <h3 class="h6 fw-bold">{{ _('O que é a verificação em duas etapas? E se eu perder o celular?') }}</h3>
-          <p>{{ _('É um código extra pedido no login, além da senha (também chamado de 2FA). Ele vem de um aplicativo autenticador no celular. Para ligar, toque no seu nome e em “Verificação em duas etapas”.') }}</p>
+          <p>{{ _('É um código extra pedido no login, além da senha (também chamado de 2FA). Ele vem de um aplicativo autenticador no celular (um app gratuito, como o Google Authenticator). Para ligar, toque no seu nome e em “Verificação em duas etapas”.') }}</p>
           <p>{{ _('Ao ligar, guarde os códigos de recuperação. Se perder o celular, digite um deles no lugar do código. Sem nenhum deles, peça ajuda a quem instalou o sistema.') }}</p>
         </div>
       </article>
@@ -283,7 +283,7 @@
         <div class="card-body">
           <h3 class="h6 fw-bold">{{ _('Como guardo uma cópia de segurança?') }}</h3>
           <p>{{ _('Backup é uma cópia de tudo, para o caso de o computador do sistema estragar. No menu “Admin” → “Backup”, toque em “Baixar backup” e guarde o arquivo em outro lugar.') }}</p>
-          <p>{{ _('O sistema também faz uma cópia por dia e guarda as dos últimos 7 dias. “Restaurar backup” troca TODOS os dados atuais, inclusive usuários e senhas, pelos do arquivo.') }}</p>
+          <p>{{ _('O sistema também faz uma cópia por dia e guarda uma para cada dia da semana (no máximo 7): a nova substitui a do mesmo dia da semana anterior. “Restaurar backup” troca TODOS os dados atuais, inclusive usuários e senhas, pelos do arquivo.') }}</p>
         </div>
       </article>
       <article class="sc-help-topic card mb-2" id="update">
@@ -295,7 +295,7 @@
       <article class="sc-help-topic card mb-2" id="integrations">
         <div class="card-body">
           <h3 class="h6 fw-bold">{{ _('Como ligo uma balança ou o Home Assistant?') }}</h3>
-          <p>{{ _('No menu “Admin” → “Integrações”. Cada aparelho ou programa usa uma chave de API, que é uma senha longa. O Home Assistant (programa de automação da casa) só consulta. A balança e o SpoolmanScale também alteram dados.') }}</p>
+          <p>{{ _('No menu “Admin” → “Integrações”. Cada aparelho ou programa usa uma chave de API, que é uma senha longa. O Home Assistant (programa de automação da casa) só consulta. O SpoolmanScale (uma balança que envia o peso sozinha) também altera dados.') }}</p>
         </div>
       </article>
     </section>
