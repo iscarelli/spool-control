@@ -1,4 +1,5 @@
 {% extends "base.html" %}
+{% from "_help.html" import help_btn with context %}
 {% block title %}{{ _('Configurações') }} — Spool Control{% endblock %}
 {% block content %}
 <div class="row justify-content-center">
@@ -12,19 +13,21 @@
         </div>
         {% endif %}
         <form method="post">
-        <fieldset {% if demo_mode %}disabled{% endif %}>
+        {% set off = 'disabled' if demo_mode else '' %}
 
           <h6 class="text-muted text-uppercase fw-semibold mb-3" style="font-size:.75rem">{{ _('Geral') }}</h6>
           <div class="mb-4">
-            <label class="form-label fw-semibold">{{ _('URL Base do Sistema') }}</label>
-            <input type="url" name="app_base_url" class="form-control"
+            <div class="sc-label-row">
+              <label class="form-label fw-semibold">{{ _('URL Base do Sistema') }}</label>
+              {{ help_btn(_('URL Base do Sistema'), _('É o endereço que você digita no navegador para abrir este sistema (também chamado de URL). Ele vai dentro do QR das etiquetas, o quadradinho que a câmera lê, e precisa abrir no celular. Exemplo: https://spool.exemplo.com.br.'), 'admin-settings') }}
+            </div>
+            <input {{ off }} type="url" name="app_base_url" class="form-control"
                    value="{{ settings.app_base_url }}" placeholder="https://spool.exemplo.com.br">
-            <div class="form-text">{{ _('Usada para gerar o QR code nas etiquetas. Deve ser acessível pelo celular.') }}</div>
           </div>
 
           <div class="mb-4">
             <label class="form-label fw-semibold">{{ _('Moeda') }}</label>
-            <select name="currency" class="form-select" style="max-width:260px">
+            <select {{ off }} name="currency" class="form-select" style="max-width:260px">
               <option value="BRL" {% if settings.currency == 'BRL' or not settings.currency %}selected{% endif %}>BRL — R$ &nbsp;(1.234,56)</option>
               <option value="USD" {% if settings.currency == 'USD' %}selected{% endif %}>USD — $ &nbsp;(1,234.56)</option>
               <option value="EUR" {% if settings.currency == 'EUR' %}selected{% endif %}>EUR — € &nbsp;(1.234,56)</option>
@@ -37,35 +40,42 @@
           <h6 class="text-muted text-uppercase fw-semibold mb-3" style="font-size:.75rem">{{ _('Estoque Baixo') }}</h6>
           <div class="row g-3 mb-4">
             <div class="col-12">
-              <label class="form-label fw-semibold">{{ _('Estoque baixo por filamento (g)') }}</label>
+              <div class="sc-label-row">
+                <label class="form-label fw-semibold">{{ _('Estoque baixo por filamento (g)') }}</label>
+                {{ help_btn(_('Estoque baixo por filamento (g)'), _('Soma o que resta em todos os rolos ativos do mesmo filamento. Se a soma for menor que este número, o filamento aparece em Estoque Baixo. Exemplo: com 1000, dois rolos com 400 g cada somam 800 g e aparecem.'), 'low-stock') }}
+              </div>
               <div class="input-group">
-                <input type="number" name="low_stock_filament_g" class="form-control" min="0"
+                <input {{ off }} type="number" name="low_stock_filament_g" class="form-control" min="0"
                        value="{{ settings.low_stock_filament_g or 1000 }}">
                 <span class="input-group-text">g</span>
               </div>
-              <div class="form-text">{{ _('Sinaliza o filamento quando a soma dos rolos ativos fica abaixo disso.') }}</div>
             </div>
           </div>
 
           <h6 class="text-muted text-uppercase fw-semibold mb-3" style="font-size:.75rem">{{ _('Rolos perto do fim') }}</h6>
+          <div class="form-text mt-0 mb-2">{{ _('Basta atingir um dos dois limites para o rolo aparecer.') }}</div>
           <div class="row g-3 mb-4">
             <div class="col-6">
-              <label class="form-label fw-semibold">{{ _('Threshold (g)') }}</label>
+              <div class="sc-label-row">
+                <label class="form-label fw-semibold">{{ _('Limite (g)') }}</label>
+                {{ help_btn(_('Limite (g)'), _('É o ponto que dispara o aviso. O rolo aparece em Rolos perto do fim com menos gramas que isto OU menos que a porcentagem ao lado: basta um dos dois. Exemplo: 200.'), 'low-stock') }}
+              </div>
               <div class="input-group">
-                <input type="number" name="low_stock_threshold_g" class="form-control" min="0"
+                <input {{ off }} type="number" name="low_stock_threshold_g" class="form-control" min="0"
                        value="{{ settings.low_stock_threshold_g }}">
                 <span class="input-group-text">g</span>
               </div>
-              <div class="form-text">{{ _('Peso mínimo antes de sinalizar.') }}</div>
             </div>
             <div class="col-6">
-              <label class="form-label fw-semibold">{{ _('Threshold (%)') }}</label>
+              <div class="sc-label-row">
+                <label class="form-label fw-semibold">{{ _('Limite (%)') }}</label>
+                {{ help_btn(_('Limite (%)'), _('O mesmo limite, em porcentagem do peso da embalagem. Basta um dos dois. Exemplo: com 200 g e 20%, um rolo de 3 kg com 500 g aparece pela porcentagem.'), 'low-stock') }}
+              </div>
               <div class="input-group">
-                <input type="number" name="low_stock_pct" class="form-control" min="0" max="100"
+                <input {{ off }} type="number" name="low_stock_pct" class="form-control" min="0" max="100"
                        value="{{ settings.low_stock_pct }}">
                 <span class="input-group-text">%</span>
               </div>
-              <div class="form-text">{{ _('Porcentagem mínima do nominal.') }}</div>
             </div>
           </div>
 
@@ -73,17 +83,23 @@
           <h6 class="text-muted text-uppercase fw-semibold mb-3" style="font-size:.75rem">{{ _('Etiquetas') }}</h6>
           <div class="row g-3 mb-4">
             <div class="col-6">
-              <label class="form-label fw-semibold">{{ _('Largura') }}</label>
+              <div class="sc-label-row">
+                <label class="form-label fw-semibold">{{ _('Largura') }}</label>
+                {{ help_btn(_('Largura'), _('Medida da etiqueta de um lado ao outro, no arquivo PDF. Meça a sua etiqueta com uma régua. Exemplo: 60 mm.'), 'labels-pdf') }}
+              </div>
               <div class="input-group">
-                <input type="number" name="label_width_mm" class="form-control" min="20" max="200" step="0.5"
+                <input {{ off }} type="number" name="label_width_mm" class="form-control" min="20" max="200" step="0.5"
                        value="{{ settings.label_width_mm or '60' }}">
                 <span class="input-group-text">mm</span>
               </div>
             </div>
             <div class="col-6">
-              <label class="form-label fw-semibold">{{ _('Altura') }}</label>
+              <div class="sc-label-row">
+                <label class="form-label fw-semibold">{{ _('Altura') }}</label>
+                {{ help_btn(_('Altura'), _('Medida da etiqueta de cima a baixo, no arquivo PDF. Exemplo: 40 mm.'), 'labels-pdf') }}
+              </div>
               <div class="input-group">
-                <input type="number" name="label_height_mm" class="form-control" min="15" max="200" step="0.5"
+                <input {{ off }} type="number" name="label_height_mm" class="form-control" min="15" max="200" step="0.5"
                        value="{{ settings.label_height_mm or '40' }}">
                 <span class="input-group-text">mm</span>
               </div>
@@ -99,17 +115,14 @@
           <hr class="my-4">
           <h6 class="text-muted text-uppercase fw-semibold mb-3" style="font-size:.75rem">{{ _('Impressão Direta (Niimbot)') }}</h6>
           <div class="row g-3 mb-4">
-            <div class="col-6">
-              <label class="form-label fw-semibold">{{ _('Modelo da impressora') }}</label>
-              <select name="niimbot_printer_family" class="form-select">
-                {% for key, f in niimbot_families.items() %}
-                <option value="{{ key }}" {% if key == niimbot_printer_family %}selected{% endif %}>{{ f.label }}</option>
-                {% endfor %}
-              </select>
+            <div class="col-12">
+              <input type="hidden" name="niimbot_printer_family" value="{{ niimbot_printer_family }}">
+              <div class="form-label fw-semibold">{{ _('Modelo da impressora') }}</div>
+              <div class="form-text mt-0">{{ _('Não é preciso escolher: o sistema reconhece a impressora Niimbot quando conecta e recusa modelo que não conhece. Modelos aceitos:') }} {{ niimbot_models|join(', ') }}.</div>
             </div>
             <div class="col-6">
               <label class="form-label fw-semibold">{{ _('Tamanho da etiqueta') }}</label>
-              <select name="niimbot_label_size" class="form-select">
+              <select {{ off }} name="niimbot_label_size" class="form-select">
                 {% for key, s in niimbot_sizes.items() %}
                 <option value="{{ key }}" {% if key == niimbot_label_size %}selected{% endif %}>{{ s.label }}</option>
                 {% endfor %}
@@ -119,14 +132,10 @@
               <div class="form-text">
                 {{ _('Usado pelo botão') }} <strong>{{ _('Imprimir Niimbot') }}</strong> {{ _('(Web Bluetooth, direto do navegador). Requer Chrome/Edge em HTTPS. Não afeta o PDF acima.') }}
               </div>
-              <div class="form-text">
-                {{ _('Um item só para todas as Niimbot — o app identifica o modelo conectado (B1, B1 Pro ou M2-H) e envia a resolução certa automaticamente.') }}
-              </div>
             </div>
           </div>
 
-          <button type="submit" class="btn btn-dark">{{ _('Salvar Configurações') }}</button>
-        </fieldset>
+          <button type="submit" {{ off }} class="btn btn-dark">{{ _('Salvar Configurações') }}</button>
         </form>
       </div>
     </div>

@@ -986,6 +986,7 @@ def list_filaments():
                    COUNT(s.id) AS spool_count,
                    SUM(CASE WHEN s.active=1 THEN 1 ELSE 0 END) AS active_count,
                    b.logo_path AS brand_logo,
+                   b.empty_spool_g AS brand_empty_spool_g,
                    COALESCE(SUM(CASE WHEN s.active=1 THEN s.nominal_weight_g ELSE 0 END), 0) AS total_nominal_g,
                    COALESCE(SUM(CASE WHEN s.active=1 THEN COALESCE(lw.net_weight_g, s.nominal_weight_g) ELSE 0 END), 0) AS total_net_g
             FROM filaments f

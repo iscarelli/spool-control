@@ -2,6 +2,7 @@
 from datetime import datetime, timezone
 from flask import render_template, request, jsonify, Response
 import database as db
+import niimbot_registry as reg
 import logger as log_cfg
 from app import app, login_required, APP_VERSION, DEMO_MODE
 
@@ -35,6 +36,16 @@ def search():
     spools = db.search_spools(q) if q else []
     filaments = db.search_filaments(q) if q else []
     return render_template("search.html", q=q, spools=spools, filaments=filaments)
+
+
+# ── Help ───────────────────────────────────────────────────────────────────
+
+@app.route("/help")
+@login_required
+def help_page():
+    # Printer names come from the vendored registry, never typed into the page.
+    printers = [m["label"] for m in reg.PRINTER_MODELS.values()]
+    return render_template("help.html", printers=printers)
 
 
 # ── Health ─────────────────────────────────────────────────────────────────

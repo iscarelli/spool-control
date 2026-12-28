@@ -8,7 +8,7 @@
 </div>
 <div class="alert alert-secondary small">
   {{ _('Critério: soma dos rolos ativos do filamento') }} &lt; <strong>{{ threshold_g }}g</strong>.
-  <a href="{{ url_for('admin_settings') }}" class="ms-2">{{ _('Ajustar threshold') }}</a>
+  <a href="{{ url_for('admin_settings') }}" class="ms-2">{{ _('Ajustar limite') }}</a>
 </div>
 {% if rows %}
 <div class="card">
@@ -37,7 +37,7 @@
 {% else %}
 <div class="text-center text-muted py-5">
   <i class="bi bi-check-circle fs-1 d-block mb-2 text-success"></i>
-  {{ _('Nenhum filamento abaixo do threshold configurado.') }}
+  {{ _('Nenhum filamento abaixo do limite configurado.') }}
 </div>
 {% endif %}
 {% endblock %}

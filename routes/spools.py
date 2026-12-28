@@ -295,6 +295,7 @@ def _spool_scan_payload(spool):
         "remaining_g": int(remaining),
         "nominal_g": int(nominal),
         "pct": pct,
+        "no_tare": not spool["effective_tare_g"],
         "weighed": weighed,
         "last_weighed_at": localdate(spool["last_weighed_at"]) if spool["last_weighed_at"] else "",
     }

@@ -1,6 +1,7 @@
 {# Scanner de QR dentro da página (navbar → ícone QR). Lógica em static/qr-scan.js.
    Textos vêm por data-* (o JS estático não passa pelo Jinja). jsQR só é carregado
    quando o navegador não tem BarcodeDetector (iOS Safari). #}
+{% from "_help.html" import help_btn, help_link with context %}
 <div class="modal fade" id="qrScanModal" tabindex="-1" aria-labelledby="qrScanTitle" aria-hidden="true"
      data-jsqr-src="{{ url_for('static', filename='vendor/jsQR.js') }}"
      data-can-weigh="{{ 1 if can_write else 0 }}"
@@ -14,7 +15,7 @@
      data-msg-not-found="{{ _('Rolo não encontrado.') }}"
      data-msg-save-failed="{{ _('Não foi possível salvar a pesagem.') }}"
      data-msg-saved="{{ _('Pesagem registrada.') }}"
-     data-msg-nominal="{{ _('de {n}g nominais') }}"
+     data-msg-nominal="{{ _('de {n}g da embalagem') }}"
      data-msg-unweighed="{{ _('não pesado') }}"
      data-msg-remaining="{{ _('restante') }}"
      data-msg-weighed-on="{{ _('Pesado em') }}"
@@ -27,6 +28,7 @@
     <div class="modal-content">
       <div class="modal-header">
         <h5 class="modal-title" id="qrScanTitle"><i class="bi bi-qr-code-scan me-2"></i>{{ _('Escanear QR') }}</h5>
+        <span class="ms-1">{{ help_link('qr-scan') }}</span>
         <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="{{ _('Fechar') }}"></button>
       </div>
       <div class="modal-body">
@@ -58,7 +60,11 @@
           <div class="small text-body-secondary" id="qrResNominal"></div>
           <div class="small text-body-secondary" id="qrResWeighed"></div>
           <form id="qrWeighForm" class="d-none mt-3" novalidate>
-            <label class="form-label small fw-semibold" for="qrWeighInput">{{ _('Peso bruto (g)') }}</label>
+            <div class="alert alert-warning small py-2 d-none" id="qrTareWarning" role="alert"><i class="bi bi-exclamation-triangle me-1"></i>{{ _('Este rolo não tem o peso do carretel vazio cadastrado: o plástico do carretel vai ser contado como filamento. Dá para salvar assim mesmo.') }}</div>
+            <div class="sc-label-row">
+              <label class="form-label small fw-semibold" for="qrWeighInput">{{ _('Peso bruto (g)') }}</label>
+              {{ help_btn(_('Peso bruto (g)'), _('Peso bruto é o número que a balança mostra com o rolo inteiro em cima: filamento mais carretel. O sistema desconta o carretel sozinho. Exemplo: a balança marca 1182 g e o carretel pesa 250 g, então restam 932 g de filamento.'), 'gross-weight', up=True) }}
+            </div>
             <div class="input-group">
               <input type="text" class="form-control" id="qrWeighInput" inputmode="numeric" autocomplete="off"
                      pattern="[0-9]*[.,]?[0-9]*" autofocus>

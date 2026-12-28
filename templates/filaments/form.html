@@ -1,4 +1,5 @@
 {% extends "base.html" %}
+{% from "_help.html" import help_btn with context %}
 {% block title %}{{ _('Editar Filamento') if filament else _('Novo Filamento') }} — Spool Control{% endblock %}
 {% block content %}
 <div class="row justify-content-center">
@@ -37,11 +38,17 @@
               </datalist>
             </div>
             <div class="col-12">
-              <label class="form-label fw-semibold">{{ _('Família') }} <span class="text-danger">*</span></label>
+              <div class="sc-label-row">
+                <label class="form-label fw-semibold">{{ _('Família') }} <span class="text-danger">*</span></label>
+                {{ help_btn(_('Família'), _('É a linha do produto dentro da marca, como vem escrito na caixa. Exemplo: Basic, Matte (fosco), Silk (brilhante).'), 'add-filament') }}
+              </div>
               <input type="text" name="family" class="form-control" value="{{ filament.family if filament else '' }}" required placeholder="{{ _('ex: Basic, Matte, Rapid, HS') }}">
             </div>
             <div class="col-6">
-              <label class="form-label fw-semibold">{{ _('Cor (hex)') }}</label>
+              <div class="sc-label-row">
+                <label class="form-label fw-semibold">{{ _('Cor (hex)') }}</label>
+                {{ help_btn(_('Cor (hex)'), _('Toque no quadradinho colorido e escolha a cor mais parecida: o código ao lado se preenche sozinho. Esse código se chama hex. Exemplo: #000000 é preto.'), 'add-filament') }}
+              </div>
               <div class="input-group">
                 <span class="input-group-text p-1">
                   <input type="color" id="colorPicker" value="{{ filament.color_hex if filament and filament.color_hex else '#cccccc' }}" style="width:32px;height:32px;border:none;cursor:pointer">
@@ -50,10 +57,13 @@
                        value="{{ filament.color_hex if filament and filament.color_hex else '#cccccc' }}"
                        placeholder="#cccccc" maxlength="7">
               </div>
-              <div class="form-check mt-2">
+              <div class="sc-label-row mt-2 mb-0">
+              <div class="form-check">
                 <input type="checkbox" class="form-check-input" name="dual_color" value="1"
                        id="dualColorCheck" {% if filament and filament.color_hex2 %}checked{% endif %}>
                 <label class="form-check-label" for="dualColorCheck">{{ _('Duas cores') }}</label>
+              </div>
+              {{ help_btn(_('Duas cores'), _('Marque se o filamento tem duas cores e escolha a segunda no campo que aparece. Se desmarcar e salvar, a segunda cor é apagada.'), 'add-filament') }}
               </div>
               <div class="input-group mt-2" id="color2Group" {% if not (filament and filament.color_hex2) %}style="display:none"{% endif %}>
                 <span class="input-group-text p-1">
@@ -63,18 +73,23 @@
                        value="{{ filament.color_hex2 if filament and filament.color_hex2 else '#cccccc' }}"
                        placeholder="#cccccc" maxlength="7" aria-label="{{ _('Segunda cor (hex)') }}">
               </div>
-              <div class="form-check mt-2">
+              <div class="sc-label-row mt-2 mb-0">
+              <div class="form-check">
                 <input type="checkbox" class="form-check-input" name="translucent" value="1"
                        id="translucentCheck" {% if filament and filament.translucent %}checked{% endif %}>
                 <label class="form-check-label" for="translucentCheck">{{ _('Transparente / translúcido') }}</label>
               </div>
+              {{ help_btn(_('Transparente / translúcido'), _('Marque se dá para ver através do filamento. A etiqueta ganha a palavra Translúcido, a não ser que o nome da cor já diga isso.'), 'add-filament') }}
+              </div>
             </div>
             <div class="col-6">
-              <label class="form-label fw-semibold">{{ _('Nome da Cor') }} <span class="text-muted small fw-normal">({{ _('opcional') }})</span></label>
+              <div class="sc-label-row">
+                <label class="form-label fw-semibold">{{ _('Nome da Cor') }} <span class="text-muted small fw-normal">({{ _('opcional') }})</span></label>
+                {{ help_btn(_('Nome da Cor'), _('O nome do fabricante ou o que você preferir para esta cor. É ele que sai na etiqueta impressa. Exemplo: Azul Cobalto. Se ficar vazio, o sistema dá um nome a partir da cor escolhida.'), 'add-filament') }}
+              </div>
               <input type="text" name="color_name" class="form-control"
                      value="{{ filament.color_name if filament else '' }}"
                      placeholder="{{ _('ex: Galaxy Black, Azul Cobalto, Silk Silver') }}">
-              <div class="form-text">{{ _('Nome do fabricante ou como você identifica esta cor. Usado na etiqueta impressa.') }}</div>
             </div>
             <div class="col-6">
               <label class="form-label fw-semibold">{{ _('Diâmetro (mm)') }}</label>

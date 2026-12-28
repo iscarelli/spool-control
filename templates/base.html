@@ -52,6 +52,11 @@
             title="{{ _('Escanear QR') }}" aria-label="{{ _('Escanear QR') }}" style="height:2rem;width:2rem">
       <i class="bi bi-qr-code-scan"></i>
     </button>
+    {# Ajuda: sempre visível, fora do .navbar-collapse, como o scanner #}
+    <a class="btn btn-outline-secondary btn-sm me-2 d-inline-flex align-items-center justify-content-center" id="helpNavBtn"
+       href="{{ url_for('help_page') }}" title="{{ _('Ajuda') }}" aria-label="{{ _('Ajuda') }}" style="height:2rem;width:2rem">
+      <i class="bi bi-question-circle" aria-hidden="true"></i>
+    </a>
     {% if session.user_id %}
     {# Recarregar: só no app instalado (standalone), onde não há barra de endereço nem pull-to-refresh #}
     <button class="btn btn-outline-secondary btn-sm me-2 align-items-center justify-content-center sc-standalone-only"
@@ -79,7 +84,7 @@
         <li class="nav-item">
           <a class="nav-link {% if ep == 'spool_models_list' %}sc-active{% endif %}"
              href="{{ url_for('spool_models_list') }}">
-            <i class="bi bi-archive-fill me-1"></i>{{ _('Carretéis') }}
+            <i class="bi bi-archive-fill me-1"></i>{{ _('Carretéis vazios') }}
           </a>
         </li>
         {% if can_write %}
@@ -193,6 +198,7 @@
           <li><a class="dropdown-item" href="{{ url_for('account_password') }}"><i class="bi bi-key me-2"></i>{{ _('Trocar senha') }}</a></li>
           <li><a class="dropdown-item" href="{{ url_for('account_2fa') }}"><i class="bi bi-shield-lock me-2"></i>{{ _('Verificação em duas etapas') }}</a></li>
           <li><a class="dropdown-item" href="{{ url_for('account_notifications') }}"><i class="bi bi-bell me-2"></i>{{ _('Notificações') }}</a></li>
+          <li><a class="dropdown-item" href="{{ url_for('help_page') }}"><i class="bi bi-question-circle me-2"></i>{{ _('Ajuda') }}</a></li>
         </ul>
       </div>
       {% endif %}

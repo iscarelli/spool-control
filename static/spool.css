@@ -134,6 +134,20 @@ h1, h2, h3, h4, h5, h6 { letter-spacing: -0.02em; }
   background: rgba(34,197,94,0.08);
 }
 .navbar-nav .dropdown-toggle::after { opacity: 0.5; }
+/* 992–1399px: a narrower search box makes room for the top bar buttons. */
+@media (min-width: 992px) and (max-width: 1399.98px) {
+  .navbar .input-group .form-control { min-width: 5rem !important; width: 5rem; }
+}
+/* 1200–1279px: without the menu icons the whole menu still fits on one line. */
+@media (min-width: 1200px) and (max-width: 1279.98px) {
+  .navbar-nav.me-auto .nav-link > i, .navbar-nav.me-auto .nav-link > .icon-scale { display: none; }
+}
+/* 1200–1399px: the whole menu has to fit on one line. */
+@media (min-width: 1200px) and (max-width: 1399.98px) {
+  .navbar-nav.me-auto { gap: 0 !important; }
+  .navbar-nav .nav-link { white-space: nowrap; padding-left: .3rem !important; padding-right: .3rem !important; }
+  .navbar-nav .nav-link > i, .navbar-nav .nav-link > .icon-scale { margin-right: .15rem !important; }
+}
 .navbar .dropdown-menu {
   border: 1px solid var(--sc-border);
   border-radius: 8px;
@@ -397,9 +411,34 @@ h1, h2, h3, h4, h5, h6 { letter-spacing: -0.02em; }
 .alert-warning { background: rgba(251,191,36,0.1); border-color: rgba(251,191,36,0.3); color: #FDE68A; }
 .alert-info    { background: rgba(96,165,250,0.1); border-color: rgba(96,165,250,0.3); color: #93C5FD; }
 .alert .btn-close { filter: invert(0.7); }
+/* The colors above are for dark backgrounds: unreadable on the light theme. */
+[data-bs-theme="light"] .alert-success { color: #166534; }
+[data-bs-theme="light"] .alert-danger  { color: #991B1B; }
+[data-bs-theme="light"] .alert-warning { color: #854D0E; }
+[data-bs-theme="light"] .alert-info    { color: #1E40AF; }
 
 /* ── Progress bar ───────────────────────────────────────────────────────── */
 .progress { background: var(--sc-surface-2); }
+
+/* ── Field help ("?") ───────────────────────────────────────────────────── */
+/* The row keeps the label's own height: the 2rem button overlaps with negative margins,
+   so neighbouring fields stay aligned. */
+.sc-label-row { display: flex; align-items: center; gap: .125rem; margin-bottom: .5rem; }
+.sc-label-row > .form-label, .sc-label-row > .form-check, .sc-label-row > .form-check-label { margin-bottom: 0; min-width: 0; }
+.sc-help {
+  flex: none; display: inline-flex; align-items: center; justify-content: center;
+  width: 2rem; height: 2rem; margin: -.25rem 0; padding: 0;
+  border: 0; border-radius: 50%; background: transparent; color: var(--sc-text-muted);
+  font-size: 1rem; line-height: 1; vertical-align: middle;
+}
+.sc-help:hover, .sc-help[aria-expanded="true"] { color: var(--sc-text); background: var(--sc-surface-2); }
+.sc-help-popover {
+  --bs-popover-max-width: min(18rem, calc(100vw - 1.5rem));
+  --bs-popover-bg: var(--sc-surface-2);
+  --bs-popover-body-color: var(--sc-text);
+  font-weight: 400; text-align: left; text-transform: none;
+}
+.card-body .sc-help-popover, .modal-body .sc-help-popover { letter-spacing: normal; }
 
 /* ── Modals / tooltips ──────────────────────────────────────────────────── */
 .tooltip-inner { background: var(--sc-surface-2); color: var(--sc-text); font-size: 0.75rem; }

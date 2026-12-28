@@ -1,4 +1,5 @@
 {% extends "base.html" %}
+{% from "_help.html" import help_btn with context %}
 {% block title %}{{ _('Editar Modelo') if model else _('Novo Modelo') }} — Spool Control{% endblock %}
 {% block content %}
 <div class="row justify-content-center">
@@ -16,10 +17,12 @@
                    placeholder="{{ _('ex: Bambu Lab Standard 1kg') }}">
           </div>
           <div class="mb-3">
-            <label class="form-label fw-semibold">{{ _('Peso do Carretel Vazio (g)') }} <span class="text-danger">*</span></label>
+            <div class="sc-label-row">
+              <label class="form-label fw-semibold">{{ _('Peso do Carretel Vazio (g)') }} <span class="text-danger">*</span></label>
+              {{ help_btn(_('Peso do Carretel Vazio (g)'), _('É quanto pesa o carretel sem nenhum filamento (a tara). Coloque um carretel já vazio na balança e anote o número. Exemplo: 250.'), 'tare') }}
+            </div>
             <input type="number" name="tare_weight_g" class="form-control" step="0.1" min="0"
                    value="{{ model.tare_weight_g if model else '' }}" required placeholder="{{ _('ex: 250') }}">
-            <div class="form-text">{{ _('Pese o carretel físico sem filamento.') }}</div>
           </div>
           <div class="mb-3">
             <label class="form-label fw-semibold">{{ _('Notas') }}</label>

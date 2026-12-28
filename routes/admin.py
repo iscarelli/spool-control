@@ -222,7 +222,7 @@ def admin_settings():
         settings["app_base_url"] = public_base_url()
     return render_template(
         "admin/settings.html", settings=settings,
-        niimbot_families=reg.PRINTER_FAMILIES,
+        niimbot_models=[m["label"] for m in reg.PRINTER_MODELS.values()],
         niimbot_printer_family=db.get_setting("niimbot_printer_family", reg.DEFAULT_FAMILY),
         niimbot_sizes=reg.PHYSICAL_SIZES,
         niimbot_label_size=db.get_setting("niimbot_label_size", reg.DEFAULT_PHYSICAL_SIZE),

@@ -228,6 +228,7 @@
       </div>
       <div class="modal-body px-3 pb-3 pt-2">
         <div class="text-muted small mb-2">Tara: <span id="weighTare" class="font-monospace"></span>g</div>
+        <div class="alert alert-warning small py-2 d-none" id="weighTareWarning" role="alert"><i class="bi bi-exclamation-triangle me-1"></i>{{ _('Este rolo não tem o peso do carretel vazio cadastrado: o plástico do carretel vai ser contado como filamento. Dá para salvar assim mesmo.') }}</div>
         <input type="number" id="weighGross" class="form-control form-control-lg text-center font-monospace mb-2"
                step="0.1" min="0" placeholder="{{ _('Peso bruto (g)') }}">
         <div id="weighPreview" class="text-center text-muted small mb-3" style="min-height:1.2em"></div>
@@ -322,6 +323,7 @@ function openWeighModal(btn, event) {
   _weighRow = btn.closest('tr');
   document.getElementById('weighModalTitle').textContent = _weighRow.dataset.name;
   document.getElementById('weighTare').textContent = _weighRow.dataset.tare;
+  document.getElementById('weighTareWarning').classList.toggle('d-none', parseFloat(_weighRow.dataset.tare) > 0);
   document.getElementById('weighGross').value = '';
   document.getElementById('weighPreview').textContent = '';
   document.getElementById('weighError').innerHTML = '';

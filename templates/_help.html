@@ -1,0 +1,16 @@
+{# "?" helpers. Import WITH CONTEXT (needs `_`):
+     {% from "_help.html" import help_btn, help_link with context %}
+   `help_btn` opens a popover on the same page (static/spool.js; `up` opens it above); put it NEXT TO the
+   <label> (inside `.sc-label-row`), never inside it. `help_link` opens /help#anchor
+   in a new tab, so a form or the scanner is not lost. #}
+{% macro help_btn(field, text, anchor=None, up=False) -%}
+<button type="button" class="sc-help" data-bs-toggle="popover" data-bs-content="{{ text }}"
+  {%- if up %} data-sc-help-up{% endif %}
+  {%- if anchor %} data-sc-help-href="{{ url_for('help_page') }}#{{ anchor }}" data-sc-help-more="{{ _('Saiba mais') }}"{% endif %}
+  aria-label="{{ _('Ajuda sobre {campo}').format(campo=field) }}" aria-expanded="false"><i class="bi bi-question-circle" aria-hidden="true"></i></button>
+{%- endmacro %}
+
+{% macro help_link(anchor) -%}
+<a class="sc-help" href="{{ url_for('help_page') }}#{{ anchor }}" target="_blank" rel="noopener"
+   aria-label="{{ _('Abrir a ajuda desta tela') }}" title="{{ _('Abrir a ajuda desta tela') }}"><i class="bi bi-question-circle" aria-hidden="true"></i></a>
+{%- endmacro %}

@@ -10,6 +10,18 @@ Versioning follows [SemVer](https://semver.org/): **MAJOR.MINOR.PATCH**
 
 ---
 
+## [1.42.0] — 2026-12-27
+
+- New: help inside the app. A "?" button at the top, next to the QR icon (always visible, on phones too), and "Help" in the menu under your name open a page written for someone new to the app and to 3D printing: first steps, weighing, labels, stock, common problems, a glossary and, for administrators, a short admin part. It has a search box.
+- New: a "?" next to the fields that are not obvious (spool, filament, weighing, empty spool, settings, integrations, users, notifications) opens a short explanation on the same page. Some of the text that was always shown under a field moved into it. The weighing screens, the label queue and the QR scanner also link to the matching part of the help.
+- New: a yellow warning on the spool form and on the weighing screens when there is no empty spool weight, because the plastic would then be counted as filament. It does not stop you from saving, and nothing in the calculation changed.
+- Changed names on screen: "Threshold" is now "Limit" (reaching either limit, grams or percentage, is enough); "Net" is now "Filament (g)" or "Total filament"; "Nominal weight" is now "Filament weight when new"; "Effective tare" and "Spool tare" are now "Empty spool weight"; the menu item is "Empty spools"; "Custom / unknown tare" is "Not listed (enter weight)"; "Save Weighing" is "Save weight"; "Spools near end" is "Spools running low"; the user roles show as "Read only" and "Administrator".
+- Changed: the English and Spanish texts read as written for native speakers. Spanish now addresses you informally everywhere and uses "bobina" for a spool with filament and "carrete" for the empty one.
+- Fixed: a few texts on the brands page and in the label queue were not translated.
+- Fixed: in the light theme the text of the colored notices (yellow, blue, green, red) was too pale to read.
+- Fixed: between 1200 and 1400 pixels wide, the top menu fits on one line again. Between 992 and 1400 pixels the search box is narrower, and between 1200 and 1280 the menu has no icons, to make room for the new button.
+- Changed: Settings no longer has a printer model list with a single option; it says that the printer is recognized when it connects and lists the accepted models.
+
 ## [1.41.4] — 2026-12-27
 
 - Updated: Niimbot printing driver updated from v2.6.0 to v2.7.0. If a printer reports that it received fewer rows than the label has, the print is now reported as unconfirmed instead of success. On the D11_H, multi-label prints are sent faster and without pauses.

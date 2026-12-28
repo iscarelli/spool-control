@@ -4,8 +4,6 @@ _EN = {
     # ── Nav ──────────────────────────────────────────────────────────────────
     "Filamentos":         "Filaments",
     "Spools":             "Spools",
-    "Carretéis":          "Empty Spools",
-    "Carretéis Vazios":   "Empty Spools",
     "Pesar":              "Weigh",
     "Relatórios":         "Reports",
     "Por Material":       "By Material",
@@ -115,13 +113,11 @@ _EN = {
     "Peso":               "Weight",
     "Peso Atual":         "Current Weight",
     "Status":             "Status",
-    "Nominal":            "Nominal",
     "Marca / Família":    "Brand / Family",
     "Nome":               "Name",
     "Data/Hora":          "Date/Time",
     "Bruto (g)":          "Gross (g)",
     "Tara (g)":           "Tare (g)",
-    "Net (g)":            "Net (g)",
     "Sem dados":          "No data",
     "ativos":             "active",
     "total":              "total",
@@ -150,8 +146,6 @@ _EN = {
     "Cor (hex)":                     "Color (hex)",
     "Nome da Cor":                   "Color Name",
     "ex: Galaxy Black, Azul Cobalto, Silk Silver": "e.g.: Galaxy Black, Cobalt Blue, Silk Silver",
-    "Nome do fabricante ou como você identifica esta cor. Usado na etiqueta impressa.":
-        "Manufacturer name or how you identify this color. Used on the printed label.",
     "Transparente / translúcido":    "Transparent / translucent",
     "Duas cores":    "Two colors",
     "Segunda cor":    "Second color",
@@ -182,8 +176,6 @@ _EN = {
     "Excluir este rolo permanentemente? Esta ação não pode ser desfeita.":
         "Delete this spool permanently? This action cannot be undone.",
     "Quantidade":           "Quantity",
-    "Crie vários rolos idênticos de uma vez (IDs distintos).":
-        "Create several identical spools at once (distinct IDs).",
     "Deseja adicionar os {n} rolos recém-criados à fila de impressão de etiquetas?":
         "Add the {n} newly created spools to the label print queue?",
     "Nenhum spool encontrado": "No spools found",
@@ -193,7 +185,6 @@ _EN = {
     "Spool":                "Spool",
     "Código do Spool":      "Spool Code",
     "Ver todos os spools":  "View all spools",
-    "Nenhum spool abaixo do threshold configurado.": "No spool below the configured threshold.",
     "Adicione spools pela página de detalhe ou ao cadastrar um novo.":
         "Add spools from the detail page or when registering a new one.",
     "Use a barra de busca no topo para pesquisar spools e filamentos.":
@@ -203,11 +194,8 @@ _EN = {
     "Selecione um filamento...":   "Select a filament...",
     "Editar cor / filamento":      "Edit color / filament",
     "Modelo de Carretel Vazio":    "Empty Spool Model",
-    "Tara personalizada / desconhecida": "Custom / unknown tare",
     "Tara Personalizada (g)":      "Custom Tare (g)",
     "Preencha com o peso do carretel":  "Enter the spool weight",
-    "Peso Nominal do Filamento (g)": "Nominal Filament Weight (g)",
-    "Peso declarado na embalagem (ex: 1000g).": "Weight stated on the package (e.g.: 1000g).",
     "Local de Armazenamento":      "Storage Location",
     "ex: Gaveta A3, Prateleira 2": "e.g.: Drawer A3, Shelf 2",
     "Data de Compra":              "Purchase Date",
@@ -217,21 +205,17 @@ _EN = {
 
     # ── Weigh ────────────────────────────────────────────────────────────────
     "Registrar Peso":              "Record Weight",
-    "Tara do carretel":            "Spool tare",
     "Último peso registrado":      "Last recorded weight",
     "Peso Bruto na Balança (g)":   "Gross Weight on Scale (g)",
     "ex: 1182":                    "e.g.: 1182",
-    "Peso do rolo completo (filamento + carretel vazio).": "Weight of the full roll (filament + empty spool).",
     "de filamento disponível":     "of filament available",
     "Notas (opcional)":            "Notes (optional)",
     "ex: pré-impressão longa":     "e.g.: long pre-print",
-    "Salvar Pesagem":              "Save Weighing",
+    "Salvar Pesagem":              "Save weight",
     "de tara":                     "of tare",
     "Pesagem Rápida":              "Quick Weigh",
     "Aceita SP-0001, SP0001 ou somente o número.": "Accepts SP-0001, SP0001 or just the number.",
     "Peso Bruto (g)":              "Gross Weight (g)",
-    "Peso total com o carretel. A tara é subtraída automaticamente.":
-        "Total weight with the spool. Tare is subtracted automatically.",
 
     # ── Weigh modal ──────────────────────────────────────────────────────────
     "Peso bruto (g)":               "Gross weight (g)",
@@ -255,7 +239,6 @@ _EN = {
     "Restante":           "Remaining",
     "Pesagens Recentes":  "Recent Weighings",
     "Quando":             "When",
-    "Peso Net":           "Net Weight",
 
     # ── Buttons ──────────────────────────────────────────────────────────────
     "Ver":       "View",
@@ -281,14 +264,9 @@ _EN = {
     "Nenhuma pesagem registrada": "No weighings recorded",
     "Estoque por Material":    "Stock by Material",
     "Estoque por Local":       "Stock by Location",
-    "Total Net (g)":           "Total Net (g)",
-    "Total Net (kg)":          "Total Net (kg)",
-    "Nominal (kg)":            "Nominal (kg)",
     "Distribuição":            "Distribution",
     "Critério: peso atual":    "Criteria: current weight",
     "OU":                      "OR",
-    "do nominal.":             "of nominal.",
-    "Ajustar threshold":       "Adjust threshold",
     "Busca":                   "Search",
     "Resultados para":         "Results for",
     "Nenhum resultado encontrado para": "No results found for",
@@ -300,7 +278,6 @@ _EN = {
     "Senha":                     "Password",
     "Perfil":                    "Role",
     "Viewer (somente leitura)":  "Viewer (read only)",
-    "Admin (acesso total)":      "Admin (full access)",
     "Criar Usuário":             "Create User",
     "Usuários Cadastrados":      "Registered Users",
     "Criado em":                 "Created on",
@@ -326,12 +303,6 @@ _EN = {
     "Símbolo e formato usados nos preços. Independente do idioma da interface.":
         "Symbol and format used for prices. Independent of the interface language.",
     "URL Base do Sistema":       "System Base URL",
-    "Usada para gerar o QR code nas etiquetas. Deve ser acessível pelo celular.":
-        "Used to generate the QR code on labels. Must be reachable from the phone.",
-    "Threshold (g)":             "Threshold (g)",
-    "Threshold (%)":             "Threshold (%)",
-    "Peso mínimo antes de sinalizar.": "Minimum weight before flagging.",
-    "Porcentagem mínima do nominal.":  "Minimum percentage of nominal.",
     "Etiquetas":                 "Labels",
     "Largura":                   "Width",
     "Altura":                    "Height",
@@ -344,8 +315,6 @@ _EN = {
     "Usado pelo botão":          "Used by the button",
     "(Web Bluetooth, direto do navegador). Requer Chrome/Edge em HTTPS. Não afeta o PDF acima.":
         "(Web Bluetooth, straight from the browser). Requires Chrome/Edge over HTTPS. Does not affect the PDF above.",
-    "Um item só para todas as Niimbot — o app identifica o modelo conectado (B1, B1 Pro ou M2-H) e envia a resolução certa automaticamente.":
-        "One item for all Niimbots — the app detects the connected model (B1, B1 Pro or M2-H) and sends the right resolution automatically.",
     # Niimbot — mensagens client-side (driver vendorado é só em inglês; tradução aqui)
     "identificando impressora…":  "identifying printer…",
     "imprimindo…":                "printing…",
@@ -376,21 +345,20 @@ _EN = {
     "Nenhum modelo cadastrado":  "No models registered",
     "Editar Modelo":             "Edit Model",
     "Novo Modelo":               "New Model",
-    "Novo Modelo de Carretel":   "New Spool Model",
+    "Novo Modelo de Carretel":   "New empty spool model",
     "ex: Bambu Lab Standard 1kg": "e.g.: Bambu Lab Standard 1kg",
     "Peso do Carretel Vazio (g)": "Empty Spool Weight (g)",
     "ex: 250":                   "e.g.: 250",
-    "Pese o carretel físico sem filamento.": "Weigh the physical spool with no filament.",
 
     # ── Flash / mensagens do servidor ────────────────────────────────────────
     "Sessão expirada ou token inválido. Tente novamente.": "Session expired or invalid token. Please try again.",
     "Muitas tentativas. Aguarde {min} minutos e tente novamente.": "Too many attempts. Wait {min} minutes and try again.",
     "Usuário ou senha incorretos": "Incorrect username or password",
-    "Filamento cadastrado com sucesso": "Filament registered successfully",
+    "Filamento cadastrado com sucesso": "Filament added",
     "Cor":                  "Color",
-    "Cadastrar rolo":       "Register spool",
-    "Deseja cadastrar um rolo deste filamento agora?": "Register a spool of this filament now?",
-    "Sim, cadastrar rolo":  "Yes, register spool",
+    "Cadastrar rolo":       "Add spool",
+    "Deseja cadastrar um rolo deste filamento agora?": "Add a spool of this filament now?",
+    "Sim, cadastrar rolo":  "Yes, add a spool",
     "Filamento atualizado": "Filament updated",
     "Filamento duplicado — editando cópia": "Filament duplicated — editing copy",
     "Filamento removido": "Filament removed",
@@ -399,7 +367,7 @@ _EN = {
     "Modelo atualizado": "Model updated",
     "Modelo removido": "Model removed",
     "Modelo em uso por spools existentes": "Model in use by existing spools",
-    "Rolo cadastrado com sucesso": "Spool registered successfully",
+    "Rolo cadastrado com sucesso": "Spool added",
     "{n} rolos cadastrados (SP-{first} a SP-{last})": "{n} spools registered (SP-{first} to SP-{last})",
     "Rolo SP-{code} excluído": "Spool SP-{code} deleted",
     "Rolo atualizado": "Spool updated",
@@ -531,8 +499,6 @@ _ES = {
     # ── Nav ──────────────────────────────────────────────────────────────────
     "Filamentos":         "Filamentos",
     "Spools":             "Bobinas",
-    "Carretéis":          "Carretes Vacíos",
-    "Carretéis Vazios":   "Carretes Vacíos",
     "Pesar":              "Pesar",
     "Relatórios":         "Informes",
     "Por Material":       "Por Material",
@@ -559,7 +525,7 @@ _ES = {
     "Se preenchido, busca o logo automaticamente.": "Si se completa, busca el logo automáticamente.",
     "Marca removida":              "Marca eliminada",
     "Nome da marca é obrigatório": "El nombre de la marca es obligatorio",
-    "Marca possui filamentos vinculados — remova-os antes": "La marca tiene filamentos vinculados — elimínelos primero",
+    "Marca possui filamentos vinculados — remova-os antes": "La marca tiene filamentos vinculados — elimínalos primero",
     "Configurações":      "Ajustes",
     "Buscar...":          "Buscar...",
     "Sair":               "Salir",
@@ -642,13 +608,11 @@ _ES = {
     "Peso":               "Peso",
     "Peso Atual":         "Peso Actual",
     "Status":             "Estado",
-    "Nominal":            "Nominal",
     "Marca / Família":    "Marca / Familia",
     "Nome":               "Nombre",
     "Data/Hora":          "Fecha/Hora",
     "Bruto (g)":          "Bruto (g)",
     "Tara (g)":           "Tara (g)",
-    "Net (g)":            "Neto (g)",
     "Sem dados":          "Sin datos",
     "ativos":             "activas",
     "total":              "total",
@@ -677,8 +641,6 @@ _ES = {
     "Cor (hex)":                     "Color (hex)",
     "Nome da Cor":                   "Nombre del Color",
     "ex: Galaxy Black, Azul Cobalto, Silk Silver": "ej.: Galaxy Black, Azul Cobalto, Silk Silver",
-    "Nome do fabricante ou como você identifica esta cor. Usado na etiqueta impressa.":
-        "Nombre del fabricante o cómo identificas este color. Se usa en la etiqueta impresa.",
     "Transparente / translúcido":    "Transparente / translúcido",
     "Duas cores":    "Dos colores",
     "Segunda cor":    "Segundo color",
@@ -709,8 +671,6 @@ _ES = {
     "Excluir este rolo permanentemente? Esta ação não pode ser desfeita.":
         "¿Eliminar esta bobina permanentemente? Esta acción no se puede deshacer.",
     "Quantidade":           "Cantidad",
-    "Crie vários rolos idênticos de uma vez (IDs distintos).":
-        "Crea varias bobinas idénticas a la vez (IDs distintos).",
     "Deseja adicionar os {n} rolos recém-criados à fila de impressão de etiquetas?":
         "¿Agregar las {n} bobinas recién creadas a la cola de impresión de etiquetas?",
     "Nenhum spool encontrado": "Ninguna bobina encontrada",
@@ -720,7 +680,6 @@ _ES = {
     "Spool":                "Bobina",
     "Código do Spool":      "Código de la Bobina",
     "Ver todos os spools":  "Ver todas las bobinas",
-    "Nenhum spool abaixo do threshold configurado.": "Ninguna bobina por debajo del umbral configurado.",
     "Adicione spools pela página de detalhe ou ao cadastrar um novo.":
         "Agrega bobinas desde la página de detalle o al registrar una nueva.",
     "Use a barra de busca no topo para pesquisar spools e filamentos.":
@@ -730,11 +689,8 @@ _ES = {
     "Selecione um filamento...":   "Selecciona un filamento...",
     "Editar cor / filamento":      "Editar color / filamento",
     "Modelo de Carretel Vazio":    "Modelo de Carrete Vacío",
-    "Tara personalizada / desconhecida": "Tara personalizada / desconocida",
     "Tara Personalizada (g)":      "Tara Personalizada (g)",
     "Preencha com o peso do carretel":  "Ingresa el peso del carrete",
-    "Peso Nominal do Filamento (g)": "Peso Nominal del Filamento (g)",
-    "Peso declarado na embalagem (ex: 1000g).": "Peso indicado en el empaque (ej.: 1000g).",
     "Local de Armazenamento":      "Lugar de Almacenamiento",
     "ex: Gaveta A3, Prateleira 2": "ej.: Cajón A3, Estante 2",
     "Data de Compra":              "Fecha de Compra",
@@ -744,11 +700,9 @@ _ES = {
 
     # ── Weigh ────────────────────────────────────────────────────────────────
     "Registrar Peso":              "Registrar Peso",
-    "Tara do carretel":            "Tara del carrete",
     "Último peso registrado":      "Último peso registrado",
     "Peso Bruto na Balança (g)":   "Peso Bruto en la Balanza (g)",
     "ex: 1182":                    "ej.: 1182",
-    "Peso do rolo completo (filamento + carretel vazio).": "Peso del rollo completo (filamento + carrete vacío).",
     "de filamento disponível":     "de filamento disponible",
     "Notas (opcional)":            "Notas (opcional)",
     "ex: pré-impressão longa":     "ej.: preimpresión larga",
@@ -757,8 +711,6 @@ _ES = {
     "Pesagem Rápida":              "Pesaje Rápido",
     "Aceita SP-0001, SP0001 ou somente o número.": "Acepta SP-0001, SP0001 o solo el número.",
     "Peso Bruto (g)":              "Peso Bruto (g)",
-    "Peso total com o carretel. A tara é subtraída automaticamente.":
-        "Peso total con el carrete. La tara se resta automáticamente.",
 
     # ── Weigh modal ──────────────────────────────────────────────────────────
     "Peso bruto (g)":               "Peso bruto (g)",
@@ -782,7 +734,6 @@ _ES = {
     "Restante":           "Restante",
     "Pesagens Recentes":  "Pesajes Recientes",
     "Quando":             "Cuándo",
-    "Peso Net":           "Peso Neto",
 
     # ── Buttons ──────────────────────────────────────────────────────────────
     "Ver":       "Ver",
@@ -808,14 +759,9 @@ _ES = {
     "Nenhuma pesagem registrada": "Ningún pesaje registrado",
     "Estoque por Material":    "Stock por Material",
     "Estoque por Local":       "Stock por Ubicación",
-    "Total Net (g)":           "Neto Total (g)",
-    "Total Net (kg)":          "Neto Total (kg)",
-    "Nominal (kg)":            "Nominal (kg)",
     "Distribuição":            "Distribución",
     "Critério: peso atual":    "Criterio: peso actual",
     "OU":                      "O",
-    "do nominal.":             "del nominal.",
-    "Ajustar threshold":       "Ajustar umbral",
     "Busca":                   "Búsqueda",
     "Resultados para":         "Resultados para",
     "Nenhum resultado encontrado para": "Ningún resultado encontrado para",
@@ -827,7 +773,6 @@ _ES = {
     "Senha":                     "Contraseña",
     "Perfil":                    "Perfil",
     "Viewer (somente leitura)":  "Viewer (solo lectura)",
-    "Admin (acesso total)":      "Admin (acceso total)",
     "Criar Usuário":             "Crear Usuario",
     "Usuários Cadastrados":      "Usuarios Registrados",
     "Criado em":                 "Creado el",
@@ -853,12 +798,6 @@ _ES = {
     "Símbolo e formato usados nos preços. Independente do idioma da interface.":
         "Símbolo y formato usados en los precios. Independiente del idioma de la interfaz.",
     "URL Base do Sistema":       "URL Base del Sistema",
-    "Usada para gerar o QR code nas etiquetas. Deve ser acessível pelo celular.":
-        "Se usa para generar el código QR en las etiquetas. Debe ser accesible desde el móvil.",
-    "Threshold (g)":             "Umbral (g)",
-    "Threshold (%)":             "Umbral (%)",
-    "Peso mínimo antes de sinalizar.": "Peso mínimo antes de avisar.",
-    "Porcentagem mínima do nominal.":  "Porcentaje mínimo del nominal.",
     "Etiquetas":                 "Etiquetas",
     "Largura":                   "Ancho",
     "Altura":                    "Alto",
@@ -871,8 +810,6 @@ _ES = {
     "Usado pelo botão":          "Usado por el botón",
     "(Web Bluetooth, direto do navegador). Requer Chrome/Edge em HTTPS. Não afeta o PDF acima.":
         "(Web Bluetooth, directo desde el navegador). Requiere Chrome/Edge en HTTPS. No afecta al PDF de arriba.",
-    "Um item só para todas as Niimbot — o app identifica o modelo conectado (B1, B1 Pro ou M2-H) e envia a resolução certa automaticamente.":
-        "Un solo ítem para todas las Niimbot — la app detecta el modelo conectado (B1, B1 Pro o M2-H) y envía la resolución correcta automáticamente.",
     # Niimbot — mensajes del cliente (el driver vendorizado es solo en inglés)
     "identificando impressora…":  "identificando impresora…",
     "imprimindo…":                "imprimiendo…",
@@ -893,7 +830,7 @@ _ES = {
     "Método não permitido":      "Método no permitido",
     "Requisição inválida":              "Solicitud inválida",
     "Erro interno do servidor":         "Error interno del servidor",
-    "Erro ao processar. Tente novamente.": "Error al procesar. Por favor intente de nuevo.",
+    "Erro ao processar. Tente novamente.": "Error al procesar. Inténtalo de nuevo.",
 
     # ── Spool models ─────────────────────────────────────────────────────────
     "+ Novo Modelo":             "+ Nuevo Modelo",
@@ -907,7 +844,6 @@ _ES = {
     "ex: Bambu Lab Standard 1kg": "ej.: Bambu Lab Standard 1kg",
     "Peso do Carretel Vazio (g)": "Peso del Carrete Vacío (g)",
     "ex: 250":                   "ej.: 250",
-    "Pese o carretel físico sem filamento.": "Pesa el carrete físico sin filamento.",
 
     # ── Flash / mensagens do servidor ────────────────────────────────────────
     "Sessão expirada ou token inválido. Tente novamente.": "Sesión expirada o token inválido. Inténtalo de nuevo.",
@@ -1068,9 +1004,9 @@ _PT = {
     "Marcar spool como finalizado?": "Marcar rolo como finalizado?",
     "Filtrar por Spool":    "Filtrar por Rolo",
     "Todos os spools":      "Todos os rolos",
+    "Nenhum spool abaixo do limite configurado.": "Nenhum rolo abaixo do limite configurado.",
     "Código do Spool":      "Código do Rolo",
     "Ver todos os spools":  "Ver todos os rolos",
-    "Nenhum spool abaixo do threshold configurado.": "Nenhum rolo abaixo do threshold configurado.",
     "Adicione spools pela página de detalhe ou ao cadastrar um novo.":
         "Adicione rolos pela página de detalhe ou ao cadastrar um novo.",
     "Use a barra de busca no topo para pesquisar spools e filamentos.":
@@ -1117,7 +1053,7 @@ _ES["As senhas não coincidem"] = "Las contraseñas no coinciden"
 _ES["A nova senha deve ser diferente da atual"] = "La nueva contraseña debe ser diferente de la actual"
 _ES["Senha alterada com sucesso"] = "Contraseña cambiada con éxito"
 _ES["Por segurança, defina uma senha própria antes de continuar."] = \
-    "Por seguridad, establezca su propia contraseña antes de continuar."
+    "Por seguridad, establece tu propia contraseña antes de continuar."
 
 # ── Backup agendado ──────────────────────────────────────────────────────────
 _EN["Backup"] = "Backup"
@@ -1209,22 +1145,22 @@ _ES["Gerar uma nova chave invalida a atual desta integração. Continuar?"] = \
     "Generar una nueva clave invalida la actual de esta integración. ¿Continuar?"
 _ES["Endpoints (somente leitura)"] = "Endpoints (solo lectura)"
 _ES["Use estes endpoints no Home Assistant (plataforma REST). Passo a passo e exemplos de configuração em"] = \
-    "Use estos endpoints en Home Assistant (plataforma REST). Paso a paso y ejemplos de configuración en"
+    "Usa estos endpoints en Home Assistant (plataforma REST). Paso a paso y ejemplos de configuración en"
 _ES["Configuração na balança SpoolmanScale"] = "Configuración en la balanza SpoolmanScale"
 _ES["Backend: Spoolman."] = "Backend: Spoolman."
 _ES["URL base:"] = "URL base:"
-_ES["Chave de API: cole a chave acima."] = "Clave de API: pegue la clave de arriba."
+_ES["Chave de API: cole a chave acima."] = "Clave de API: pega la clave de arriba."
 _ES["Detalhes do que a API oferece em"] = "Detalles de lo que ofrece la API:"
 _ES["Integração desconhecida"] = "Integración desconocida"
 _ES["Nova chave gerada. Atualize a configuração da integração."] = \
-    "Nueva clave generada. Actualice la configuración de la integración."
+    "Nueva clave generada. Actualiza la configuración de la integración."
 _ES["Integração habilitada"] = "Integración habilitada"
 _ES["Integração desabilitada"] = "Integración deshabilitada"
 
 _EN["A atualização está demorando. Recarregue a página em instantes."] = \
     "The update is taking a while. Please reload the page shortly."
 _ES["A atualização está demorando. Recarregue a página em instantes."] = \
-    "La actualización está tardando. Vuelva a cargar la página en un momento."
+    "La actualización está tardando. Vuelve a cargar la página en un momento."
 _EN["A atualização falhou — o serviço continua na versão atual."] = \
     "The update failed — the service is still on the current version."
 _ES["A atualização falhou — o serviço continua na versão atual."] = \
@@ -1246,14 +1182,13 @@ _EN["Pesado em"] = "Weighed on"
 _EN["Sim, adicionar"] = "Yes, add"
 _EN["Imprimir direto na Niimbot (Bluetooth)"] = "Print directly on Niimbot (Bluetooth)"
 _EN["Imprimir a fila direto na Niimbot (Bluetooth)"] = "Print the queue directly on Niimbot (Bluetooth)"
-_EN["Tara efetiva"] = "Effective tare"
+_EN["Peso do carretel vazio"] = "Empty spool weight"
 _EN["Tara (g)"] = "Tare (g)"
 _EN["Compra"] = "Purchase"
 _EN["Não pesado ainda"] = "Not weighed yet"
 _EN["não pesado"] = "not weighed"
 _EN["Remover da fila de impressão"] = "Remove from print queue"
 _EN["Adicionar à fila de impressão"] = "Add to print queue"
-_EN["de {n}g nominais"] = "of {n}g nominal"
 _EN["Deseja adicionar"] = "Add"
 _EN["à fila de impressão de etiquetas?"] = "to the label print queue?"
 _EN["Remover todos da fila"] = "Remove all from queue"
@@ -1270,20 +1205,19 @@ _ES["+ Fila"] = "+ Cola"
 _ES["Registrado por"] = "Registrado por"
 _ES["Não"] = "No"
 _ES["restante"] = "restante"
-_ES["Carretel"] = "Bobina vacía"
+_ES["Carretel"] = "Carrete"
 _ES["Fila de Impressão"] = "Cola de impresión"
 _ES["Pesado em"] = "Pesado el"
 _ES["Sim, adicionar"] = "Sí, agregar"
 _ES["Imprimir direto na Niimbot (Bluetooth)"] = "Imprimir directo en Niimbot (Bluetooth)"
 _ES["Imprimir a fila direto na Niimbot (Bluetooth)"] = "Imprimir la cola directo en Niimbot (Bluetooth)"
-_ES["Tara efetiva"] = "Tara efectiva"
+_ES["Peso do carretel vazio"] = "Peso del carrete vacío"
 _ES["Tara (g)"] = "Tara (g)"
 _ES["Compra"] = "Compra"
 _ES["Não pesado ainda"] = "Aún no pesado"
 _ES["não pesado"] = "sin pesar"
 _ES["Remover da fila de impressão"] = "Quitar de la cola de impresión"
 _ES["Adicionar à fila de impressão"] = "Agregar a la cola de impresión"
-_ES["de {n}g nominais"] = "de {n}g nominales"
 _ES["Deseja adicionar"] = "Agregar"
 _ES["à fila de impressão de etiquetas?"] = "a la cola de impresión de etiquetas?"
 _ES["Remover todos da fila"] = "Quitar todos de la cola"
@@ -1413,6 +1347,596 @@ _ES.setdefault('Não foi possível finalizar o rolo.', 'No se pudo finalizar la 
 _TABLES = {"en": _EN, "es": _ES, "pt": _PT}
 
 
+# ── In-app help, field popups and the plain-language renames ─────────────────
+# (pt key, en, es), so the three can never drift apart.
+_HELP = (
+    ('Ajuda',
+     'Help',
+     'Ayuda'),
+    ('Procurar na ajuda',
+     'Search the help',
+     'Buscar en la ayuda'),
+    ('Exemplo: tara, etiqueta, câmera',
+     'For example: tare, label, camera',
+     'Por ejemplo: tara, etiqueta, cámara'),
+    ('Nada encontrado. Tente outra palavra.',
+     'Nothing found. Try another word.',
+     'No hay resultados. Prueba con otra palabra.'),
+    ('Nesta página',
+     'On this page',
+     'En esta página'),
+    ('Primeiros passos',
+     'Getting started',
+     'Primeros pasos'),
+    ('Estoque',
+     'Stock',
+     'Stock'),
+    ('Avisos, senha e problemas',
+     'Notifications, passwords and troubleshooting',
+     'Avisos, contraseña y problemas'),
+    ('Para o administrador',
+     'For the administrator',
+     'Para el administrador'),
+    ('Palavras difíceis (glossário)',
+     'Glossary',
+     'Glosario'),
+    ('Por onde eu começo?',
+     'Where do I start?',
+     '¿Por dónde empiezo?'),
+    ('Cadastre primeiro o filamento (o produto) e depois o rolo (cada unidade que você comprou). Para cadastrar, o seu usuário precisa ser Administrador.',
+     'Add the filament (the product) first, then the spool (each roll of it that you bought). You need an Administrator account to add things.',
+     'Primero añade el filamento (el producto) y después la bobina (cada rollo que compraste). Para añadirlos necesitas una cuenta de Administrador.'),
+    ('No menu, toque em “Filamentos” e depois no botão verde “Filamento”, com o sinal +. No celular, o menu abre no botão de três riscos, no alto.',
+     'Open “Filaments” in the menu and tap the green “Filament” button with the + sign. On a phone, the menu is behind the three-line button at the top.',
+     'En el menú, toca “Filamentos” y después el botón verde “Filamento”, el del signo +. En el teléfono, el menú se abre con el botón de tres rayas de arriba.'),
+    ('Preencha “Material” (o tipo de plástico, como PLA ou PETG), “Marca” e “Família” (a linha do produto, como Basic) e toque em “Salvar”.',
+     'Fill in “Material” (the type of plastic, such as PLA or PETG), “Brand” and “Family” (the product line, such as Basic), then tap “Save”.',
+     'Rellena “Material” (el tipo de plástico, como PLA o PETG), “Marca” y “Familia” (la línea del producto, como Basic) y toca “Guardar”.'),
+    ('Quando o sistema perguntar se quer cadastrar um rolo, toque em “Sim, cadastrar rolo”.',
+     'When the app asks whether you want to add a spool, tap “Yes, add a spool”.',
+     'Cuando el sistema pregunte si quieres registrar una bobina, toca “Sí, registrar bobina”.'),
+    ('Confira o “Peso da embalagem (g)”, escolha o carretel vazio se ele estiver na lista e toque em “Salvar”.',
+     'Check “Filament weight when new (g)”, pick your empty spool model if it is listed, and tap “Save”.',
+     'Revisa el “Peso inicial de filamento (g)”, elige el carrete vacío si está en la lista y toca “Guardar”.'),
+    ('O sistema pergunta se quer pôr o rolo na fila de etiquetas. Toque em “Sim, adicionar” se for imprimir a etiqueta.',
+     'The app then asks whether to add the spool to the label queue. Tap “Yes, add” if you want to print its label.',
+     'El sistema pregunta si quieres poner la bobina en la cola de etiquetas. Toca “Sí, agregar” si vas a imprimir la etiqueta.'),
+    ('Qual é a diferença entre filamento, rolo e carretel?',
+     'What is the difference between a filament, a spool and an empty spool?',
+     '¿Cuál es la diferencia entre filamento, bobina y carrete?'),
+    ('Filamento é o produto, por exemplo “PLA preto da marca X”. Rolo é cada unidade que você comprou desse produto, com um código próprio, como SP-0001. Carretel é só a roda vazia, sem o fio.',
+     'A filament is a product, such as “black PLA from brand X”. A spool is one roll of it that you own, with its own code, such as SP-0001. An empty spool is the bare reel with no filament on it; the app needs its weight to work out how much filament is left.',
+     'El filamento es el producto, por ejemplo “PLA negro de la marca X”. La bobina es cada rollo de ese producto que tienes, con su propio código, como SP-0001. El carrete es solo el soporte de plástico o cartón, sin filamento.'),
+    ('Minha marca ou meu material não está na lista. E agora?',
+     'My brand or material is not on the list. What do I do?',
+     'Mi marca o mi material no está en la lista. ¿Y ahora?'),
+    ('Pode digitar: os campos “Marca” e “Material” aceitam um nome novo.',
+     'Just type it in: the “Brand” and “Material” fields accept new names.',
+     'Escríbelo: los campos “Marca” y “Material” aceptan nombres nuevos.'),
+    ('Você também pode tocar em “Importar do catálogo”, no alto da tela de novo filamento, procurar pela marca ou pela cor e tocar no resultado. Confira os campos e toque em “Salvar”.',
+     'You can also tap “Import from catalog” at the top of the new filament screen, search by brand or color and tap a result. Check the fields, then tap “Save”.',
+     'También puedes tocar “Importar del catálogo”, arriba en la pantalla de nuevo filamento, buscar por marca o color y tocar un resultado. Revisa los campos y toca “Guardar”.'),
+    ('Como cadastro mais um rolo de um filamento que já existe?',
+     'How do I add another spool of a filament I already have?',
+     '¿Cómo registro otra bobina de un filamento que ya tengo?'),
+    ('Na tela “Rolos”, toque no botão verde “Rolo”, com o sinal +, escolha o filamento e toque em “Salvar”.',
+     'On the “Spools” screen, tap the green “Spool” button with the + sign, choose the filament and tap “Save”.',
+     'En la pantalla “Bobinas”, toca el botón verde “Bobina”, el del signo +, elige el filamento y toca “Guardar”.'),
+    ('Comprei 5 rolos iguais. Preciso cadastrar um por um?',
+     'I bought 5 identical spools. Do I have to add them one by one?',
+     'Compré 5 bobinas iguales. ¿Tengo que registrarlas una por una?'),
+    ('Não. No campo “Quantidade” da tela de novo rolo, escreva 5 (o máximo é 50). Cada um ganha o seu próprio código.',
+     'No. On the new spool screen, type 5 in “Quantity” (up to 50). Each spool gets its own code.',
+     'No. En la pantalla de nueva bobina, escribe 5 en “Cantidad” (máximo 50). Cada una recibe su propio código.'),
+    ('Se o rolo já está cadastrado, abra a página dele e toque em “Adicionar mais iguais”.',
+     'If you have already added the spool, open its page and tap “Add more like this”.',
+     'Si la bobina ya está registrada, abre su página y toca “Agregar más iguales”.'),
+    ('Como sei quanto filamento ainda tem?',
+     'How do I know how much filament is left?',
+     '¿Cómo sé cuánto filamento queda?'),
+    ('Coloque o rolo inteiro na balança (fio e carretel juntos) e digite o número no sistema. Ele desconta o peso do carretel vazio sozinho.',
+     'Put the whole spool on the scale, filament and reel together, and type the reading into the app. It subtracts the weight of the empty reel for you.',
+     'Pon la bobina entera en la balanza, filamento y carrete juntos, y escribe en el sistema lo que marca. El sistema resta automáticamente el peso del carrete vacío.'),
+    ('Exemplo: a balança marca 1.180 g e o carretel vazio pesa 180 g. Então restam 1.000 g de filamento.',
+     'Example: the scale reads 1180 g and the empty spool weighs 180 g, so there are 1000 g of filament left.',
+     'Ejemplo: la balanza marca 1180 g y el carrete vacío pesa 180 g. Quedan 1000 g de filamento.'),
+    ('Como peso um rolo?',
+     'How do I weigh a spool?',
+     '¿Cómo peso una bobina?'),
+    ('Há três caminhos. Todos pedem um usuário Administrador.',
+     'There are three ways. All three need an Administrator account.',
+     'Hay tres formas. Todas requieren una cuenta de Administrador.'),
+    ('Menu “Pesar”: digite o código do rolo (está na etiqueta) e o peso da balança, e toque em “Registrar Peso”.',
+     '“Weigh” menu: type the spool code (printed on the label) and the reading from the scale, then tap “Record Weight”.',
+     'Menú “Pesar”: escribe el código de la bobina (está en la etiqueta) y el peso que marca la balanza, y toca “Registrar Peso”.'),
+    ('Na página do rolo: toque em “Pesar”, digite o peso e toque em “Salvar Pesagem”.',
+     'From the spool page: tap “Weigh”, type the weight and tap “Save weight”.',
+     'Desde la página de la bobina: toca “Pesar”, escribe el peso y toca “Guardar Pesaje”.'),
+    ('Pela câmera do celular, lendo o QR da etiqueta (veja a pergunta seguinte).',
+     'With your phone camera, by scanning the QR code on the label (see the next question).',
+     'Con la cámara del teléfono, leyendo el QR de la etiqueta (mira la siguiente pregunta).'),
+    ('Como leio o QR da etiqueta e peso sem procurar o rolo?',
+     'How do I weigh a spool by scanning its label, without searching for it?',
+     '¿Cómo peso una bobina escaneando la etiqueta, sin tener que buscarla?'),
+    ('QR é o quadradinho cheio de pontos impresso na etiqueta. A câmera lê e abre o rolo certo.',
+     'The QR code is the small square full of dots printed on the label. The camera reads it and opens the matching spool.',
+     'El QR es el cuadradito lleno de puntos impreso en la etiqueta. La cámara lo lee y abre la bobina correcta.'),
+    ('Toque no ícone de QR, no alto da tela.',
+     'Tap the QR icon at the top of the screen.',
+     'Toca el icono de QR, arriba en la pantalla.'),
+    ('Em “Ao escanear:”, marque “Pesagem”. O aparelho lembra dessa escolha.',
+     'Under “On scan:”, choose “Weighing”. Your device remembers this choice.',
+     'En “Al escanear:”, marca “Pesaje”. El dispositivo recuerda la elección.'),
+    ('Aponte a câmera para o QR.',
+     'Point the camera at the QR code.',
+     'Apunta la cámara al QR.'),
+    ('Digite o número da balança e toque em “Salvar pesagem”.',
+     'Type the reading from the scale and tap “Save weight”.',
+     'Escribe lo que marca la balanza y toca “Guardar pesaje”.'),
+    ('Toque em “Ler próximo” para o rolo seguinte.',
+     'Tap “Scan next” to do the next spool.',
+     'Toca “Leer siguiente” para pasar a la siguiente bobina.'),
+    ('O que é tara? E se eu não souber quanto pesa o carretel vazio?',
+     'What is tare? What if I don’t know how much my empty spool weighs?',
+     '¿Qué es la tara? ¿Y si no sé cuánto pesa el carrete vacío?'),
+    ('Tara é o peso do carretel vazio. O sistema tira esse peso do número da balança para saber quanto é filamento.',
+     'Tare is the weight of the empty spool. The app subtracts it from the scale reading to work out how much filament there is.',
+     'La tara es el peso del carrete vacío. El sistema lo resta de lo que marca la balanza para saber cuánto es filamento.'),
+    ('Se não souber, pese um carretel vazio igual. Depois cadastre em “Carretéis vazios” → “+ Novo Modelo” ou, ao cadastrar o rolo, escolha “Não está na lista (digite o peso)” e digite em “Tara Personalizada (g)”.',
+     'If you don’t know it, weigh an identical empty spool. Then add it under “Empty spools” → “+ New Model” or, while adding the spool, choose “Not listed (enter weight)” and type it into “Custom Tare (g)”.',
+     'Si no lo sabes, pesa un carrete vacío igual. Luego regístralo en “Carretes vacíos” → “+ Nuevo Modelo” o, al registrar la bobina, elige “No está en la lista (escribe el peso)” y escríbelo en “Tara Personalizada (g)”.'),
+    ('Sem nenhum peso de carretel, o plástico é contado como filamento, e o sistema mostra um aviso amarelo.',
+     'If there is no empty spool weight at all, the plastic of the reel is counted as filament, and the app shows a yellow warning.',
+     'Si no hay ningún peso de carrete vacío, el plástico del carrete se cuenta como filamento y el sistema muestra un aviso amarillo.'),
+    ('Apareceu “menor que tara”. O que eu faço?',
+     'I got “Gross weight … lower than tare”. What do I do?',
+     'Me salió “Peso bruto … menor que la tara”. ¿Qué hago?'),
+    ('O número digitado é menor que o peso do carretel vazio, então a pesagem não foi salva.',
+     'The number you typed is lower than the weight of the empty spool, so the weighing was not saved.',
+     'El número que escribiste es menor que el peso del carrete vacío, así que el pesaje no se guardó.'),
+    ('Confira se a balança está zerada e em gramas. Se estiver certa, corrija o carretel do rolo em “Editar”. As pesagens já salvas não mudam quando você corrige a tara.',
+     'Check that the scale was zeroed and set to grams. If it was, the empty spool weight is wrong: open the spool, tap “Edit” and correct it. Weighings already saved are not recalculated.',
+     'Comprueba que la balanza estuviera en cero y en gramos. Si lo estaba, el peso del carrete vacío está mal: abre la bobina, toca “Editar” y corrígelo. Los pesajes ya guardados no se recalculan.'),
+    ('Nunca pesei o rolo. Por que ele aparece cheio?',
+     'I have never weighed this spool. Why does it show as full?',
+     'Nunca he pesado esta bobina. ¿Por qué aparece llena?'),
+    ('Enquanto não há nenhuma pesagem, o sistema usa o “Peso da embalagem (g)”, que é quanto filamento a caixa diz ter, e marca o rolo como “não pesado”.',
+     'Until you weigh it, the app uses “Filament weight when new (g)”, the amount of filament stated on the box, and marks the spool as “not weighed”.',
+     'Mientras no la peses, el sistema usa el “Peso inicial de filamento (g)”, lo que la caja dice que trae, y marca la bobina como “sin pesar”.'),
+    ('Como imprimo a etiqueta de um rolo?',
+     'How do I print a spool label?',
+     '¿Cómo imprimo la etiqueta de una bobina?'),
+    ('Na página do rolo, toque em “Etiqueta PDF”. Abre um arquivo que você imprime em qualquer impressora. O tamanho da etiqueta é definido pelo administrador.',
+     'On the spool page, tap “PDF label”. It opens a file you can print on any printer. The administrator sets the label size.',
+     'En la página de la bobina, toca “Etiqueta PDF”. Se abre un archivo que puedes imprimir en cualquier impresora. El tamaño de la etiqueta lo define el administrador.'),
+    ('Como imprimo várias etiquetas de uma vez?',
+     'How do I print several labels at once?',
+     '¿Cómo imprimo varias etiquetas de una vez?'),
+    ('Junte os rolos na fila: toque em “+ Fila” na página do rolo, ou no ícone de impressora na lista de rolos. O botão “Todos” coloca na fila todos os rolos que aparecem na tela.',
+     'Add spools to the queue: tap “+ Queue” on the spool page, or the printer icon in the spool list. The “All” button queues every spool shown on the screen.',
+     'Pon las bobinas en la cola: toca “+ Cola” en la página de la bobina, o el icono de impresora en la lista. El botón “Todas” añade a la cola todas las bobinas que aparecen en la pantalla.'),
+    ('No menu, toque em “Fila de Etiquetas” (só aparece quando há algo na fila).',
+     'Open “Label Queue” in the menu (it only appears when something is queued).',
+     'En el menú, toca “Cola de Etiquetas” (solo aparece si hay algo en la cola).'),
+    ('Toque em “Imprimir PDF”. Depois de imprimir, toque em “Limpar Fila”.',
+     'Tap “Print PDF”. Once the labels are printed, tap “Clear Queue”.',
+     'Toca “Imprimir PDF”. Cuando hayas imprimido, toca “Vaciar Cola”.'),
+    ('Como imprimo direto na impressora Niimbot?',
+     'How do I print directly to a Niimbot printer?',
+     '¿Cómo imprimo directamente en una impresora Niimbot?'),
+    ('Niimbot é uma marca de impressora pequena de etiquetas, que se liga ao aparelho sem fio, por Bluetooth.',
+     'Niimbot is a brand of small label printers that connect wirelessly to your device over Bluetooth.',
+     'Niimbot es una marca de impresoras de etiquetas pequeñas que se conectan al dispositivo sin cables, por Bluetooth.'),
+    ('Ligue a impressora e o Bluetooth do aparelho.',
+     'Turn on the printer and your device’s Bluetooth.',
+     'Enciende la impresora y el Bluetooth del dispositivo.'),
+    ('Use o navegador Chrome ou Edge, com o endereço começando por https:// (conexão protegida). Safari e Firefox não imprimem direto. No iPhone, use a etiqueta em PDF.',
+     'Use Chrome or Edge, with an address that starts with https:// (a secure connection). Safari and Firefox can’t print directly. On an iPhone, use the PDF label.',
+     'Usa Chrome o Edge, con una dirección que empiece por https:// (conexión segura). Safari y Firefox no imprimen directamente. En iPhone, usa la etiqueta en PDF.'),
+    ('Toque em “Imprimir Niimbot”, na página do rolo ou na fila, e escolha a impressora na janela que o navegador abrir.',
+     'Tap “Print Niimbot” on the spool page or in the queue, then choose the printer in the window your browser opens.',
+     'Toca “Imprimir Niimbot” en la página de la bobina o en la cola y elige la impresora en la ventana que abre el navegador.'),
+    ('Impressoras aceitas: {printers}. Se não puder usar a Niimbot, use a etiqueta em PDF.',
+     'Supported printers: {printers}. If you can’t use a Niimbot, print the PDF label.',
+     'Impresoras compatibles: {printers}. Si no puedes usar una Niimbot, usa la etiqueta en PDF.'),
+    ('Para que serve o quadradinho (QR) da etiqueta?',
+     'What is the small square (QR code) on the label for?',
+     '¿Para qué sirve el cuadradito (QR) de la etiqueta?'),
+    ('Ele abre a página do rolo quando é lido. Toque no ícone de QR no alto da tela. Se a câmera não funcionar, digite o número do rolo no campo abaixo da imagem e toque em “Buscar”.',
+     'Scanning it opens the spool’s page. Tap the QR icon at the top of the screen. If the camera doesn’t work, type the spool number in the field below the picture and tap “Search”.',
+     'Al leerlo se abre la página de la bobina. Toca el icono de QR de arriba. Si la cámara no funciona, escribe el número de la bobina en el campo de debajo de la imagen y toca “Buscar”.'),
+    ('Como vejo o que está acabando?',
+     'How do I see what is running low?',
+     '¿Cómo veo lo que se está acabando?'),
+    ('Há duas listas no menu “Relatórios”, e elas respondem perguntas diferentes.',
+     'The “Reports” menu has two lists, and each answers a different question.',
+     'En el menú “Informes” hay dos listas, y cada una responde a una pregunta distinta.'),
+    ('“Rolos perto do fim” olha cada rolo sozinho. Um rolo aparece se tiver menos que o limite em gramas OU menos que o limite em porcentagem: basta um dos dois.',
+     '“Spools running low” looks at each spool separately. A spool is listed if it is under the limit in grams OR under the percentage limit: either one is enough.',
+     '“Bobinas por agotarse” mira cada bobina por separado. Una bobina aparece si está por debajo del límite en gramos O del límite en porcentaje: basta con uno.'),
+    ('“Estoque Baixo” soma todos os rolos ativos do mesmo filamento. Exemplo: com o limite em 1.000 g, dois rolos de 400 g somam 800 g e o filamento aparece.',
+     '“Low Stock” adds up all active spools of the same filament. Example: with a limit of 1000 g, two 400 g spools add up to 800 g, so the filament is listed.',
+     '“Stock Bajo” suma todas las bobinas activas del mismo filamento. Ejemplo: con un límite de 1000 g, dos bobinas de 400 g suman 800 g y el filamento aparece.'),
+    ('Um filamento sem nenhum rolo ativo não aparece nessas listas. Os limites são definidos pelo administrador.',
+     'A filament with no active spools does not appear in either list. The administrator sets the limits.',
+     'Un filamento sin bobinas activas no aparece en estas listas. Los límites los define el administrador.'),
+    ('O rolo acabou. O que eu faço?',
+     'I used up a spool. What do I do?',
+     'Se me acabó una bobina. ¿Qué hago?'),
+    ('Na página do rolo, toque em “Finalizar rolo” e depois em “Sim, finalizar”. O mesmo botão aparece no leitor de QR.',
+     'On the spool page, tap “Finish spool”, then “Yes, finish”. The same button is in the QR scanner.',
+     'En la página de la bobina, toca “Finalizar bobina” y después “Sí, finalizar”. El mismo botón está en el lector de QR.'),
+    ('O rolo sai da lista de ativos, o histórico é guardado e ele passa a aparecer em “Ver finalizados”. Não há botão na tela para desfazer.',
+     'The spool leaves the active list, keeps its history and moves to “View finished”. There is no on-screen button to undo this.',
+     'La bobina sale de la lista de activas, conserva su historial y pasa a “Ver finalizadas”. No hay ningún botón en pantalla para deshacerlo.'),
+    ('Finalizar e excluir são a mesma coisa?',
+     'Is finishing a spool the same as deleting it?',
+     '¿Finalizar y eliminar son lo mismo?'),
+    ('Não. Finalizar guarda o histórico do rolo. Excluir apaga o rolo e todas as pesagens dele para sempre. Só o administrador exclui, pelo ícone de lixeira na lista de rolos.',
+     'No. Finishing keeps the spool’s history. Deleting erases the spool and all of its weighings for good. Only an administrator can delete, using the trash icon in the spool list.',
+     'No. Finalizar conserva el historial de la bobina. Eliminar borra para siempre la bobina y todos sus pesajes. Solo un administrador puede eliminar, con el icono de papelera de la lista de bobinas.'),
+    ('Que relatórios existem?',
+     'Which reports are there?',
+     '¿Qué informes hay?'),
+    ('Todos ficam no menu “Relatórios”.',
+     'They are all in the “Reports” menu.',
+     'Todos están en el menú “Informes”.'),
+    ('“Inventário”: tudo o que há em estoque.',
+     '“Inventory”: everything in stock.',
+     '“Inventario”: todo lo que hay en stock.'),
+    ('“Estatísticas”: contagem de marcas, materiais e cores.',
+     '“Statistics”: how many brands, materials and colors you have.',
+     '“Estadísticas”: recuento de marcas, materiales y colores.'),
+    ('“Por Material” e “Por Local”: quanto há de cada tipo e em cada lugar.',
+     '“By Material” and “By Location”: how much you have of each material and in each place.',
+     '“Por Material” y “Por Ubicación”: cuánto tienes de cada material y en cada lugar.'),
+    ('“Histórico de Peso”: as pesagens feitas.',
+     '“Weight History”: every weighing recorded.',
+     '“Historial de Peso”: todos los pesajes registrados.'),
+    ('“Histórico de Consumo”: quanto foi gasto em cada mês.',
+     '“Consumption History”: how much you used each month.',
+     '“Historial de Consumo”: cuánto gastaste cada mes.'),
+    ('O sistema pode me avisar no celular?',
+     'Can the app send notifications to my phone?',
+     '¿El sistema puede enviarme avisos al teléfono?'),
+    ('Toque no seu nome, no alto da tela, e em “Notificações”.',
+     'Tap your name at the top of the screen, then “Notifications”.',
+     'Toca tu nombre, arriba en la pantalla, y luego “Notificaciones”.'),
+    ('Toque em “Ativar notificações” e permita quando o aparelho perguntar.',
+     'Tap “Enable notifications” and allow them when your device asks.',
+     'Toca “Activar notificaciones” y acéptalas cuando el dispositivo lo pida.'),
+    ('Em “Avisos”, ligue os que quiser e toque em “Salvar”.',
+     'Under “Alerts”, turn on the ones you want and tap “Save”.',
+     'En “Avisos”, activa los que quieras y toca “Guardar”.'),
+    ('No iPhone (iOS 16.4 ou mais novo), antes disso abra o sistema no Safari, toque em Compartilhar, depois em “Adicionar à Tela de Início”, e abra pelo ícone novo.',
+     'On an iPhone (iOS 16.4 or later), first open the app in Safari, tap Share, then “Add to Home Screen”, and open it from the new icon.',
+     'En un iPhone (iOS 16.4 o posterior), primero abre el sistema en Safari, toca Compartir y luego “Añadir a pantalla de inicio” (o “Agregar a Inicio”), y ábrelo desde el nuevo icono.'),
+    ('A câmera não abre. O que eu faço?',
+     'The camera won’t open. What do I do?',
+     'La cámara no se abre. ¿Qué hago?'),
+    ('O endereço precisa começar com https:// (conexão protegida).',
+     'The address must start with https:// (a secure connection).',
+     'La dirección debe empezar por https:// (conexión segura).'),
+    ('Permita o uso da câmera quando o aparelho perguntar. Se você negou, libere nas configurações do navegador.',
+     'Allow camera access when your device asks. If you blocked it, allow it in your browser settings.',
+     'Permite usar la cámara cuando el dispositivo lo pida. Si la bloqueaste, actívala en los ajustes del navegador.'),
+    ('Para testar, toque no seu nome, “Notificações” e, em “Permissões do celular”, toque em “Testar” ao lado de “Câmera”.',
+     'To test it, tap your name, then “Notifications” and, under “Phone permissions”, tap “Test” next to “Camera”.',
+     'Para probarla, toca tu nombre, “Notificaciones” y, en “Permisos del teléfono”, toca “Probar” junto a “Cámara”.'),
+    ('Enquanto isso, digite o número do rolo no leitor e toque em “Buscar”.',
+     'In the meantime, type the spool number in the scanner and tap “Search”.',
+     'Mientras tanto, escribe el número de la bobina en el lector y toca “Buscar”.'),
+    ('O QR da etiqueta não abre no meu celular',
+     'The QR code on the label doesn’t open on my phone',
+     'El QR de la etiqueta no se abre en mi teléfono'),
+    ('O QR leva para o endereço que o administrador cadastrou em “Configurações”. Se ele estiver errado, ou se o celular não alcançar esse endereço, a página não abre. Peça ao administrador para corrigir e imprima a etiqueta de novo.',
+     'The QR code points to the address the administrator entered in “Settings”. If that address is wrong, or your phone can’t reach it, the page won’t open. Ask the administrator to fix it, then print the label again.',
+     'El QR lleva a la dirección que el administrador puso en “Ajustes”. Si está mal, o tu teléfono no puede acceder a ella, la página no se abre. Pide al administrador que la corrija y vuelve a imprimir la etiqueta.'),
+    ('A impressora Niimbot não conecta',
+     'The Niimbot printer won’t connect',
+     'La impresora Niimbot no se conecta'),
+    ('Confira se a impressora está ligada e perto, se o Bluetooth está ligado, se o navegador é Chrome ou Edge e se o endereço começa com https://.',
+     'Check that the printer is on and close by, Bluetooth is on, you are using Chrome or Edge, and the address starts with https://.',
+     'Comprueba que la impresora esté encendida y cerca, que el Bluetooth esté activado, que uses Chrome o Edge y que la dirección empiece por https://.'),
+    ('A mensagem “Impressora não reconhecida” quer dizer que esse modelo não é aceito. Use a etiqueta em PDF.',
+     'The message “Unrecognized printer” means that model isn’t supported. Print the PDF label instead.',
+     'El mensaje “Impresora no reconocida” significa que ese modelo no es compatible. Usa la etiqueta en PDF.'),
+    ('Como troco minha senha?',
+     'How do I change my password?',
+     '¿Cómo cambio mi contraseña?'),
+    ('Toque no seu nome, no alto da tela, e em “Trocar senha”.',
+     'Tap your name at the top of the screen, then “Change password”.',
+     'Toca tu nombre, arriba en la pantalla, y luego “Cambiar contraseña”.'),
+    ('O que é a verificação em duas etapas? E se eu perder o celular?',
+     'What is two-factor authentication? What if I lose my phone?',
+     '¿Qué es la verificación en dos pasos? ¿Y si pierdo el teléfono?'),
+    ('É um código extra pedido no login, além da senha (também chamado de 2FA). Ele vem de um aplicativo autenticador no celular (um app gratuito, como o Google Authenticator). Para ligar, toque no seu nome e em “Verificação em duas etapas”.',
+     'An extra code you enter when signing in, on top of your password (also called 2FA). It comes from an authenticator app on your phone (a free app, such as Google Authenticator). To turn it on, tap your name, then “Two-factor authentication”.',
+     'Es un código extra que escribes al iniciar sesión, además de la contraseña (también llamado 2FA). Lo genera una aplicación de autenticación en el teléfono (una aplicación gratuita, como Google Authenticator). Para activarlo, toca tu nombre y luego “Verificación en dos pasos”.'),
+    ('Ao ligar, guarde os códigos de recuperação. Se perder o celular, digite um deles no lugar do código. Sem nenhum deles, peça ajuda a quem instalou o sistema.',
+     'When you turn it on, save the recovery codes. If you lose your phone, enter one of them instead of the code. If you have none left, ask whoever installed the system for help.',
+     'Al activarlo, guarda los códigos de recuperación. Si pierdes el teléfono, escribe uno de ellos en lugar del código. Si no tienes ninguno, pide ayuda a quien instaló el sistema.'),
+    ('Outra pessoa pode só olhar, sem mexer?',
+     'Can someone else look without changing anything?',
+     '¿Puede otra persona mirar sin cambiar nada?'),
+    ('No menu “Admin”, toque em “Usuários”.',
+     'In the “Admin” menu, tap “Users”.',
+     'En el menú “Admin”, toca “Usuarios”.'),
+    ('Em “Novo Usuário”, informe o nome e a senha.',
+     'Under “New User”, enter a username and password.',
+     'En “Nuevo Usuario”, escribe el nombre y la contraseña.'),
+    ('Em “Perfil”, escolha “Somente leitura” e toque em “Criar Usuário”.',
+     'Under “Role”, choose “Read only” and tap “Create User”.',
+     'En “Perfil”, elige “Solo lectura” y toca “Crear Usuario”.'),
+    ('“Somente leitura” consulta e imprime etiquetas. “Administrador” faz tudo. No primeiro acesso, o sistema pede que a pessoa troque a senha.',
+     '“Read only” can look things up and print labels. “Administrator” can do everything. The first time the person signs in, the app asks them to change the password.',
+     '“Solo lectura” puede consultar e imprimir etiquetas. “Administrador” puede hacerlo todo. La primera vez que la persona entra, el sistema le pide que cambie la contraseña.'),
+    ('O que dá para ajustar em Configurações?',
+     'What can I change in Settings?',
+     '¿Qué puedo ajustar en Ajustes?'),
+    ('No menu “Admin” → “Configurações”: o endereço do sistema (usado no QR das etiquetas), a moeda, os limites que avisam estoque baixo, o tamanho da etiqueta e a impressão Niimbot. Ao terminar, toque em “Salvar Configurações”.',
+     'In “Admin” → “Settings”: the system address (used in the label QR codes), the currency, the low stock limits, the label size and Niimbot printing. When you’re done, tap “Save Settings”.',
+     'En “Admin” → “Ajustes”: la dirección del sistema (la que va en el QR de las etiquetas), la moneda, los límites de stock bajo, el tamaño de la etiqueta y la impresión Niimbot. Al terminar, toca “Guardar Ajustes”.'),
+    ('Como guardo uma cópia de segurança?',
+     'How do I back up my data?',
+     '¿Cómo hago una copia de seguridad?'),
+    ('Backup é uma cópia de tudo, para o caso de o computador do sistema estragar. No menu “Admin” → “Backup”, toque em “Baixar backup” e guarde o arquivo em outro lugar.',
+     'A backup is a spare copy of everything, in case the computer running the system breaks. In “Admin” → “Backup”, tap “Download backup” and keep the file somewhere else.',
+     'Una copia de seguridad guarda todo, por si se daña el equipo donde está el sistema. En “Admin” → “Copia de seguridad”, toca “Descargar copia” y guarda el archivo en otro lugar.'),
+    ('O sistema também faz uma cópia por dia e guarda uma para cada dia da semana (no máximo 7): a nova substitui a do mesmo dia da semana anterior. “Restaurar backup” troca TODOS os dados atuais, inclusive usuários e senhas, pelos do arquivo.',
+     'The system also makes a backup every day and keeps one for each day of the week (up to 7): each new one replaces the one from the same weekday the week before. “Restore backup” replaces ALL current data, including users and passwords, with what is in the file.',
+     'El sistema además hace una copia cada día y conserva una por cada día de la semana (7 como máximo): la nueva sustituye a la del mismo día de la semana anterior. “Restaurar copia” reemplaza TODOS los datos actuales, incluidos usuarios y contraseñas, por los del archivo.'),
+    ('Como atualizo o sistema?',
+     'How do I update the system?',
+     '¿Cómo actualizo el sistema?'),
+    ('No menu “Admin” → “Atualizações”. Quando houver versão nova, toque em “Atualizar agora” e espere: o sistema reinicia em 1 ou 2 minutos.',
+     'Go to “Admin” → “Updates”. When a new version is available, tap “Update now” and wait: the system restarts in 1 or 2 minutes.',
+     'En “Admin” → “Actualizaciones”, cuando haya una versión nueva, toca “Actualizar ahora” y espera: el sistema se reinicia en 1 o 2 minutos.'),
+    ('Como ligo uma balança ou o Home Assistant?',
+     'How do I connect a scale or Home Assistant?',
+     '¿Cómo conecto una balanza o Home Assistant?'),
+    ('No menu “Admin” → “Integrações”. Cada aparelho ou programa usa uma chave de API, que é uma senha longa. O Home Assistant (programa de automação da casa) só consulta. O SpoolmanScale (uma balança que envia o peso sozinha) também altera dados.',
+     'Go to “Admin” → “Integrations”. Each device or program uses an API key, which is a long password. Home Assistant (a home automation program) can only read data. SpoolmanScale (a scale that sends the weight by itself) can also change it.',
+     'En “Admin” → “Integraciones”. Cada aparato o programa usa una clave de API, que es una contraseña larga. Home Assistant (un programa de automatización del hogar) solo puede consultar. SpoolmanScale (una balanza que envía el peso sola) también puede modificar datos.'),
+    ('O fio de plástico usado pela impressora 3D. No sistema, é o produto: tipo, marca, linha e cor.',
+     'The plastic strand a 3D printer melts to print. In the app it is the product: material, brand, product line and color.',
+     'El hilo de plástico que la impresora 3D funde para imprimir. En el sistema es el producto: material, marca, línea y color.'),
+    ('Rolo',
+     'Spool',
+     'Bobina'),
+    ('Cada unidade de filamento que você tem, com o seu código (SP-0001).',
+     'Each roll of filament you own, with its own code (SP-0001).',
+     'Cada rollo de filamento que tienes, con su código (SP-0001).'),
+    ('A roda vazia em que o fio vem enrolado.',
+     'The bare reel the filament comes wound on.',
+     'El soporte donde viene enrollado el filamento.'),
+    ('Tara',
+     'Tare',
+     'Tara'),
+    ('O peso do carretel vazio. Exemplo: 180 g.',
+     'The weight of the empty spool. Example: 180 g.',
+     'El peso del carrete vacío. Ejemplo: 180 g.'),
+    ('Peso bruto',
+     'Gross weight',
+     'Peso bruto'),
+    ('O número da balança com o rolo inteiro: fio mais carretel.',
+     'What the scale shows with the whole spool on it: filament plus reel.',
+     'Lo que marca la balanza con la bobina entera: filamento más carrete.'),
+    ('Filamento (g) ou Peso Atual',
+     'Filament (g) or Current Weight',
+     'Filamento (g) o Peso Actual'),
+    ('Quanto de fio resta: peso bruto menos a tara.',
+     'How much filament is left: gross weight minus tare.',
+     'Cuánto filamento queda: peso bruto menos tara.'),
+    ('Peso da embalagem',
+     'Filament weight when new',
+     'Peso inicial de filamento'),
+    ('Quanto filamento a caixa diz ter, sem o carretel. Exemplo: 1.000 g num rolo de 1 kg.',
+     'The amount of filament stated on the box, not counting the reel. Example: 1000 g for a 1 kg spool.',
+     'La cantidad de filamento que indica la caja, sin contar el carrete. Ejemplo: 1000 g en una bobina de 1 kg.'),
+    ('Rolo que você marcou como acabado. O histórico fica guardado.',
+     'A spool you marked as used up. Its history is kept.',
+     'Una bobina que marcaste como terminada. Se conserva su historial.'),
+    ('Fila de etiquetas',
+     'Label queue',
+     'Cola de etiquetas'),
+    ('A lista de rolos esperando para ter a etiqueta impressa.',
+     'The list of spools waiting for their labels to be printed.',
+     'La lista de bobinas pendientes de imprimir su etiqueta.'),
+    ('Limite',
+     'Limit',
+     'Límite'),
+    ('O ponto que dispara o aviso de que está acabando.',
+     'The point below which you are warned that something is running low.',
+     'El punto por debajo del cual se avisa de que algo se está acabando.'),
+    ('QR code',
+     'QR code',
+     'Código QR'),
+    ('O quadradinho cheio de pontos que a câmera do celular lê.',
+     'The small square full of dots that a phone camera can read.',
+     'El cuadradito lleno de puntos que la cámara del teléfono puede leer.'),
+    ('Hex',
+     'Hex',
+     'Hex'),
+    ('Um código que representa uma cor na tela. Exemplo: #000000 é preto.',
+     'A code that stands for a color on screen. Example: #000000 is black.',
+     'Un código que representa un color en pantalla. Ejemplo: #000000 es negro.'),
+    ('URL (endereço)',
+     'URL (address)',
+     'URL (dirección)'),
+    ('O endereço que se digita no navegador para abrir o sistema.',
+     'The address you type in the browser to open the system.',
+     'La dirección que escribes en el navegador para abrir el sistema.'),
+    ('HTTPS',
+     'HTTPS',
+     'HTTPS'),
+    ('Conexão protegida: o endereço começa com https://.',
+     'A secure connection: the address starts with https://.',
+     'Una conexión segura: la dirección empieza por https://.'),
+    ('Uma senha longa para outro aparelho ou programa usar o sistema.',
+     'A long password that lets another device or program use the system.',
+     'Una contraseña larga para que otro aparato o programa use el sistema.'),
+    ('Uma cópia de segurança de todos os dados.',
+     'A spare copy of all your data.',
+     'Una copia de todos tus datos, guardada por si algo falla.'),
+    ('2FA (verificação em duas etapas)',
+     '2FA (two-factor authentication)',
+     '2FA (verificación en dos pasos)'),
+    ('Um código extra pedido no login, além da senha.',
+     'An extra code you enter when signing in, on top of your password.',
+     'Un código extra que escribes al iniciar sesión, además de la contraseña.'),
+    ('Saiba mais',
+     'Learn more',
+     'Más información'),
+    ('Ajuda sobre {campo}',
+     'Help: {campo}',
+     'Ayuda sobre {campo}'),
+    ('Abrir a ajuda desta tela',
+     'Open help for this screen',
+     'Abrir la ayuda de esta pantalla'),
+    ('de {n}g da embalagem',
+     'of {n} g when new',
+     'de {n} g iniciales'),
+    ('Este rolo não tem o peso do carretel vazio cadastrado: o plástico do carretel vai ser contado como filamento. Dá para salvar assim mesmo.',
+     'No empty spool weight is set for this spool, so the plastic of the reel will be counted as filament. You can still save.',
+     'Esta bobina no tiene el peso del carrete vacío, así que el plástico del carrete se contará como filamento. Puedes guardar de todos modos.'),
+    ('Peso bruto é o número que a balança mostra com o rolo inteiro em cima: filamento mais carretel. O sistema desconta o carretel sozinho. Exemplo: a balança marca 1182 g e o carretel pesa 250 g, então restam 932 g de filamento.',
+     'Gross weight is what the scale shows with the whole spool on it: filament plus reel. The app subtracts the empty spool for you. Example: the scale reads 1182 g and the empty spool weighs 250 g, so 932 g of filament are left.',
+     'El peso bruto es lo que marca la balanza con la bobina entera encima: filamento más carrete. El sistema resta el carrete automáticamente. Ejemplo: la balanza marca 1182 g y el carrete pesa 250 g, así que quedan 932 g de filamento.'),
+    ('Avisa você quando uma pesagem deixar um rolo com menos filamento que este peso, em gramas. É um limite seu, separado do que está nas Configurações. Exemplo: com 200, um rolo que ficou com 150 g gera um aviso.',
+     'Notifies you when a weighing leaves a spool with less filament than this, in grams. This limit is yours alone, separate from the one in Settings. Example: with 200, a spool left with 150 g sends you a notification.',
+     'Te avisa cuando un pesaje deja una bobina con menos filamento que este peso, en gramos. Es un límite tuyo, distinto del de Ajustes. Ejemplo: con 200, una bobina que se queda en 150 g genera un aviso.'),
+    ('Avisa quando há rolos em uso sem pesar há mais que este número de dias. Exemplo: com 7, um rolo pesado há 10 dias gera o lembrete. Vem no máximo um lembrete a cada período (com 7, um a cada 7 dias), entre 9h e 21h.',
+     'Reminds you when spools in use have not been weighed for more than this many days. Example: with 7, a spool last weighed 10 days ago triggers a reminder. You get at most one reminder per period (with 7, one every 7 days), between 9 am and 9 pm.',
+     'Te avisa cuando hay bobinas en uso que llevan más de estos días sin pesarse. Ejemplo: con 7, una bobina pesada hace 10 días genera el recordatorio. Recibes como máximo un recordatorio por periodo (con 7, uno cada 7 días), entre las 9 y las 21 h.'),
+    ('Uma chave de API é uma senha longa para outro aparelho, como uma balança, conversar com este sistema. Esta permite ler e também alterar dados, como registrar pesagens. Gerar nova chave faz a antiga parar de funcionar.',
+     'An API key is a long password that lets another device, such as a scale, talk to this system. This one can read data and also change it, for example by recording weighings. Generating a new key stops the old one from working.',
+     'Una clave de API es una contraseña larga para que otro aparato, como una balanza, se comunique con este sistema. Esta permite consultar y también modificar datos, por ejemplo registrar pesajes. Si generas una clave nueva, la anterior deja de funcionar.'),
+    ('Uma chave de API é uma senha longa para outro programa, como o Home Assistant, conversar com este sistema. Esta só permite consultar, sem mudar nada. Gerar nova chave faz a antiga parar de funcionar.',
+     'An API key is a long password that lets another program, such as Home Assistant, talk to this system. This one can only read; it changes nothing. Generating a new key stops the old one from working.',
+     'Una clave de API es una contraseña larga para que otro programa, como Home Assistant, se comunique con este sistema. Esta solo permite consultar, sin cambiar nada. Si generas una clave nueva, la anterior deja de funcionar.'),
+    ('É o endereço que você digita no navegador para abrir este sistema (também chamado de URL). Ele vai dentro do QR das etiquetas, o quadradinho que a câmera lê, e precisa abrir no celular. Exemplo: https://spool.exemplo.com.br.',
+     'The address you type into your browser to open this system (also called the URL). It goes into the QR code on the labels, the small square the camera reads, so your phone must be able to open it. Example: https://spool.example.com.',
+     'Es la dirección que escribes en el navegador para abrir este sistema (también llamada URL). Va dentro del QR de las etiquetas, el cuadradito que lee la cámara, así que tu teléfono tiene que poder abrirla. Ejemplo: https://spool.example.com.'),
+    ('Soma o que resta em todos os rolos ativos do mesmo filamento. Se a soma for menor que este número, o filamento aparece em Estoque Baixo. Exemplo: com 1000, dois rolos com 400 g cada somam 800 g e aparecem.',
+     'Adds up what is left on all active spools of the same filament. If the total is below this number, the filament is listed under Low Stock. Example: with 1000, two spools holding 400 g each add up to 800 g, so they are listed.',
+     'Suma lo que queda en todas las bobinas activas del mismo filamento. Si el total es menor que este número, el filamento aparece en Stock Bajo. Ejemplo: con 1000, dos bobinas con 400 g cada una suman 800 g y aparecen.'),
+    ('Basta atingir um dos dois limites para o rolo aparecer.',
+     'A spool is listed as soon as it reaches either limit.',
+     'Basta con alcanzar uno de los dos límites para que la bobina aparezca.'),
+    ('Limite (g)',
+     'Limit (g)',
+     'Límite (g)'),
+    ('É o ponto que dispara o aviso. O rolo aparece em Rolos perto do fim com menos gramas que isto OU menos que a porcentagem ao lado: basta um dos dois. Exemplo: 200.',
+     'The point at which you are warned. A spool is listed under Spools running low when it has fewer grams than this OR less than the percentage next to it: either one is enough. Example: 200.',
+     'El punto a partir del cual se avisa. La bobina aparece en Bobinas por agotarse si tiene menos gramos que este número O menos que el porcentaje de al lado: basta con uno. Ejemplo: 200.'),
+    ('Limite (%)',
+     'Limit (%)',
+     'Límite (%)'),
+    ('O mesmo limite, em porcentagem do peso da embalagem. Basta um dos dois. Exemplo: com 200 g e 20%, um rolo de 3 kg com 500 g aparece pela porcentagem.',
+     'The same limit as a percentage of the filament weight when new. Either one is enough. Example: with 200 g and 20%, a 3 kg spool with 500 g left is listed because of the percentage.',
+     'El mismo límite, como porcentaje del peso inicial de filamento. Basta con uno. Ejemplo: con 200 g y 20%, una bobina de 3 kg a la que le quedan 500 g aparece por el porcentaje.'),
+    ('Medida da etiqueta de um lado ao outro, no arquivo PDF. Meça a sua etiqueta com uma régua. Exemplo: 60 mm.',
+     'The label’s width, side to side, in the PDF file. Measure your label with a ruler. Example: 60 mm.',
+     'El ancho de la etiqueta, de lado a lado, en el archivo PDF. Mide tu etiqueta con una regla. Ejemplo: 60 mm.'),
+    ('Medida da etiqueta de cima a baixo, no arquivo PDF. Exemplo: 40 mm.',
+     'The label’s height, top to bottom, in the PDF file. Example: 40 mm.',
+     'El alto de la etiqueta, de arriba abajo, en el archivo PDF. Ejemplo: 40 mm.'),
+    ('Não é preciso escolher: o sistema reconhece a impressora Niimbot quando conecta e recusa modelo que não conhece. Modelos aceitos:',
+     'There is nothing to choose: the app identifies the Niimbot printer when it connects and refuses models it does not know. Supported models:',
+     'No hace falta elegir: el sistema reconoce la impresora Niimbot al conectarse y rechaza los modelos que no conoce. Modelos compatibles:'),
+    ('Somente leitura só consulta: vê o estoque e os relatórios, imprime etiquetas e usa a fila, mas não cadastra, não edita e não pesa. Administrador faz tudo: cadastra, pesa, finaliza, exclui e configura.',
+     'Read only can look but not change: it sees stock and reports, prints labels and uses the queue, but cannot add, edit or weigh. Administrator can do everything: add, weigh, finish, delete and configure.',
+     'Solo lectura puede mirar pero no cambiar: ve el stock y los informes, imprime etiquetas y usa la cola, pero no registra, edita ni pesa. Administrador puede hacerlo todo: registrar, pesar, finalizar, eliminar y configurar.'),
+    ('Somente leitura',
+     'Read only',
+     'Solo lectura'),
+    ('Administrador',
+     'Administrator',
+     'Administrador'),
+    ('Carretéis vazios',
+     'Empty spools',
+     'Carretes vacíos'),
+    ('Filamento (g)',
+     'Filament (g)',
+     'Filamento (g)'),
+    ('Peso da embalagem (g)',
+     'Filament weight when new (g)',
+     'Peso inicial de filamento (g)'),
+    ('É a linha do produto dentro da marca, como vem escrito na caixa. Exemplo: Basic, Matte (fosco), Silk (brilhante).',
+     'The product line within the brand, as printed on the box. Examples: Basic, Matte, Silk (shiny).',
+     'La línea de producto dentro de la marca, tal como aparece en la caja. Ejemplo: Basic, Matte (mate), Silk (brillante).'),
+    ('Toque no quadradinho colorido e escolha a cor mais parecida: o código ao lado se preenche sozinho. Esse código se chama hex. Exemplo: #000000 é preto.',
+     'Tap the small colored square and pick the closest color; the code next to it fills in automatically. That code is called hex. Example: #000000 is black.',
+     'Toca el cuadradito de color y elige el más parecido: el código de al lado se rellena solo. Ese código se llama hex. Ejemplo: #000000 es negro.'),
+    ('Marque se o filamento tem duas cores e escolha a segunda no campo que aparece. Se desmarcar e salvar, a segunda cor é apagada.',
+     'Check this if the filament has two colors, then pick the second one in the field that appears. If you uncheck it and save, the second color is erased.',
+     'Márcalo si el filamento tiene dos colores y elige el segundo en el campo que aparece. Si lo desmarcas y guardas, el segundo color se borra.'),
+    ('Marque se dá para ver através do filamento. A etiqueta ganha a palavra Translúcido, a não ser que o nome da cor já diga isso.',
+     'Check this if you can see through the filament. The label gets the word Translucent, unless the color name already says so.',
+     'Márcalo si se puede ver a través del filamento. La etiqueta incluye la palabra Translúcido, salvo que el nombre del color ya lo diga.'),
+    ('O nome do fabricante ou o que você preferir para esta cor. É ele que sai na etiqueta impressa. Exemplo: Azul Cobalto. Se ficar vazio, o sistema dá um nome a partir da cor escolhida.',
+     'The maker’s name for this color, or any name you like. This is what gets printed on the label. Example: Cobalt Blue. If you leave it blank, the app names it from the color you picked.',
+     'El nombre que le da el fabricante a este color, o el que prefieras. Es el que sale impreso en la etiqueta. Ejemplo: Azul Cobalto. Si lo dejas vacío, el sistema le pone un nombre según el color elegido.'),
+    ('Total de filamento (g)',
+     'Total filament (g)',
+     'Filamento total (g)'),
+    ('Total de filamento (kg)',
+     'Total filament (kg)',
+     'Filamento total (kg)'),
+    ('Peso das embalagens (kg)',
+     'Filament weight when new (kg)',
+     'Peso inicial de filamento (kg)'),
+    ('do peso da embalagem.',
+     'of the weight when new.',
+     'del peso inicial.'),
+    ('Ajustar limite',
+     'Adjust limit',
+     'Ajustar límite'),
+    ('Nenhum spool abaixo do limite configurado.',
+     'No spools are below the limit.',
+     'Ninguna bobina está por debajo del límite.'),
+    ('Nenhum filamento abaixo do limite configurado.',
+     'No filaments are below the limit.',
+     'Ningún filamento está por debajo del límite.'),
+    ('É quanto pesa o carretel sem nenhum filamento (a tara). Coloque um carretel já vazio na balança e anote o número. Exemplo: 250.',
+     'What the spool weighs with no filament on it (the tare). Put an empty one on the scale and note the reading. Example: 250.',
+     'Lo que pesa el carrete sin filamento (la tara). Pon un carrete ya vacío en la balanza y anota lo que marca. Ejemplo: 250.'),
+    ('Carretel é a roda de plástico ou papelão onde o filamento vem enrolado. Escolha o seu na lista: o sistema desconta o peso dele em toda pesagem. Exemplo: um carretel que vazio pesa 250 g.',
+     'The empty spool is the plastic or cardboard reel the filament is wound on. Select this if yours is in the list: the app subtracts its weight at every weighing. Example: a reel that weighs 250 g when empty.',
+     'El carrete es el soporte de plástico o cartón en el que viene enrollado el filamento. Elige el tuyo en la lista: el sistema resta su peso en cada pesaje. Ejemplo: un carrete que vacío pesa 250 g.'),
+    ('Não está na lista (digite o peso)',
+     'Not listed (enter weight)',
+     'No está en la lista (escribe el peso)'),
+    ('Tara é o peso só do carretel vazio, em gramas. Preencha se o seu carretel não está na lista. Exemplo: pesou um vazio e deu 212, digite 212. Em branco, conta como 0 g, a não ser que uma balança ligada ao sistema já tenha informado esse peso.',
+     'Tare is the weight of the empty spool alone, in grams. Fill this in if your spool is not on the list. Example: an empty one weighs 212 on your scale, so type 212. If left blank, it counts as 0 g, unless a scale connected to the system has already reported that weight.',
+     'La tara es el peso del carrete vacío, en gramos. Rellénala si tu carrete no está en la lista. Ejemplo: pesas uno vacío y marca 212; escribe 212. Si la dejas en blanco, cuenta como 0 g, salvo que una balanza conectada al sistema ya haya informado ese peso.'),
+    ('Sem o peso do carretel vazio, o plástico do carretel vai ser contado como filamento. Escolha um modelo ou digite o peso. Dá para salvar assim mesmo.',
+     'Without the empty spool weight, the plastic of the reel will be counted as filament. Choose a model or enter the weight. You can still save.',
+     'Sin el peso del carrete vacío, el plástico del carrete se contará como filamento. Elige un modelo o escribe el peso. Puedes guardar de todos modos.'),
+    ('É quanto filamento a embalagem diz que o rolo tem, sem contar o carretel. Num rolo de 1 kg, escreva 1000. É a base da porcentagem que resta.',
+     'How much filament the package says is on the spool, not counting the reel. For a 1 kg spool, type 1000. The remaining percentage is based on it.',
+     'La cantidad de filamento que indica el envase, sin contar el carrete. Para una bobina de 1 kg, escribe 1000. El porcentaje restante se calcula sobre este número.'),
+    ('Quantos rolos iguais cadastrar de uma vez, cada um com o seu próprio número. Exemplo: se comprou 3 rolos pretos iguais, escreva 3. O máximo é 50.',
+     'How many identical spools to add at once; each gets its own number. Example: if you bought 3 identical black spools, type 3. The maximum is 50.',
+     'Cuántas bobinas iguales registrar a la vez; cada una tendrá su propio número. Ejemplo: si compraste 3 bobinas negras iguales, escribe 3. El máximo es 50.'),
+)
+for _pt, _en, _es in _HELP:
+    _EN[_pt] = _en
+    _ES[_pt] = _es
+
+
+# Strings the pages used without a translation.
+_EN['Limpar toda a fila de impressão?'] = 'Clear the whole print queue?'
+_ES['Limpar toda a fila de impressão?'] = '¿Vaciar toda la cola de impresión?'
+_EN['Adicionar'] = 'Add'
+_ES['Adicionar'] = 'Agregar'
+_EN['ex: Bambu Lab'] = 'e.g. Bambu Lab'
+_ES['ex: Bambu Lab'] = 'p. ej., Bambu Lab'
+_EN['e salvar localmente. Ou faça upload manual de um arquivo PNG/JPG/WEBP.'] = 'and save it locally. Or upload a PNG/JPG/WEBP file yourself.'
+_ES['e salvar localmente. Ou faça upload manual de um arquivo PNG/JPG/WEBP.'] = 'y guardarlo localmente. O sube tú mismo un archivo PNG/JPG/WEBP.'
+
+
 def get_translator(lang: str):
     table = _TABLES.get(lang, {})
 
@@ -1460,16 +1984,12 @@ _EN["Qtd"] = "Qty"
 _ES["Qtd"] = "Cant."
 _EN["Mostrar rolos do grupo"] = "Show spools in this group"
 _ES["Mostrar rolos do grupo"] = "Mostrar bobinas del grupo"
-_EN['Rolos perto do fim'] = 'Spools near end'
-_ES['Rolos perto do fim'] = 'Bobinas por terminar'
+_EN['Rolos perto do fim'] = "Spools running low"
+_ES['Rolos perto do fim'] = "Bobinas por agotarse"
 _EN['Estoque baixo por filamento (g)'] = 'Low stock per filament (g)'
 _ES['Estoque baixo por filamento (g)'] = 'Stock bajo por filamento (g)'
-_EN['Sinaliza o filamento quando a soma dos rolos ativos fica abaixo disso.'] = 'Flags a filament when its active spools add up to less than this.'
-_ES['Sinaliza o filamento quando a soma dos rolos ativos fica abaixo disso.'] = 'Avisa del filamento cuando la suma de sus bobinas activas es inferior a esto.'
 _EN['Critério: soma dos rolos ativos do filamento'] = "Criteria: total of the filament's active spools"
 _ES['Critério: soma dos rolos ativos do filamento'] = 'Criterio: suma de las bobinas activas del filamento'
-_EN['Nenhum filamento abaixo do threshold configurado.'] = 'No filament below the configured threshold.'
-_ES['Nenhum filamento abaixo do threshold configurado.'] = 'Ningún filamento por debajo del umbral configurado.'
 _EN['Escanear QR'] = 'Scan QR'
 _ES['Escanear QR'] = 'Escanear QR'
 _EN['QR não reconhecido'] = 'QR not recognized'
@@ -1516,14 +2036,12 @@ _EN['Buscar'] = 'Search'
 _ES['Buscar'] = 'Buscar'
 _EN['Peso bruto (g)'] = 'Gross weight (g)'
 _ES['Peso bruto (g)'] = 'Peso bruto (g)'
-_EN['Salvar pesagem'] = 'Save weighing'
+_EN['Salvar pesagem'] = "Save weight"
 _ES['Salvar pesagem'] = 'Guardar pesaje'
 _EN['Ler próximo'] = 'Scan next'
 _ES['Ler próximo'] = 'Leer siguiente'
 _EN['Abrir rolo'] = 'Open spool'
 _ES['Abrir rolo'] = 'Abrir bobina'
-_EN['de {n}g nominais'] = 'of {n}g nominal'
-_ES['de {n}g nominais'] = 'de {n}g nominales'
 _EN['não pesado'] = 'not weighed'
 _ES['não pesado'] = 'sin pesar'
 _EN['restante'] = 'remaining'
@@ -1573,7 +2091,7 @@ _ES['Dias'] = 'Días'
 _EN['dias'] = 'days'
 _ES['dias'] = 'días'
 _EN['Permissões do celular'] = 'Phone permissions'
-_ES['Permissões do celular'] = 'Permisos del móvil'
+_ES['Permissões do celular'] = "Permisos del teléfono"
 _EN['Confira se este aparelho deixa o Spool usar a câmera (para escanear etiquetas) e enviar notificações.'] = 'Check that this device lets Spool use the camera (to scan labels) and send notifications.'
 _ES['Confira se este aparelho deixa o Spool usar a câmera (para escanear etiquetas) e enviar notificações.'] = 'Comprueba que este dispositivo permite a Spool usar la cámara (para escanear etiquetas) y enviar notificaciones.'
 _EN['Câmera'] = 'Camera'

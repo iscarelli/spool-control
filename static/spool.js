@@ -31,6 +31,74 @@ document.querySelectorAll('[data-bs-toggle="tooltip"]').forEach(el => {
   new bootstrap.Tooltip(el);
 });
 
+/* ── Field help popovers (.sc-help, templates/_help.html) ──────────────── */
+/* One open at a time; click/tap toggles; outside tap, Esc and focus leaving close it.
+   The popover is appended next to its button, so Tab reaches the "learn more" link. */
+(function () {
+  var open = null;
+  function tip() {
+    return open && document.getElementById(open.getAttribute('aria-describedby'));
+  }
+  function inside(node) {
+    var t = tip();
+    return open.contains(node) || (t && t.contains(node));
+  }
+  function close(refocus) {
+    if (!open) return;
+    var btn = open;
+    open = null;
+    bootstrap.Popover.getInstance(btn).hide();
+    btn.setAttribute('aria-expanded', 'false');
+    if (refocus) btn.focus();
+  }
+  document.querySelectorAll('button.sc-help').forEach(function (btn) {
+    var pop = new bootstrap.Popover(btn, {
+      trigger: 'manual', animation: false, html: true, placement: btn.hasAttribute('data-sc-help-up') ? 'top' : 'bottom',
+      fallbackPlacements: ['top', 'bottom'], customClass: 'sc-help-popover', container: btn.parentElement,
+      popperConfig: function (cfg) {   // keep a margin to the screen edge
+        cfg.modifiers.push({ name: 'preventOverflow', options: { padding: 8 } });
+        return cfg;
+      },
+      // A DOM node built with textContent: nothing here is parsed as HTML.
+      content: function () {
+        var box = document.createElement('div');
+        box.textContent = btn.dataset.bsContent;
+        if (btn.dataset.scHelpHref) {
+          var a = document.createElement('a');
+          a.href = btn.dataset.scHelpHref;
+          a.target = '_blank';
+          a.rel = 'noopener';
+          a.className = 'd-inline-block mt-2';
+          a.textContent = btn.dataset.scHelpMore;
+          var line = document.createElement('div');
+          line.appendChild(a);
+          box.appendChild(line);
+        }
+        return box;
+      }
+    });
+    btn.addEventListener('click', function (e) {
+      e.preventDefault();
+      if (open === btn) { close(false); return; }
+      close(false);
+      open = btn;
+      pop.show();
+      btn.setAttribute('aria-expanded', 'true');
+    });
+  });
+  // pointerdown, not click: iOS Safari does not fire click on non-interactive areas.
+  document.addEventListener('pointerdown', function (e) { if (open && !inside(e.target)) close(false); });
+  document.addEventListener('focusin', function (e) { if (open && !inside(e.target)) close(false); });
+  // Capture phase, so Esc closes the popover and not the modal around it.
+  document.addEventListener('keydown', function (e) {
+    if (e.key !== 'Escape' || !open) return;
+    e.preventDefault();
+    e.stopPropagation();
+    close(true);
+  }, true);
+  document.addEventListener('hide.bs.modal', function () { close(false); });
+})();
+
 /* ── Client-side table filter ─────────────────────────────────────────── */
 document.querySelectorAll('[data-filter-for]').forEach(input => {
   const table = document.querySelector(input.dataset.filterFor);
