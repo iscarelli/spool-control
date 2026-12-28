@@ -134,6 +134,13 @@ h1, h2, h3, h4, h5, h6 { letter-spacing: -0.02em; }
   background: rgba(34,197,94,0.08);
 }
 .navbar-nav .dropdown-toggle::after { opacity: 0.5; }
+/* 1200–1399px: the whole menu has to fit on one line. */
+@media (min-width: 1200px) and (max-width: 1399.98px) {
+  .navbar-nav.me-auto { gap: 0 !important; }
+  .navbar-nav .nav-link { white-space: nowrap; padding-left: .3rem !important; padding-right: .3rem !important; }
+  .navbar-nav .nav-link > i, .navbar-nav .nav-link > .icon-scale { margin-right: .15rem !important; }
+  .navbar .input-group .form-control { min-width: 5rem !important; width: 5rem; }
+}
 .navbar .dropdown-menu {
   border: 1px solid var(--sc-border);
   border-radius: 8px;
@@ -397,6 +404,11 @@ h1, h2, h3, h4, h5, h6 { letter-spacing: -0.02em; }
 .alert-warning { background: rgba(251,191,36,0.1); border-color: rgba(251,191,36,0.3); color: #FDE68A; }
 .alert-info    { background: rgba(96,165,250,0.1); border-color: rgba(96,165,250,0.3); color: #93C5FD; }
 .alert .btn-close { filter: invert(0.7); }
+/* The colors above are for dark backgrounds: unreadable on the light theme. */
+[data-bs-theme="light"] .alert-success { color: #166534; }
+[data-bs-theme="light"] .alert-danger  { color: #991B1B; }
+[data-bs-theme="light"] .alert-warning { color: #854D0E; }
+[data-bs-theme="light"] .alert-info    { color: #1E40AF; }
 
 /* ── Progress bar ───────────────────────────────────────────────────────── */
 .progress { background: var(--sc-surface-2); }

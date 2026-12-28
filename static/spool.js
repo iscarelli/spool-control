@@ -55,6 +55,10 @@ document.querySelectorAll('[data-bs-toggle="tooltip"]').forEach(el => {
     var pop = new bootstrap.Popover(btn, {
       trigger: 'manual', animation: false, html: true, placement: 'bottom',
       fallbackPlacements: ['top'], customClass: 'sc-help-popover', container: btn.parentElement,
+      popperConfig: function (cfg) {   // keep a margin to the screen edge
+        cfg.modifiers.push({ name: 'preventOverflow', options: { padding: 8 } });
+        return cfg;
+      },
       // A DOM node built with textContent: nothing here is parsed as HTML.
       content: function () {
         var box = document.createElement('div');
