@@ -401,6 +401,26 @@ h1, h2, h3, h4, h5, h6 { letter-spacing: -0.02em; }
 /* ── Progress bar ───────────────────────────────────────────────────────── */
 .progress { background: var(--sc-surface-2); }
 
+/* ── Field help ("?") ───────────────────────────────────────────────────── */
+/* The row keeps the label's own height: the 2rem button overlaps with negative margins,
+   so neighbouring fields stay aligned. */
+.sc-label-row { display: flex; align-items: center; gap: .125rem; margin-bottom: .5rem; }
+.sc-label-row > .form-label, .sc-label-row > .form-check, .sc-label-row > .form-check-label { margin-bottom: 0; min-width: 0; }
+.sc-help {
+  flex: none; display: inline-flex; align-items: center; justify-content: center;
+  width: 2rem; height: 2rem; margin: -.25rem 0; padding: 0;
+  border: 0; border-radius: 50%; background: transparent; color: var(--sc-text-muted);
+  font-size: 1rem; line-height: 1; vertical-align: middle;
+}
+.sc-help:hover, .sc-help[aria-expanded="true"] { color: var(--sc-text); background: var(--sc-surface-2); }
+.sc-help-popover {
+  --bs-popover-max-width: min(18rem, calc(100vw - 1.5rem));
+  --bs-popover-bg: var(--sc-surface-2);
+  --bs-popover-body-color: var(--sc-text);
+  font-weight: 400; text-align: left; text-transform: none;
+}
+.card-body .sc-help-popover, .modal-body .sc-help-popover { letter-spacing: normal; }
+
 /* ── Modals / tooltips ──────────────────────────────────────────────────── */
 .tooltip-inner { background: var(--sc-surface-2); color: var(--sc-text); font-size: 0.75rem; }
 .tooltip .tooltip-arrow::before { border-top-color: var(--sc-surface-2) !important; }

@@ -1,9 +1,13 @@
 {% extends "base.html" %}
+{% from "_help.html" import help_btn, help_link with context %}
 {% block title %}{{ _('Pesagem Rápida') }} — Spool Control{% endblock %}
 {% block content %}
 <div class="row justify-content-center">
   <div class="col-md-5 col-lg-4">
-    <h4 class="fw-bold mb-4"><span class="icon-scale me-2"></span>{{ _('Pesagem Rápida') }}</h4>
+    <div class="d-flex align-items-center gap-1 mb-4">
+      <h4 class="fw-bold mb-0"><span class="icon-scale me-2"></span>{{ _('Pesagem Rápida') }}</h4>
+      {{ help_link('weighing') }}
+    </div>
     <div class="card">
       <div class="card-body">
         <form method="post" autocomplete="off">
@@ -13,14 +17,17 @@
                    placeholder="{{ _('SP-0001 ou 1') }}" autofocus required>
             <div class="form-text">{{ _('Aceita SP-0001, SP0001 ou somente o número.') }}</div>
           </div>
+          <div class="alert alert-warning small py-2 d-none" id="quickTareWarning" role="alert"><i class="bi bi-exclamation-triangle me-1"></i>{{ _('Este rolo não tem o peso do carretel vazio cadastrado: o plástico do carretel vai ser contado como filamento. Dá para salvar assim mesmo.') }}</div>
           <div class="mb-4">
-            <label class="form-label fw-semibold">{{ _('Peso Bruto (g)') }}</label>
+            <div class="sc-label-row">
+              <label class="form-label fw-semibold">{{ _('Peso Bruto (g)') }}</label>
+              {{ help_btn(_('Peso Bruto (g)'), _('Peso bruto é o número que a balança mostra com o rolo inteiro em cima: filamento mais carretel. O sistema desconta o carretel sozinho. Exemplo: a balança marca 1182 g e o carretel pesa 250 g, então restam 932 g de filamento.'), 'gross-weight') }}
+            </div>
             <div class="input-group input-group-lg">
               <input type="number" name="gross_weight_g" class="form-control" step="1" min="0"
                      placeholder="{{ _('ex: 1150') }}" required>
               <span class="input-group-text">g</span>
             </div>
-            <div class="form-text">{{ _('Peso total com o carretel. A tara é subtraída automaticamente.') }}</div>
           </div>
           <button type="submit" class="btn btn-dark w-100">{{ _('Registrar Peso') }}</button>
         </form>
@@ -31,4 +38,19 @@
     </div>
   </div>
 </div>
+{% endblock %}
+{% block scripts %}
+<script nonce="{{ nonce }}">
+// The spool is only known once its code is typed: then warn if it has no empty-spool weight.
+document.querySelector('[name="spool_code"]').addEventListener('change', function () {
+  const warn = document.getElementById('quickTareWarning');
+  warn.classList.add('d-none');
+  const m = this.value.match(/\d+/);
+  if (!m) return;
+  fetch('/spools/' + parseInt(m[0], 10) + '/summary.json', { credentials: 'same-origin' })
+    .then(r => r.ok ? r.json() : null)
+    .then(d => { if (d && d.no_tare) warn.classList.remove('d-none'); })
+    .catch(() => {});
+});
+</script>
 {% endblock %}

@@ -7,8 +7,8 @@
   <button class="btn btn-sm btn-outline-secondary" data-sc-print><i class="bi bi-printer me-1"></i>{{ _('Imprimir') }}</button>
 </div>
 <div class="alert alert-secondary small">
-  {{ _('Critério: peso atual') }} &lt; <strong>{{ threshold_g }}g</strong> {{ _('OU') }} &lt; <strong>{{ threshold_pct }}%</strong> {{ _('do nominal.') }}
-  <a href="{{ url_for('admin_settings') }}" class="ms-2">{{ _('Ajustar threshold') }}</a>
+  {{ _('Critério: peso atual') }} &lt; <strong>{{ threshold_g }}g</strong> {{ _('OU') }} &lt; <strong>{{ threshold_pct }}%</strong> {{ _('do peso da embalagem.') }}
+  <a href="{{ url_for('admin_settings') }}" class="ms-2">{{ _('Ajustar limite') }}</a>
 </div>
 {% if rows %}
 <div class="card">
@@ -46,7 +46,7 @@
 {% else %}
 <div class="text-center text-muted py-5">
   <i class="bi bi-check-circle fs-1 d-block mb-2 text-success"></i>
-  {{ _('Nenhum spool abaixo do threshold configurado.') }}
+  {{ _('Nenhum spool abaixo do limite configurado.') }}
 </div>
 {% endif %}
 {% endblock %}

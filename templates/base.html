@@ -79,7 +79,7 @@
         <li class="nav-item">
           <a class="nav-link {% if ep == 'spool_models_list' %}sc-active{% endif %}"
              href="{{ url_for('spool_models_list') }}">
-            <i class="bi bi-archive-fill me-1"></i>{{ _('Carretéis') }}
+            <i class="bi bi-archive-fill me-1"></i>{{ _('Carretéis vazios') }}
           </a>
         </li>
         {% if can_write %}
@@ -181,6 +181,9 @@
       {% if demo_mode %}
       {# No modo demo as ações de conta (trocar senha / 2FA) são bloqueadas no backend;
          não oferecemos os links para não virarem beco sem saída. Só o nome do usuário. #}
+      <a class="btn btn-outline-secondary btn-sm d-inline-flex align-items-center justify-content-center" href="{{ url_for('help_page') }}" style="height:2rem">
+        <i class="bi bi-question-circle me-1"></i>{{ _('Ajuda') }}
+      </a>
       <span class="btn btn-outline-secondary btn-sm disabled d-inline-flex align-items-center justify-content-center" style="height:2rem">
         <i class="bi bi-person-circle me-1"></i>{{ session.username }}
       </span>
@@ -193,6 +196,7 @@
           <li><a class="dropdown-item" href="{{ url_for('account_password') }}"><i class="bi bi-key me-2"></i>{{ _('Trocar senha') }}</a></li>
           <li><a class="dropdown-item" href="{{ url_for('account_2fa') }}"><i class="bi bi-shield-lock me-2"></i>{{ _('Verificação em duas etapas') }}</a></li>
           <li><a class="dropdown-item" href="{{ url_for('account_notifications') }}"><i class="bi bi-bell me-2"></i>{{ _('Notificações') }}</a></li>
+          <li><a class="dropdown-item" href="{{ url_for('help_page') }}"><i class="bi bi-question-circle me-2"></i>{{ _('Ajuda') }}</a></li>
         </ul>
       </div>
       {% endif %}

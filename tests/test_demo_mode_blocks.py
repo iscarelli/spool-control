@@ -11,6 +11,7 @@ em app.py) lê o `DEMO_MODE` de app.py, então monkeypatchar `app_module.DEMO_MO
 para ele. Mas o `if DEMO_MODE:` inline em `admin_update_run` lê o nome de
 `routes.admin`, que é uma referência SEPARADA — por isso `_enable_demo` patcha os dois.
 """
+import re
 import io
 
 from PIL import Image
@@ -200,17 +201,26 @@ def test_catalog_refresh_works_when_demo_off(auth_client, db, monkeypatch):
 
 # ── UI: /admin/settings mostra o fieldset desabilitado + o aviso só em demo ────
 
+def _form_controls(html):
+    """Opening tags of every visible control in the settings form."""
+    form = html[html.index('<form method="post">'):]
+    form = form[:form.index("</form>")]
+    return [c for c in re.findall(r"<(?:input|select|button[^>]*type=\"submit\")[^>]*>", form)
+            if 'type="hidden"' not in c]
+
+
 def test_settings_page_disabled_and_noted_in_demo(auth_client, app_module, monkeypatch):
     _enable_demo(app_module, monkeypatch)
     html = auth_client.get("/admin/settings").get_data(as_text=True)
     assert "Configurações bloqueadas na versão demonstrativa." in html
-    assert "<fieldset disabled>" in html
+    # Each control is disabled (not a <fieldset>, which would also disable the "?" help buttons).
+    assert _form_controls(html) and all(" disabled " in c for c in _form_controls(html))
 
 
 def test_settings_page_enabled_and_no_note_when_demo_off(auth_client):
     html = auth_client.get("/admin/settings").get_data(as_text=True)
     assert "Configurações bloqueadas na versão demonstrativa." not in html
-    assert "<fieldset disabled>" not in html
+    assert not any(" disabled " in c for c in _form_controls(html))
 
 
 # ── Regressão: POST /admin/settings em demo não muda nada (bloqueio já existente) ─

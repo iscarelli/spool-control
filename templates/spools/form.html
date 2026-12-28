@@ -1,4 +1,5 @@
 {% extends "base.html" %}
+{% from "_help.html" import help_btn with context %}
 {% block title %}{{ _('Editar Spool') if spool else _('Novo Spool') }} — Spool Control{% endblock %}
 {% block content %}
 <div class="row justify-content-center">
@@ -22,6 +23,7 @@
                       data-color="{{ f.color_hex | hexcolor('') }}"
                       data-color2="{{ f.color_hex2 | hexcolor('') }}"
                       data-color-name="{{ f.color_display or '' }}"
+                      data-tare-fallback="{{ f.spool_weight_g or f.brand_empty_spool_g or 0 }}"
                       data-edit-url="{{ url_for('filaments_edit', filament_id=f.id, next=request.url) }}"
                       {% if selected_filament_id == f.id %}selected{% endif %}>
                 {{ f.material }} — {{ f.brand }} / {{ f.family }}
@@ -41,9 +43,12 @@
 
           <div class="row g-3">
             <div class="col-md-6">
-              <label class="form-label fw-semibold">{{ _('Modelo de Carretel Vazio') }}</label>
+              <div class="sc-label-row">
+                <label class="form-label fw-semibold">{{ _('Modelo de Carretel Vazio') }}</label>
+                {{ help_btn(_('Modelo de Carretel Vazio'), _('Carretel é a roda de plástico ou papelão onde o filamento vem enrolado. Escolha o seu na lista: o sistema desconta o peso dele em toda pesagem. Exemplo: um carretel que vazio pesa 250 g.'), 'tare') }}
+              </div>
               <select name="spool_model_id" class="form-select" id="spoolModelSelect">
-                <option value="">{{ _('Tara personalizada / desconhecida') }}</option>
+                <option value="">{{ _('Não está na lista (digite o peso)') }}</option>
                 {% for m in spool_models %}
                 <option value="{{ m.id }}" data-tare="{{ m.tare_weight_g }}"
                   {% if (spool and spool.spool_model_id == m.id) or (prefill and prefill.spool_model_id == m.id) %}selected{% endif %}>
@@ -54,7 +59,10 @@
             </div>
             <div class="col-md-6">
               <div id="customTareForm">
-                <label class="form-label fw-semibold">{{ _('Tara Personalizada (g)') }}</label>
+                <div class="sc-label-row">
+                  <label class="form-label fw-semibold">{{ _('Tara Personalizada (g)') }}</label>
+                  {{ help_btn(_('Tara Personalizada (g)'), _('Tara é o peso só do carretel vazio, em gramas. Preencha se o seu carretel não está na lista. Exemplo: pesou um vazio e deu 212, digite 212. Em branco, o sistema usa o peso que vier do catálogo ou da marca; se não houver nenhum, conta como 0 g.'), 'tare') }}
+                </div>
                 <input type="number" name="custom_tare_g" id="customTare" class="form-control" step="0.1" min="0"
                        value="{{ spool.custom_tare_g if spool and spool.custom_tare_g else (prefill.custom_tare_g if prefill and prefill.custom_tare_g else '') }}"
                        placeholder="{{ _('Preencha com o peso do carretel') }}">
@@ -64,11 +72,21 @@
                 <p id="tareModelValue" class="form-control-plaintext fw-semibold mb-0"></p>
               </div>
             </div>
+            {# Same order as database.EFFECTIVE_TARE_SQL; static preview, the JS below keeps it live. #}
+            {% set sel_f = filaments|selectattr('id', 'equalto', selected_filament_id)|first %}
+            {% set src = spool or prefill %}
+            {% set model_tare = (spool_models|selectattr('id', 'equalto', src.spool_model_id)|map(attribute='tare_weight_g')|first) if src and src.spool_model_id else 0 %}
+            {% set no_tare = sel_f and not (src and src.custom_tare_g) and not model_tare and not sel_f.spool_weight_g and not sel_f.brand_empty_spool_g %}
+            <div class="col-12{% if not no_tare %} d-none{% endif %}" id="tareWarning">
+              <div class="alert alert-warning small py-2 mb-0" role="alert"><i class="bi bi-exclamation-triangle me-1"></i>{{ _('Sem o peso do carretel vazio, o plástico do carretel vai ser contado como filamento. Escolha um modelo ou digite o peso. Dá para salvar assim mesmo.') }}</div>
+            </div>
             <div class="col-md-6">
-              <label class="form-label fw-semibold">{{ _('Peso Nominal do Filamento (g)') }}</label>
+              <div class="sc-label-row">
+                <label class="form-label fw-semibold">{{ _('Peso da embalagem (g)') }}</label>
+                {{ help_btn(_('Peso da embalagem (g)'), _('É quanto filamento a embalagem diz que o rolo tem, sem contar o carretel. Num rolo de 1 kg, escreva 1000. É a base da porcentagem que resta.'), 'nominal-weight') }}
+              </div>
               <input type="number" name="nominal_weight_g" class="form-control" step="1" min="1"
                      value="{{ spool.nominal_weight_g|int if spool else (prefill.nominal_weight_g|int if prefill else 1000) }}" required>
-              <div class="form-text">{{ _('Peso declarado na embalagem (ex: 1000g).') }}</div>
             </div>
             <div class="col-md-6">
               <label class="form-label fw-semibold">{{ _('Local de Armazenamento') }}</label>
@@ -95,9 +113,11 @@
             </div>
             {% if not spool %}
             <div class="col-md-6">
-              <label class="form-label fw-semibold">{{ _('Quantidade') }}</label>
+              <div class="sc-label-row">
+                <label class="form-label fw-semibold">{{ _('Quantidade') }}</label>
+                {{ help_btn(_('Quantidade'), _('Quantos rolos iguais cadastrar de uma vez, cada um com o seu próprio número. Exemplo: se comprou 3 rolos pretos iguais, escreva 3. O máximo é 50.'), 'many-spools') }}
+              </div>
               <input type="number" name="quantity" class="form-control" step="1" min="1" max="50" value="1">
-              <div class="form-text">{{ _('Crie vários rolos idênticos de uma vez (IDs distintos).') }}</div>
             </div>
             {% endif %}
           </div>
@@ -165,6 +185,18 @@ function updateTareState() {
 }
 sel.addEventListener('change', updateTareState);
 updateTareState();
+
+// Warn (never block) when no empty-spool weight would apply to this spool.
+function updateTareWarning() {
+  const f = filamentSel.options[filamentSel.selectedIndex];
+  const has = [customTare.value, sel.options[sel.selectedIndex].dataset.tare, f.dataset.tareFallback]
+    .some(v => parseFloat(v) > 0);
+  document.getElementById('tareWarning').classList.toggle('d-none', !f.value || has);
+}
+filamentSel.addEventListener('change', updateTareWarning);
+sel.addEventListener('change', updateTareWarning);
+customTare.addEventListener('input', updateTareWarning);
+updateTareWarning();
 
 // Máscara de preço — adapta aos separadores da moeda configurada
 const DEC = {{ currency.decimal | tojson }};

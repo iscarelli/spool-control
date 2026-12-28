@@ -45,7 +45,7 @@
       <thead class="table-dark">
         <tr>
           <th>{{ _('Data/Hora') }}</th><th>{{ _('Spool') }}</th><th>{{ _('Material') }}</th><th>{{ _('Marca / Família') }}</th>
-          <th>{{ _('Local') }}</th><th>{{ _('Bruto (g)') }}</th><th>{{ _('Tara (g)') }}</th><th>{{ _('Net (g)') }}</th>
+          <th>{{ _('Local') }}</th><th>{{ _('Bruto (g)') }}</th><th>{{ _('Tara (g)') }}</th><th>{{ _('Filamento (g)') }}</th>
         </tr>
       </thead>
       <tbody>
@@ -58,7 +58,7 @@
           <td class="text-muted small" data-label="{{ _('Local') }}">{{ r.location or '—' }}</td>
           <td data-label="{{ _('Bruto (g)') }}">{{ r.gross_weight_g|int }}</td>
           <td class="text-muted" data-label="{{ _('Tara (g)') }}">{{ r.tare_weight_g|int }}</td>
-          <td class="fw-semibold" data-label="{{ _('Net (g)') }}">{{ r.net_weight_g|int }}</td>
+          <td class="fw-semibold" data-label="{{ _('Filamento (g)') }}">{{ r.net_weight_g|int }}</td>
         </tr>
         {% else %}
         <tr><td colspan="8" class="text-center text-muted py-4">{{ _('Nenhuma pesagem registrada') }}</td></tr>

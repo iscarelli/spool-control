@@ -1,9 +1,13 @@
 {% extends "base.html" %}
+{% from "_help.html" import help_link with context %}
 {% block title %}{{ _('Fila de Etiquetas') }} — Spool Control{% endblock %}
 {% from "_swatch.html" import swatch %}
 {% block content %}
 <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
-  <h4 class="mb-0 fw-bold"><i class="bi bi-printer me-2"></i>{{ _('Fila de Etiquetas') }}</h4>
+  <div class="d-flex align-items-center gap-1">
+    <h4 class="mb-0 fw-bold"><i class="bi bi-printer me-2"></i>{{ _('Fila de Etiquetas') }}</h4>
+    {{ help_link('labels') }}
+  </div>
   <div class="d-flex flex-wrap gap-2">
     {% if items %}
     <a href="{{ url_for('label_queue_print') }}" class="btn btn-primary" target="_blank"

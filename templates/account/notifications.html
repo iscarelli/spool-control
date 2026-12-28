@@ -1,4 +1,5 @@
 {% extends "base.html" %}
+{% from "_help.html" import help_btn with context %}
 {% block title %}{{ _('Notificações') }} — Spool Control{% endblock %}
 {% block content %}
 <div class="row justify-content-center">
@@ -69,6 +70,7 @@
             <label class="form-check-label" for="low_stock_on">{{ _('Rolo abaixo de') }}</label>
             <input type="number" class="form-control form-control-sm d-inline-block mx-1" style="width:6rem" name="low_stock_g"
                    min="1" max="{{ grams_max }}" value="{{ prefs.low_stock_g }}" aria-label="{{ _('Peso em gramas') }}"> g
+            {{ help_btn(_('Rolo abaixo de'), _('Avisa você quando uma pesagem deixar um rolo com menos filamento que este peso, em gramas. É um limite seu, separado do que está nas Configurações. Exemplo: com 200, um rolo que ficou com 150 g gera um aviso.'), 'notifications') }}
           </div>
           <div class="form-check form-switch mb-1">
             <input class="form-check-input" type="checkbox" role="switch" id="last_spool_on" name="last_spool_on" value="1" {{ 'checked' if prefs.last_spool_on }}>
@@ -84,6 +86,7 @@
             <label class="form-check-label" for="weigh_reminder_on">{{ _('Lembrete de pesagem a cada') }}</label>
             <input type="number" class="form-control form-control-sm d-inline-block mx-1" style="width:5rem" name="weigh_reminder_days"
                    min="1" max="{{ days_max }}" value="{{ prefs.weigh_reminder_days }}" aria-label="{{ _('Dias') }}"> {{ _('dias') }}
+            {{ help_btn(_('Lembrete de pesagem a cada'), _('Avisa quando há rolos em uso sem pesar há mais que este número de dias. Exemplo: com 7, um rolo pesado há 10 dias gera o lembrete. O aviso chega entre 9h e 21h.'), 'notifications') }}
           </div>
           {% endif %}
         </div>

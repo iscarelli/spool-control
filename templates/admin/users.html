@@ -1,4 +1,5 @@
 {% extends "base.html" %}
+{% from "_help.html" import help_btn with context %}
 {% block title %}{{ _('Usuários') }} — Spool Control{% endblock %}
 {% block content %}
 <div class="d-flex justify-content-between align-items-center mb-4">
@@ -20,10 +21,13 @@
             <input type="password" name="password" class="form-control" required minlength="8">
           </div>
           <div class="mb-3">
-            <label class="form-label">{{ _('Perfil') }}</label>
+            <div class="sc-label-row">
+              <label class="form-label">{{ _('Perfil') }}</label>
+              {{ help_btn(_('Perfil'), _('Somente leitura só consulta: vê o estoque e os relatórios, imprime etiquetas e usa a fila, mas não cadastra, não edita e não pesa. Administrador faz tudo: cadastra, pesa, finaliza, exclui e configura.'), 'roles') }}
+            </div>
             <select name="role" class="form-select">
-              <option value="viewer">{{ _('Viewer (somente leitura)') }}</option>
-              <option value="admin">{{ _('Admin (acesso total)') }}</option>
+              <option value="viewer">{{ _('Somente leitura') }}</option>
+              <option value="admin">{{ _('Administrador') }}</option>
             </select>
           </div>
           <button type="submit" class="btn btn-dark">{{ _('Criar Usuário') }}</button>
@@ -43,7 +47,7 @@
             {% for u in users %}
             <tr>
               <td class="fw-semibold sc-stack-head">{{ u.username }} {% if u.id == session.user_id %}<span class="badge bg-secondary">{{ _('você') }}</span>{% endif %}</td>
-              <td data-label="{{ _('Perfil') }}"><span class="badge {% if u.role == 'admin' %}bg-dark{% else %}bg-light text-dark border{% endif %}">{{ u.role }}</span></td>
+              <td data-label="{{ _('Perfil') }}"><span class="badge {% if u.role == 'admin' %}bg-dark{% else %}bg-light text-dark border{% endif %}">{{ _('Administrador') if u.role == 'admin' else _('Somente leitura') }}</span></td>
               <td class="text-muted small" data-label="{{ _('Criado em') }}">{{ u.created_at | localdate }}</td>
               <td class="sc-stack-actions">
                 <button class="btn btn-sm btn-outline-secondary" data-bs-toggle="modal" data-bs-target="#pwModal{{ u.id }}">{{ _('Senha') }}</button>

@@ -1,0 +1,384 @@
+{% extends "base.html" %}
+{# In-app help. Task-oriented, written for someone new to the app and to 3D printing.
+   Section ids are stable and language-neutral: "?" buttons link to them (_help.html).
+   The filter box is static/help.js; without JS the page is simply complete. #}
+{% block title %}{{ _('Ajuda') }} — Spool Control{% endblock %}
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-lg-8 col-xl-7 sc-help-page">
+    <h4 class="fw-bold mb-3"><i class="bi bi-question-circle me-2"></i>{{ _('Ajuda') }}</h4>
+    <div class="d-none mb-3" id="helpSearchBox">
+      <input type="search" class="form-control" id="helpSearch" autocomplete="off"
+             aria-label="{{ _('Procurar na ajuda') }}" placeholder="{{ _('Procurar na ajuda') }} — {{ _('Exemplo: tara, etiqueta, câmera') }}">
+    </div>
+    <div class="alert alert-info d-none" id="helpNothing" role="status">{{ _('Nada encontrado. Tente outra palavra.') }}</div>
+    <nav class="card mb-4" id="helpToc" aria-label="{{ _('Nesta página') }}">
+      <div class="card-body py-2">
+        <ul class="list-unstyled mb-0">
+          <li><a class="d-inline-block py-1" href="#getting-started">{{ _('Primeiros passos') }}</a></li>
+          <li><a class="d-inline-block py-1" href="#weighing">{{ _('Pesagem') }}</a></li>
+          <li><a class="d-inline-block py-1" href="#labels">{{ _('Etiquetas') }}</a></li>
+          <li><a class="d-inline-block py-1" href="#stock">{{ _('Estoque') }}</a></li>
+          <li><a class="d-inline-block py-1" href="#troubleshooting">{{ _('Avisos, senha e problemas') }}</a></li>
+          {% if is_admin %}
+          <li><a class="d-inline-block py-1" href="#admin">{{ _('Para o administrador') }}</a></li>
+          {% endif %}
+          <li><a class="d-inline-block py-1" href="#glossary">{{ _('Palavras difíceis (glossário)') }}</a></li>
+        </ul>
+      </div>
+    </nav>
+
+    <section class="sc-help-section mb-4" id="getting-started">
+      <h2 class="h5 fw-bold mb-3">{{ _('Primeiros passos') }}</h2>
+      <article class="sc-help-topic card mb-2" id="start">
+        <div class="card-body">
+          <h3 class="h6 fw-bold">{{ _('Por onde eu começo?') }}</h3>
+          <p>{{ _('Cadastre primeiro o filamento (o produto) e depois o rolo (cada unidade que você comprou). Para cadastrar, o seu usuário precisa ser Administrador.') }}</p>
+          <ol>
+            <li>{{ _('No menu, toque em “Filamentos” e depois no botão “+ Filamento”. No celular, o menu abre no botão de três riscos, no alto.') }}</li>
+            <li>{{ _('Preencha “Material” (o tipo de plástico, como PLA ou PETG), “Marca” e “Família” (a linha do produto, como Basic) e toque em “Salvar”.') }}</li>
+            <li>{{ _('Quando o sistema perguntar se quer cadastrar um rolo, toque em “Sim, cadastrar rolo”.') }}</li>
+            <li>{{ _('Confira o “Peso da embalagem (g)”, escolha o carretel vazio se ele estiver na lista e toque em “Salvar”.') }}</li>
+            <li>{{ _('O sistema pergunta se quer pôr o rolo na fila de etiquetas. Toque em “Sim, adicionar” se for imprimir a etiqueta.') }}</li>
+          </ol>
+        </div>
+      </article>
+      <article class="sc-help-topic card mb-2" id="difference">
+        <div class="card-body">
+          <h3 class="h6 fw-bold">{{ _('Qual é a diferença entre filamento, rolo e carretel?') }}</h3>
+          <p>{{ _('Filamento é o produto, por exemplo “PLA preto da marca X”. Rolo é cada unidade que você comprou desse produto, com um código próprio, como SP-0001. Carretel é só a roda vazia, sem o fio.') }}</p>
+        </div>
+      </article>
+      <article class="sc-help-topic card mb-2" id="add-filament">
+        <div class="card-body">
+          <h3 class="h6 fw-bold">{{ _('Minha marca ou meu material não está na lista. E agora?') }}</h3>
+          <p>{{ _('Pode digitar: os campos “Marca” e “Material” aceitam um nome novo.') }}</p>
+          <p>{{ _('Você também pode tocar em “Importar do catálogo”, no alto da tela de novo filamento, procurar pela marca ou pela cor e tocar no resultado. Confira os campos e toque em “Salvar”.') }}</p>
+        </div>
+      </article>
+      <article class="sc-help-topic card mb-2" id="add-spool">
+        <div class="card-body">
+          <h3 class="h6 fw-bold">{{ _('Como cadastro mais um rolo de um filamento que já existe?') }}</h3>
+          <p>{{ _('Na tela “Rolos”, toque no botão “+ Rolo”, escolha o filamento e toque em “Salvar”.') }}</p>
+        </div>
+      </article>
+      <article class="sc-help-topic card mb-2" id="many-spools">
+        <div class="card-body">
+          <h3 class="h6 fw-bold">{{ _('Comprei 5 rolos iguais. Preciso cadastrar um por um?') }}</h3>
+          <p>{{ _('Não. No campo “Quantidade” da tela de novo rolo, escreva 5 (o máximo é 50). Cada um ganha o seu próprio código.') }}</p>
+          <p>{{ _('Se o rolo já está cadastrado, abra a página dele e toque em “Adicionar mais iguais”.') }}</p>
+        </div>
+      </article>
+    </section>
+
+    <section class="sc-help-section mb-4" id="weighing">
+      <h2 class="h5 fw-bold mb-3">{{ _('Pesagem') }}</h2>
+      <article class="sc-help-topic card mb-2" id="gross-weight">
+        <div class="card-body">
+          <h3 class="h6 fw-bold">{{ _('Como sei quanto filamento ainda tem?') }}</h3>
+          <p>{{ _('Coloque o rolo inteiro na balança (fio e carretel juntos) e digite o número no sistema. Ele desconta o peso do carretel vazio sozinho.') }}</p>
+          <p>{{ _('Exemplo: a balança marca 1.180 g e o carretel vazio pesa 180 g. Então restam 1.000 g de filamento.') }}</p>
+        </div>
+      </article>
+      <article class="sc-help-topic card mb-2" id="weigh">
+        <div class="card-body">
+          <h3 class="h6 fw-bold">{{ _('Como peso um rolo?') }}</h3>
+          <p>{{ _('Há três caminhos. Todos pedem um usuário Administrador.') }}</p>
+          <ul>
+            <li>{{ _('Menu “Pesar”: digite o código do rolo (está na etiqueta) e o peso da balança, e toque em “Registrar Peso”.') }}</li>
+            <li>{{ _('Na página do rolo: toque em “Pesar”, digite o peso e toque em “Salvar Pesagem”.') }}</li>
+            <li>{{ _('Pela câmera do celular, lendo o QR da etiqueta (veja a pergunta seguinte).') }}</li>
+          </ul>
+        </div>
+      </article>
+      <article class="sc-help-topic card mb-2" id="qr-scan">
+        <div class="card-body">
+          <h3 class="h6 fw-bold">{{ _('Como leio o QR da etiqueta e peso sem procurar o rolo?') }}</h3>
+          <p>{{ _('QR é o quadradinho cheio de pontos impresso na etiqueta. A câmera lê e abre o rolo certo.') }}</p>
+          <ol>
+            <li>{{ _('Toque no ícone de QR, no alto da tela.') }}</li>
+            <li>{{ _('Em “Ao escanear:”, marque “Pesagem”. O aparelho lembra dessa escolha.') }}</li>
+            <li>{{ _('Aponte a câmera para o QR.') }}</li>
+            <li>{{ _('Digite o número da balança e toque em “Salvar pesagem”.') }}</li>
+            <li>{{ _('Toque em “Ler próximo” para o rolo seguinte.') }}</li>
+          </ol>
+        </div>
+      </article>
+      <article class="sc-help-topic card mb-2" id="tare">
+        <div class="card-body">
+          <h3 class="h6 fw-bold">{{ _('O que é tara? E se eu não souber quanto pesa o carretel vazio?') }}</h3>
+          <p>{{ _('Tara é o peso do carretel vazio. O sistema tira esse peso do número da balança para saber quanto é filamento.') }}</p>
+          <p>{{ _('Se não souber, pese um carretel vazio igual. Depois cadastre em “Carretéis vazios” → “+ Novo Modelo” ou, ao cadastrar o rolo, escolha “Não está na lista (digite o peso)” e digite em “Tara Personalizada (g)”.') }}</p>
+          <p>{{ _('Sem nenhum peso de carretel, o plástico é contado como filamento, e o sistema mostra um aviso amarelo. Quando o filamento veio do catálogo, o sistema pode já saber esse peso.') }}</p>
+        </div>
+      </article>
+      <article class="sc-help-topic card mb-2" id="below-tare">
+        <div class="card-body">
+          <h3 class="h6 fw-bold">{{ _('Apareceu “menor que tara”. O que eu faço?') }}</h3>
+          <p>{{ _('O número digitado é menor que o peso do carretel vazio, então a pesagem não foi salva.') }}</p>
+          <p>{{ _('Confira se a balança está zerada e em gramas. Se estiver certa, corrija o carretel do rolo em “Editar”. As pesagens já salvas não mudam quando você corrige a tara.') }}</p>
+        </div>
+      </article>
+      <article class="sc-help-topic card mb-2" id="nominal-weight">
+        <div class="card-body">
+          <h3 class="h6 fw-bold">{{ _('Nunca pesei o rolo. Por que ele aparece cheio?') }}</h3>
+          <p>{{ _('Enquanto não há nenhuma pesagem, o sistema usa o “Peso da embalagem (g)”, que é quanto filamento a caixa diz ter, e marca o rolo como “não pesado”.') }}</p>
+        </div>
+      </article>
+    </section>
+
+    <section class="sc-help-section mb-4" id="labels">
+      <h2 class="h5 fw-bold mb-3">{{ _('Etiquetas') }}</h2>
+      <article class="sc-help-topic card mb-2" id="labels-pdf">
+        <div class="card-body">
+          <h3 class="h6 fw-bold">{{ _('Como imprimo a etiqueta de um rolo?') }}</h3>
+          <p>{{ _('Na página do rolo, toque em “Etiqueta PDF”. Abre um arquivo que você imprime em qualquer impressora. O tamanho da etiqueta é definido pelo administrador.') }}</p>
+        </div>
+      </article>
+      <article class="sc-help-topic card mb-2" id="label-queue">
+        <div class="card-body">
+          <h3 class="h6 fw-bold">{{ _('Como imprimo várias etiquetas de uma vez?') }}</h3>
+          <ol>
+            <li>{{ _('Junte os rolos na fila: toque em “+ Fila” na página do rolo, ou no ícone de impressora na lista de rolos. O botão “Todos” coloca na fila todos os rolos que aparecem na tela.') }}</li>
+            <li>{{ _('No menu, toque em “Fila de Etiquetas” (só aparece quando há algo na fila).') }}</li>
+            <li>{{ _('Toque em “Imprimir PDF”. Depois de imprimir, toque em “Limpar Fila”.') }}</li>
+          </ol>
+        </div>
+      </article>
+      <article class="sc-help-topic card mb-2" id="labels-niimbot">
+        <div class="card-body">
+          <h3 class="h6 fw-bold">{{ _('Como imprimo direto na impressora Niimbot?') }}</h3>
+          <p>{{ _('Niimbot é uma marca de impressora pequena de etiquetas, que se liga ao aparelho sem fio, por Bluetooth.') }}</p>
+          <ol>
+            <li>{{ _('Ligue a impressora e o Bluetooth do aparelho.') }}</li>
+            <li>{{ _('Use o navegador Chrome ou Edge, com o endereço começando por https:// (conexão protegida). Safari e Firefox não imprimem direto.') }}</li>
+            <li>{{ _('Toque em “Imprimir Niimbot”, na página do rolo ou na fila, e escolha a impressora na janela que o navegador abrir.') }}</li>
+          </ol>
+          <p>{{ _('Impressoras aceitas: {printers}. Se não puder usar a Niimbot, use a etiqueta em PDF.').format(printers=printers|join(', ')) }}</p>
+        </div>
+      </article>
+      <article class="sc-help-topic card mb-2" id="qr-use">
+        <div class="card-body">
+          <h3 class="h6 fw-bold">{{ _('Para que serve o quadradinho (QR) da etiqueta?') }}</h3>
+          <p>{{ _('Ele abre a página do rolo quando é lido. Toque no ícone de QR no alto da tela. Se a câmera não funcionar, digite o número do rolo no campo abaixo da imagem e toque em “Buscar”.') }}</p>
+        </div>
+      </article>
+    </section>
+
+    <section class="sc-help-section mb-4" id="stock">
+      <h2 class="h5 fw-bold mb-3">{{ _('Estoque') }}</h2>
+      <article class="sc-help-topic card mb-2" id="low-stock">
+        <div class="card-body">
+          <h3 class="h6 fw-bold">{{ _('Como vejo o que está acabando?') }}</h3>
+          <p>{{ _('Há duas listas no menu “Relatórios”, e elas respondem perguntas diferentes.') }}</p>
+          <ul>
+            <li>{{ _('“Rolos perto do fim” olha cada rolo sozinho. Um rolo aparece se tiver menos que o limite em gramas OU menos que o limite em porcentagem: basta um dos dois.') }}</li>
+            <li>{{ _('“Estoque Baixo” soma todos os rolos ativos do mesmo filamento. Exemplo: com o limite em 1.000 g, dois rolos de 400 g somam 800 g e o filamento aparece.') }}</li>
+          </ul>
+          <p>{{ _('Um filamento sem nenhum rolo ativo não aparece nessas listas. Os limites são definidos pelo administrador.') }}</p>
+        </div>
+      </article>
+      <article class="sc-help-topic card mb-2" id="finish">
+        <div class="card-body">
+          <h3 class="h6 fw-bold">{{ _('O rolo acabou. O que eu faço?') }}</h3>
+          <p>{{ _('Na página do rolo, toque em “Finalizar rolo” e depois em “Sim, finalizar”. O mesmo botão aparece no leitor de QR.') }}</p>
+          <p>{{ _('O rolo sai da lista de ativos, o histórico é guardado e ele passa a aparecer em “Ver finalizados”. Não há botão na tela para desfazer.') }}</p>
+        </div>
+      </article>
+      <article class="sc-help-topic card mb-2" id="delete">
+        <div class="card-body">
+          <h3 class="h6 fw-bold">{{ _('Finalizar e excluir são a mesma coisa?') }}</h3>
+          <p>{{ _('Não. Finalizar guarda o histórico do rolo. Excluir apaga o rolo e todas as pesagens dele para sempre. Só o administrador exclui, pelo ícone de lixeira na lista de rolos.') }}</p>
+        </div>
+      </article>
+      <article class="sc-help-topic card mb-2" id="reports">
+        <div class="card-body">
+          <h3 class="h6 fw-bold">{{ _('Que relatórios existem?') }}</h3>
+          <p>{{ _('Todos ficam no menu “Relatórios”.') }}</p>
+          <ul>
+            <li>{{ _('“Inventário”: tudo o que há em estoque.') }}</li>
+            <li>{{ _('“Estatísticas”: contagem de marcas, materiais e cores.') }}</li>
+            <li>{{ _('“Por Material” e “Por Local”: quanto há de cada tipo e em cada lugar.') }}</li>
+            <li>{{ _('“Histórico de Peso”: as pesagens feitas.') }}</li>
+            <li>{{ _('“Histórico de Consumo”: quanto foi gasto em cada mês.') }}</li>
+          </ul>
+        </div>
+      </article>
+    </section>
+
+    <section class="sc-help-section mb-4" id="troubleshooting">
+      <h2 class="h5 fw-bold mb-3">{{ _('Avisos, senha e problemas') }}</h2>
+      <article class="sc-help-topic card mb-2" id="notifications">
+        <div class="card-body">
+          <h3 class="h6 fw-bold">{{ _('O sistema pode me avisar no celular?') }}</h3>
+          <ol>
+            <li>{{ _('Toque no seu nome, no alto da tela, e em “Notificações”.') }}</li>
+            <li>{{ _('Toque em “Ativar notificações” e permita quando o aparelho perguntar.') }}</li>
+            <li>{{ _('Em “Avisos”, ligue os que quiser e toque em “Salvar”.') }}</li>
+          </ol>
+          <p>{{ _('No iPhone (iOS 16.4 ou mais novo), antes disso abra o sistema no Safari, toque em Compartilhar, depois em “Adicionar à Tela de Início”, e abra pelo ícone novo.') }}</p>
+        </div>
+      </article>
+      <article class="sc-help-topic card mb-2" id="camera">
+        <div class="card-body">
+          <h3 class="h6 fw-bold">{{ _('A câmera não abre. O que eu faço?') }}</h3>
+          <ul>
+            <li>{{ _('O endereço precisa começar com https:// (conexão protegida).') }}</li>
+            <li>{{ _('Permita o uso da câmera quando o aparelho perguntar. Se você negou, libere nas configurações do navegador.') }}</li>
+            <li>{{ _('Para testar, toque no seu nome, “Notificações” e, em “Permissões do celular”, toque em “Testar”.') }}</li>
+            <li>{{ _('Enquanto isso, digite o número do rolo no leitor e toque em “Buscar”.') }}</li>
+          </ul>
+        </div>
+      </article>
+      <article class="sc-help-topic card mb-2" id="qr-address">
+        <div class="card-body">
+          <h3 class="h6 fw-bold">{{ _('O QR da etiqueta não abre no meu celular') }}</h3>
+          <p>{{ _('O QR leva para o endereço que o administrador cadastrou em “Configurações”. Se ele estiver errado, ou se o celular não alcançar esse endereço, a página não abre. Peça ao administrador para corrigir e imprima a etiqueta de novo.') }}</p>
+        </div>
+      </article>
+      <article class="sc-help-topic card mb-2" id="bluetooth">
+        <div class="card-body">
+          <h3 class="h6 fw-bold">{{ _('A impressora Niimbot não conecta') }}</h3>
+          <p>{{ _('Confira se a impressora está ligada e perto, se o Bluetooth está ligado, se o navegador é Chrome ou Edge e se o endereço começa com https://.') }}</p>
+          <p>{{ _('A mensagem “Impressora não reconhecida” quer dizer que esse modelo não é aceito. Use a etiqueta em PDF.') }}</p>
+        </div>
+      </article>
+      <article class="sc-help-topic card mb-2" id="password">
+        <div class="card-body">
+          <h3 class="h6 fw-bold">{{ _('Como troco minha senha?') }}</h3>
+          <p>{{ _('Toque no seu nome, no alto da tela, e em “Trocar senha”.') }}</p>
+        </div>
+      </article>
+      <article class="sc-help-topic card mb-2" id="two-factor">
+        <div class="card-body">
+          <h3 class="h6 fw-bold">{{ _('O que é a verificação em duas etapas? E se eu perder o celular?') }}</h3>
+          <p>{{ _('É um código extra pedido no login, além da senha (também chamado de 2FA). Ele vem de um aplicativo autenticador no celular. Para ligar, toque no seu nome e em “Verificação em duas etapas”.') }}</p>
+          <p>{{ _('Ao ligar, guarde os códigos de recuperação. Se perder o celular, digite um deles no lugar do código. Sem nenhum deles, peça ajuda a quem instalou o sistema.') }}</p>
+        </div>
+      </article>
+    </section>
+
+    {% if is_admin %}
+
+    <section class="sc-help-section mb-4" id="admin">
+      <h2 class="h5 fw-bold mb-3">{{ _('Para o administrador') }}</h2>
+      <article class="sc-help-topic card mb-2" id="roles">
+        <div class="card-body">
+          <h3 class="h6 fw-bold">{{ _('Outra pessoa pode só olhar, sem mexer?') }}</h3>
+          <ol>
+            <li>{{ _('No menu “Admin”, toque em “Usuários”.') }}</li>
+            <li>{{ _('Em “Novo Usuário”, informe o nome e a senha.') }}</li>
+            <li>{{ _('Em “Perfil”, escolha “Somente leitura” e toque em “Criar Usuário”.') }}</li>
+          </ol>
+          <p>{{ _('“Somente leitura” consulta e imprime etiquetas. “Administrador” faz tudo. No primeiro acesso, o sistema pede que a pessoa troque a senha.') }}</p>
+        </div>
+      </article>
+      <article class="sc-help-topic card mb-2" id="admin-settings">
+        <div class="card-body">
+          <h3 class="h6 fw-bold">{{ _('O que dá para ajustar em Configurações?') }}</h3>
+          <p>{{ _('No menu “Admin” → “Configurações”: o endereço do sistema (usado no QR das etiquetas), a moeda, os limites que avisam estoque baixo, o tamanho da etiqueta e a impressão Niimbot. Ao terminar, toque em “Salvar Configurações”.') }}</p>
+        </div>
+      </article>
+      <article class="sc-help-topic card mb-2" id="backup">
+        <div class="card-body">
+          <h3 class="h6 fw-bold">{{ _('Como guardo uma cópia de segurança?') }}</h3>
+          <p>{{ _('Backup é uma cópia de tudo, para o caso de o computador do sistema estragar. No menu “Admin” → “Backup”, toque em “Baixar backup” e guarde o arquivo em outro lugar.') }}</p>
+          <p>{{ _('O sistema também faz uma cópia por dia e guarda as dos últimos 7 dias. “Restaurar backup” troca TODOS os dados atuais, inclusive usuários e senhas, pelos do arquivo.') }}</p>
+        </div>
+      </article>
+      <article class="sc-help-topic card mb-2" id="update">
+        <div class="card-body">
+          <h3 class="h6 fw-bold">{{ _('Como atualizo o sistema?') }}</h3>
+          <p>{{ _('No menu “Admin” → “Atualizações”. Quando houver versão nova, toque em “Atualizar agora” e espere: o sistema reinicia em 1 ou 2 minutos.') }}</p>
+        </div>
+      </article>
+      <article class="sc-help-topic card mb-2" id="integrations">
+        <div class="card-body">
+          <h3 class="h6 fw-bold">{{ _('Como ligo uma balança ou o Home Assistant?') }}</h3>
+          <p>{{ _('No menu “Admin” → “Integrações”. Cada aparelho ou programa usa uma chave de API, que é uma senha longa. O Home Assistant (programa de automação da casa) só consulta. A balança e o SpoolmanScale também alteram dados.') }}</p>
+        </div>
+      </article>
+    </section>
+    {% endif %}
+
+    <section class="sc-help-section mb-4" id="glossary">
+      <h2 class="h5 fw-bold mb-3">{{ _('Palavras difíceis (glossário)') }}</h2>
+      <div class="card">
+        <dl class="card-body mb-0">
+          <div class="sc-help-topic mb-2">
+            <dt>{{ _('Filamento') }}</dt>
+            <dd class="mb-0">{{ _('O fio de plástico usado pela impressora 3D. No sistema, é o produto: tipo, marca, linha e cor.') }}</dd>
+          </div>
+          <div class="sc-help-topic mb-2">
+            <dt>{{ _('Rolo') }}</dt>
+            <dd class="mb-0">{{ _('Cada unidade de filamento que você tem, com o seu código (SP-0001).') }}</dd>
+          </div>
+          <div class="sc-help-topic mb-2">
+            <dt>{{ _('Carretel') }}</dt>
+            <dd class="mb-0">{{ _('A roda vazia em que o fio vem enrolado.') }}</dd>
+          </div>
+          <div class="sc-help-topic mb-2">
+            <dt>{{ _('Tara') }}</dt>
+            <dd class="mb-0">{{ _('O peso do carretel vazio. Exemplo: 180 g.') }}</dd>
+          </div>
+          <div class="sc-help-topic mb-2">
+            <dt>{{ _('Peso bruto') }}</dt>
+            <dd class="mb-0">{{ _('O número da balança com o rolo inteiro: fio mais carretel.') }}</dd>
+          </div>
+          <div class="sc-help-topic mb-2">
+            <dt>{{ _('Filamento (g) ou Peso Atual') }}</dt>
+            <dd class="mb-0">{{ _('Quanto de fio resta: peso bruto menos a tara.') }}</dd>
+          </div>
+          <div class="sc-help-topic mb-2">
+            <dt>{{ _('Peso da embalagem') }}</dt>
+            <dd class="mb-0">{{ _('Quanto filamento a caixa diz ter, sem o carretel. Exemplo: 1.000 g num rolo de 1 kg.') }}</dd>
+          </div>
+          <div class="sc-help-topic mb-2">
+            <dt>{{ _('Finalizado') }}</dt>
+            <dd class="mb-0">{{ _('Rolo que você marcou como acabado. O histórico fica guardado.') }}</dd>
+          </div>
+          <div class="sc-help-topic mb-2">
+            <dt>{{ _('Fila de etiquetas') }}</dt>
+            <dd class="mb-0">{{ _('A lista de rolos esperando para ter a etiqueta impressa.') }}</dd>
+          </div>
+          <div class="sc-help-topic mb-2">
+            <dt>{{ _('Limite') }}</dt>
+            <dd class="mb-0">{{ _('O ponto que dispara o aviso de que está acabando.') }}</dd>
+          </div>
+          <div class="sc-help-topic mb-2">
+            <dt>{{ _('QR code') }}</dt>
+            <dd class="mb-0">{{ _('O quadradinho cheio de pontos que a câmera do celular lê.') }}</dd>
+          </div>
+          <div class="sc-help-topic mb-2">
+            <dt>{{ _('Hex') }}</dt>
+            <dd class="mb-0">{{ _('Um código que representa uma cor na tela. Exemplo: #000000 é preto.') }}</dd>
+          </div>
+          <div class="sc-help-topic mb-2">
+            <dt>{{ _('URL (endereço)') }}</dt>
+            <dd class="mb-0">{{ _('O endereço que se digita no navegador para abrir o sistema.') }}</dd>
+          </div>
+          <div class="sc-help-topic mb-2">
+            <dt>{{ _('HTTPS') }}</dt>
+            <dd class="mb-0">{{ _('Conexão protegida: o endereço começa com https://.') }}</dd>
+          </div>
+          <div class="sc-help-topic mb-2">
+            <dt>{{ _('Chave de API') }}</dt>
+            <dd class="mb-0">{{ _('Uma senha longa para outro aparelho ou programa usar o sistema.') }}</dd>
+          </div>
+          <div class="sc-help-topic mb-2">
+            <dt>{{ _('Backup') }}</dt>
+            <dd class="mb-0">{{ _('Uma cópia de segurança de todos os dados.') }}</dd>
+          </div>
+          <div class="sc-help-topic mb-2">
+            <dt>{{ _('2FA (verificação em duas etapas)') }}</dt>
+            <dd class="mb-0">{{ _('Um código extra pedido no login, além da senha.') }}</dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+  </div>
+</div>
+{% endblock %}
+{% block scripts %}
+<script src="{{ url_for('static', filename='help.js') }}"></script>
+{% endblock %}

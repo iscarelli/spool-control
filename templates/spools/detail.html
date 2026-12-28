@@ -101,7 +101,7 @@
         <div class="text-muted small mb-1">{{ _('Peso Atual') }}</div>
         {% if spool.current_net_g is not none %}
           <div class="fs-3 fw-bold">{{ spool.current_net_g|int }}g</div>
-          <div class="text-muted small">{{ _('de {n}g nominais').replace('{n}', spool.nominal_weight_g|int|string) }}</div>
+          <div class="text-muted small">{{ _('de {n}g da embalagem').replace('{n}', spool.nominal_weight_g|int|string) }}</div>
           {% if spool.nominal_weight_g > 0 %}
           {% set pct = [(spool.current_net_g / spool.nominal_weight_g * 100)|int, 100]|min %}
           <div class="progress mt-2" style="height:10px">
@@ -114,7 +114,7 @@
           {% endif %}
         {% else %}
           <div class="fs-3 fw-bold">{{ spool.nominal_weight_g|int }}g</div>
-          <div class="text-muted small">{{ _('de {n}g nominais').replace('{n}', spool.nominal_weight_g|int|string) }} · {{ _('não pesado') }}</div>
+          <div class="text-muted small">{{ _('de {n}g da embalagem').replace('{n}', spool.nominal_weight_g|int|string) }} · {{ _('não pesado') }}</div>
           {% if logged_in and spool.active %}
           <a href="{{ url_for('spools_weigh', spool_id=spool.id) }}" class="btn btn-dark btn-sm mt-2">{{ _('Registrar peso') }}</a>
           {% endif %}
@@ -150,7 +150,7 @@
   <div class="table-responsive">
     <table class="table table-sm mb-0 sc-stack">
       <thead class="table-light">
-        <tr><th>{{ _('Data/Hora') }}</th><th>{{ _('Bruto (g)') }}</th><th>{{ _('Tara (g)') }}</th><th>{{ _('Net (g)') }}</th><th>{{ _('Registrado por') }}</th><th>{{ _('Notas') }}</th></tr>
+        <tr><th>{{ _('Data/Hora') }}</th><th>{{ _('Bruto (g)') }}</th><th>{{ _('Tara (g)') }}</th><th>{{ _('Filamento (g)') }}</th><th>{{ _('Registrado por') }}</th><th>{{ _('Notas') }}</th></tr>
       </thead>
       <tbody>
         {% for r in readings %}
@@ -158,7 +158,7 @@
           <td class="text-muted small sc-stack-head">{{ r.ts | localdt }}</td>
           <td data-label="{{ _('Bruto (g)') }}">{{ r.gross_weight_g|int }}</td>
           <td data-label="{{ _('Tara (g)') }}">{{ r.tare_weight_g|int }}</td>
-          <td class="fw-semibold" data-label="{{ _('Net (g)') }}">{{ r.net_weight_g|int }}</td>
+          <td class="fw-semibold" data-label="{{ _('Filamento (g)') }}">{{ r.net_weight_g|int }}</td>
           <td class="text-muted small" data-label="{{ _('Registrado por') }}">{{ r.recorded_by or '—' }}</td>
           <td class="text-muted small" data-label="{{ _('Notas') }}">{{ r.notes or '—' }}</td>
         </tr>

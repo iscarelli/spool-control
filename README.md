@@ -39,6 +39,7 @@ print 60×40mm thermal labels with a QR code, and get stock reports.
 - Batch label print queue
 - In-app QR scanner (button in the top bar): scans spool labels with the camera and opens the spool or its weighing page in the **same tab** (no new tab per scan); works on Android and iPhone (needs HTTPS)
 - Reports: inventory, statistics, by material, by location, low stock, weight history
+- In-app help (`/help`) in plain language, with "?" explanations next to the less obvious fields
 - Search and sorting on listings
 - Authentication with access control (admin / viewer); the admin must set a new password on first login
 - Automatic daily backups (7-day rotation, optional external copy) plus on-demand backup/restore — see [Backup](#backup)

@@ -1,4 +1,5 @@
 {% extends "base.html" %}
+{% from "_help.html" import help_btn with context %}
 {% block title %}{{ _('Integrações') }} — Spool Control{% endblock %}
 {% block content %}
 <div class="row justify-content-center">
@@ -32,7 +33,10 @@
           </form>
         </div>
 
-        <label class="form-label fw-semibold">{{ _('Chave de API') }}</label>
+        <div class="sc-label-row">
+          <label class="form-label fw-semibold">{{ _('Chave de API') }}</label>
+          {{ help_btn(_('Chave de API'), _('Uma chave de API é uma senha longa para outro aparelho, como uma balança, conversar com este sistema. Esta permite ler e também alterar dados, como registrar pesagens. Gerar nova chave faz a antiga parar de funcionar.') if it.scope == 'write' else _('Uma chave de API é uma senha longa para outro programa, como o Home Assistant, conversar com este sistema. Esta só permite consultar, sem mudar nada. Gerar nova chave faz a antiga parar de funcionar.'), 'integrations') }}
+        </div>
         <div class="input-group mb-2">
           <input type="text" class="form-control font-monospace sc-apikey" readonly
                  data-slug="{{ it.slug }}" value="{{ it.key_masked }}">

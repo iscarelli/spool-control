@@ -249,6 +249,7 @@
     weighForm.classList.toggle('d-none', !show);
     if (show) {
       weighInput.value = '';
+      $('qrTareWarning').classList.toggle('d-none', !current.no_tare);
       try { weighInput.focus(); } catch (e) { /* ignore */ }
     }
   }

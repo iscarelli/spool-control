@@ -1,4 +1,5 @@
 {% extends "base.html" %}
+{% from "_help.html" import help_btn, help_link with context %}
 {% block title %}{{ _('Pesar') }} SP-{{ '%04d'|format(spool.id) }} — Spool Control{% endblock %}
 {% block content %}
 <div class="row justify-content-center">
@@ -6,6 +7,7 @@
     <div class="d-flex align-items-center mb-3">
       <a href="{{ url_for('spools_detail', spool_id=spool.id) }}" class="btn btn-sm btn-outline-secondary me-2"><i class="bi bi-arrow-left"></i></a>
       <h4 class="mb-0 fw-bold">{{ _('Registrar Peso') }}</h4>
+      <span class="ms-1">{{ help_link('weighing') }}</span>
     </div>
 
     <div class="card mb-3 border-0 bg-light">
@@ -23,14 +25,19 @@
     <div class="card">
       <div class="card-body">
         <form method="post" id="weighForm">
+          {% if not spool.effective_tare_g %}
+          <div class="alert alert-warning small py-2" id="tareWarning" role="alert"><i class="bi bi-exclamation-triangle me-1"></i>{{ _('Este rolo não tem o peso do carretel vazio cadastrado: o plástico do carretel vai ser contado como filamento. Dá para salvar assim mesmo.') }}</div>
+          {% endif %}
           <div class="mb-3">
-            <label class="form-label fw-semibold fs-5">{{ _('Peso Bruto na Balança (g)') }} <span class="text-danger">*</span></label>
+            <div class="sc-label-row">
+              <label class="form-label fw-semibold fs-5">{{ _('Peso Bruto na Balança (g)') }} <span class="text-danger">*</span></label>
+              {{ help_btn(_('Peso Bruto na Balança (g)'), _('Peso bruto é o número que a balança mostra com o rolo inteiro em cima: filamento mais carretel. O sistema desconta o carretel sozinho. Exemplo: a balança marca 1182 g e o carretel pesa 250 g, então restam 932 g de filamento.'), 'gross-weight') }}
+            </div>
             <div class="input-group input-group-lg">
               <input type="number" name="gross_weight_g" id="grossInput" class="form-control"
                      step="0.1" min="0" inputmode="decimal" required autofocus placeholder="{{ _('ex: 1182') }}">
               <button type="submit" class="btn btn-dark px-3">{{ _('Salvar') }}</button>
             </div>
-            <div class="form-text">{{ _('Peso do rolo completo (filamento + carretel vazio).') }}</div>
           </div>
 
           <div class="alert alert-info py-2" id="calcPreview" style="display:none">

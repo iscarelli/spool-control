@@ -78,7 +78,7 @@
           <th>ID</th>
           <th>{{ _('Carretel Vazio') }}</th>
           <th>{{ _('Local') }}</th>
-          <th>{{ _('Nominal') }}</th>
+          <th>{{ _('Peso da embalagem (g)') }}</th>
           <th>{{ _('Peso Atual') }}</th>
           <th>{{ _('Status') }}</th>
           <th></th>
@@ -100,7 +100,7 @@
           <td class="fw-bold sc-stack-head">SP-{{ '%04d'|format(s.id) }}</td>
           <td data-label="{{ _('Carretel Vazio') }}">{{ s.model_name or '—' }}</td>
           <td data-label="{{ _('Local') }}">{{ s.location or '—' }}</td>
-          <td data-label="{{ _('Nominal') }}">{{ s.nominal_weight_g|int }}g</td>
+          <td data-label="{{ _('Peso da embalagem (g)') }}">{{ s.nominal_weight_g|int }}g</td>
           <td data-label="{{ _('Peso Atual') }}">
             {% if s.current_net_g is not none %}{{ s.current_net_g|int }}g
             {% else %}<span class="text-muted" data-bs-toggle="tooltip" title="{{ _('não pesado') }}">{{ s.nominal_weight_g|int }}g</span>{% endif %}

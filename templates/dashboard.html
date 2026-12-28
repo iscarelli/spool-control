@@ -119,7 +119,7 @@
   <div class="table-responsive">
     <table class="table table-sm mb-0 sc-stack">
       <thead class="table-light">
-        <tr><th>{{ _('Quando') }}</th><th>{{ _('Material') }}</th><th>{{ _('Marca / Família') }}</th><th>{{ _('Peso Net') }}</th><th></th></tr>
+        <tr><th>{{ _('Quando') }}</th><th>{{ _('Material') }}</th><th>{{ _('Marca / Família') }}</th><th>{{ _('Filamento (g)') }}</th><th></th></tr>
       </thead>
       <tbody>
         {% for r in stats.recent_weighings %}
@@ -127,7 +127,7 @@
           <td class="text-muted small sc-stack-head">{{ r.ts | localdt }}</td>
           <td data-label="{{ _('Material') }}">{{ r.material }}</td>
           <td data-label="{{ _('Marca / Família') }}">{{ r.brand }} / {{ r.family }}</td>
-          <td data-label="{{ _('Peso Net') }}">{{ "%.0f"|format(r.net_weight_g) }}g</td>
+          <td data-label="{{ _('Filamento (g)') }}">{{ "%.0f"|format(r.net_weight_g) }}g</td>
           <td class="sc-stack-actions"><a href="{{ url_for('spools_detail', spool_id=r.spool_id) }}" class="btn btn-sm btn-outline-secondary">{{ _('Ver') }}</a></td>
         </tr>
         {% endfor %}

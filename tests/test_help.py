@@ -1,0 +1,128 @@
+"""In-app help: the /help page, the "?" popovers and the missing-tare warning."""
+import glob
+import re
+
+import translations as i18n
+
+SECTIONS = ["getting-started", "weighing", "labels", "stock", "troubleshooting", "glossary"]
+
+
+def _spool(db, custom_tare_g=None, spool_model_id=None):
+    fid = db.create_filament("MarcaTeste", "PLA", "Basic", "#ff0000")
+    sid = db.create_spool(
+        filament_id=fid, spool_model_id=spool_model_id, custom_tare_g=custom_tare_g,
+        nominal_weight_g=1000.0, location="", purchase_date="", purchase_price=None, notes="",
+    )
+    return fid, sid
+
+
+def _ids(client):
+    html = client.get("/help").get_data(as_text=True)
+    return set(re.findall(r'\sid="([\w-]+)"', html))
+
+
+def test_help_requires_login(client):
+    resp = client.get("/help")
+    assert resp.status_code == 302 and "/login" in resp.headers["Location"]
+
+
+def test_help_sections_in_every_language(auth_client):
+    for lang in ("pt", "en", "es"):
+        auth_client.get(f"/lang/{lang}")
+        resp = auth_client.get("/help")
+        assert resp.status_code == 200
+        ids = set(re.findall(r'\sid="([\w-]+)"', resp.get_data(as_text=True)))
+        assert set(SECTIONS + ["admin", "helpSearch"]) <= ids, lang
+
+
+def test_help_for_viewer_has_no_admin_section(viewer_client):
+    resp = viewer_client.get("/help")
+    assert resp.status_code == 200
+    ids = _ids(viewer_client)
+    assert set(SECTIONS) <= ids
+    assert "admin" not in ids
+
+
+def test_help_lists_printers_from_the_registry(auth_client):
+    import niimbot_registry as reg
+    html = auth_client.get("/help").get_data(as_text=True)
+    for model in reg.PRINTER_MODELS.values():
+        assert model["label"] in html
+
+
+def test_every_help_string_is_translated():
+    """Literal _() keys of the help templates exist in EN and ES."""
+    for path in ("templates/help.html", "templates/_help.html"):
+        keys = re.findall(r"_\('([^']*)'\)", open(path, encoding="utf-8").read())
+        assert keys
+        for key in keys:
+            assert key in i18n._EN and key in i18n._ES, key
+    assert set(i18n._EN) == set(i18n._ES)
+
+
+def test_every_help_anchor_exists(auth_client):
+    """Targets named in the templates, so pages that need data are covered too."""
+    anchors = set()
+    for path in glob.glob("templates/**/*.html", recursive=True):
+        src = open(path, encoding="utf-8").read()
+        anchors |= set(re.findall(r"help_link\('([\w-]+)'\)", src))
+        anchors |= set(re.findall(r"help_btn\(.*, '([\w-]+)'\) \}\}", src))
+    assert {"tare", "gross-weight", "labels", "qr-scan"} <= anchors
+    assert anchors <= _ids(auth_client)
+
+
+def test_field_help_is_a_plain_button_outside_the_label(auth_client, db):
+    fid, sid = _spool(db)
+    mid = db.list_spool_models()[0]["id"] if db.list_spool_models() else None
+    urls = ["/spools/new", "/filaments/new", f"/spools/{sid}/weigh", "/weigh", "/spool-models/new",
+            "/admin/settings", "/admin/integrations", "/admin/users", "/account/notifications"]
+    if mid:
+        urls.append(f"/spool-models/{mid}/edit")
+    for url in urls:
+        resp = auth_client.get(url)
+        assert resp.status_code == 200, url
+        html = resp.get_data(as_text=True)
+        buttons = re.findall(r'<button[^>]*class="sc-help"[^>]*>', html)
+        assert buttons, url
+        assert all('type="button"' in b and "aria-label=" in b for b in buttons), url
+        for label in re.findall(r"<label\b.*?</label>", html, re.S):
+            assert "sc-help" not in label, url
+
+
+def _warning_classes(html, element_id):
+    m = re.search(r'class="([^"]*)" id="%s"' % element_id, html)
+    return m.group(1).split() if m else None
+
+
+def test_missing_tare_warning(auth_client, db):
+    _, bare = _spool(db)
+    _, custom = _spool(db, custom_tare_g=180.0)
+    db.create_spool_model("Model 250", 250.0)
+    model_id = db.list_spool_models()[0]["id"]
+    _, modelled = _spool(db, spool_model_id=model_id)
+
+    for sid, expected in ((bare, True), (custom, False), (modelled, False)):
+        form = auth_client.get(f"/spools/{sid}/edit").get_data(as_text=True)
+        assert ("d-none" not in _warning_classes(form, "tareWarning")) is expected, sid
+        weigh = auth_client.get(f"/spools/{sid}/weigh").get_data(as_text=True)
+        assert ('id="tareWarning"' in weigh) is expected, sid
+        data = auth_client.get(f"/spools/{sid}/summary.json").get_json()
+        assert data["no_tare"] is expected, sid
+
+    # A new spool with no filament chosen yet has nothing to warn about.
+    new = auth_client.get("/spools/new").get_data(as_text=True)
+    assert "d-none" in _warning_classes(new, "tareWarning")
+
+
+def test_users_page_shows_translated_role_names(auth_client, viewer_client):
+    html = auth_client.get("/admin/users").get_data(as_text=True)
+    assert "Somente leitura</span>" in html and "Administrador</span>" in html
+    assert 'value="viewer"' in html and 'value="admin"' in html
+
+
+def test_settings_keeps_the_printer_family(auth_client, db):
+    html = auth_client.get("/admin/settings").get_data(as_text=True)
+    m = re.search(r'<input type="hidden" name="niimbot_printer_family" value="(\w+)">', html)
+    assert m
+    auth_client.post("/admin/settings", data={"niimbot_printer_family": m.group(1)})
+    assert db.get_setting("niimbot_printer_family") == m.group(1)
